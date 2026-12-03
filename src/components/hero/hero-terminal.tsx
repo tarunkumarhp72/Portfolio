@@ -633,15 +633,77 @@ export function HeroTerminal({
 
   const promptPrefix = cwdProject ? `~/${cwdProject.id}` : "~";
 
+  const renderTerminalLine = (line: string) => {
+    const urlMatch = line.match(/(https?:\/\/[^\s]+)/);
+    if (!urlMatch) return line;
+    const url = urlMatch[0];
+    const idx = line.indexOf(url);
+    return (
+      <>
+        {line.slice(0, idx)}
+        <a
+          href={url}
+          target="_blank"
+          rel="noreferrer"
+          onClick={(e) => e.stopPropagation()}
+          className="text-zinc-200 underline decoration-zinc-600 underline-offset-2 transition-colors hover:text-[#ff8b66] hover:decoration-[#ff8b66]"
+        >
+          {url}
+        </a>
+        {line.slice(idx + url.length)}
+      </>
+    );
+  };
+
   return (
-    <div className="flex h-full flex-col justify-between rounded-md border border-line bg-paper">
+    <div
+      onClick={() => inputRef.current?.focus()}
+      className="flex h-full flex-col justify-between rounded-md border border-[#222229] bg-[#050506] text-zinc-100 shadow-sm"
+    >
+      {/* Terminal window header */}
+      <div className="flex items-center justify-between border-b border-[#1d1d24] bg-[#0b0b0e] px-3.5 py-2 font-mono text-[0.65rem] text-zinc-400">
+        <div className="flex min-w-0 items-center gap-2">
+          <Terminal className="size-3.5 shrink-0 text-[#ff6b3d]" />
+          <span className="truncate text-zinc-300">tarun@mohali</span>
+          <span className="text-zinc-600">:</span>
+          <span
+            className={cn(
+              "truncate rounded-xs px-1.5 py-0.5 text-[0.62rem]",
+              cwdProject
+                ? "border border-[#ff6b3d]/35 bg-[#ff6b3d]/12 text-[#ff9b7a]"
+                : "bg-zinc-900 text-zinc-300",
+            )}
+          >
+            {promptPrefix}
+          </span>
+        </div>
+
+        <div className="flex shrink-0 items-center gap-2">
+          <span className="hidden text-[0.6rem] uppercase tracking-[0.08em] text-zinc-500 sm:inline">
+            zsh
+          </span>
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              runCommand("clear");
+              inputRef.current?.focus();
+            }}
+            className="btn-tactile rounded-xs border border-[#24242d] bg-[#050506] px-2 py-0.5 text-[0.6rem] uppercase tracking-[0.06em] text-zinc-400 hover:border-[#ff6b3d]/60 hover:text-zinc-100"
+          >
+            Clear
+          </button>
+        </div>
+      </div>
+
+      {/* Scrollback viewport */}
       <div
         ref={scrollRef}
-        className="h-[310px] space-y-3 overflow-y-auto p-4 font-mono text-[0.72rem] leading-relaxed"
+        className="h-[296px] space-y-3 overflow-y-auto bg-[#050506] p-4 font-mono text-[0.72rem] leading-relaxed"
       >
         <AnimatePresence initial={false}>
           {history.length === 0 ? (
-            <p className="text-muted-foreground">
+            <p className="text-zinc-500">
               Terminal cleared. Click a command below or type &ldquo;help&rdquo;.
             </p>
           ) : (
@@ -653,34 +715,39 @@ export function HeroTerminal({
                 transition={{ duration: 0.18 }}
                 className="space-y-1"
               >
-                <div className="flex items-center gap-2 text-signal-deep">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="text-emerald-400/90">tarun@mohali</span>
+                  <span className="text-zinc-600">:</span>
                   <span
                     className={cn(
-                      "rounded-xs px-1 py-0.5 text-[0.68rem]",
+                      "rounded-xs px-1.5 py-0.5 text-[0.68rem]",
                       entry.cwd !== "~"
-                        ? "bg-signal-wash/30 text-signal-deep"
-                        : "text-muted-foreground",
+                        ? "border border-[#ff6b3d]/30 bg-[#ff6b3d]/12 text-[#ff9b7a]"
+                        : "bg-zinc-900/90 text-zinc-400",
                     )}
                   >
                     {entry.cwd}
                   </span>
-                  <span>$</span>
-                  <span className="text-ink">{entry.cmd}</span>
+                  <span className="text-[#ff6b3d]">$</span>
+                  <span className="text-zinc-100">{entry.cmd}</span>
                 </div>
                 {entry.lines.map((line, i) => (
                   <p
                     key={`${entry.id}-${i}`}
-                    className="whitespace-pre-wrap break-words pl-4 text-ink-soft"
+                    className="whitespace-pre-wrap break-words pl-4 text-zinc-300"
                   >
-                    {line}
+                    {renderTerminalLine(line)}
                   </p>
                 ))}
                 {entry.project && onOpenProject && (
                   <div className="pl-4 pt-1">
                     <button
                       type="button"
-                      onClick={() => onOpenProject(entry.project!.id)}
-                      className="btn-tactile inline-flex items-center gap-1 rounded-xs border border-line bg-paper-raised px-2 py-0.5 font-mono text-[0.625rem] text-signal-deep hover:border-signal hover:text-ink"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onOpenProject(entry.project!.id);
+                      }}
+                      className="btn-tactile inline-flex items-center gap-1 rounded-xs border border-[#2a2a35] bg-[#0e0e13] px-2.5 py-1 font-mono text-[0.625rem] text-[#ff8b66] hover:border-[#ff6b3d] hover:text-white"
                     >
                       Open {entry.project.name} Diagram
                       <ArrowUpRight className="size-3" />
@@ -693,14 +760,18 @@ export function HeroTerminal({
         </AnimatePresence>
       </div>
 
-      <div className="border-t border-line bg-paper-raised p-3">
+      {/* Bottom quick commands + live autocomplete prompt */}
+      <div className="border-t border-[#1d1d24] bg-[#0b0b0e] p-3">
         <div className="mb-2.5 flex flex-wrap gap-1.5">
           {QUICK_COMMANDS.map((cmd) => (
             <button
               key={cmd}
               type="button"
-              onClick={() => runCommand(cmd)}
-              className="btn-tactile rounded-xs border border-line bg-paper px-2 py-1 font-mono text-[0.625rem] text-ink-soft hover:border-signal hover:text-ink"
+              onClick={(e) => {
+                e.stopPropagation();
+                runCommand(cmd);
+              }}
+              className="btn-tactile rounded-xs border border-[#24242d] bg-[#050506] px-2 py-1 font-mono text-[0.625rem] text-zinc-300 hover:border-[#ff6b3d] hover:text-white"
             >
               {cmd}
             </button>
@@ -717,16 +788,16 @@ export function HeroTerminal({
                 transition={{ duration: 0.14 }}
                 role="listbox"
                 aria-label="Command suggestions"
-                className="absolute inset-x-0 bottom-full z-30 mb-1.5 max-h-[210px] overflow-y-auto rounded-sm border border-line bg-paper shadow-lg"
+                className="absolute inset-x-0 bottom-full z-30 mb-1.5 max-h-[210px] overflow-y-auto rounded-sm border border-[#272732] bg-[#09090c] shadow-2xl"
               >
-                <div className="flex items-center justify-between border-b border-line bg-paper-raised px-2.5 py-1 font-mono text-[0.6rem] uppercase tracking-[0.08em] text-muted-foreground">
+                <div className="flex items-center justify-between border-b border-[#1d1d24] bg-[#0f0f14] px-2.5 py-1 font-mono text-[0.6rem] uppercase tracking-[0.08em] text-zinc-400">
                   <span className="inline-flex items-center gap-1.5">
-                    <Sparkles className="size-2.5 text-signal-deep" />
+                    <Sparkles className="size-2.5 text-[#ff6b3d]" />
                     Suggestions
                   </span>
                   <span>↑↓ select · Tab complete · Enter run</span>
                 </div>
-                <div className="divide-y divide-line/60">
+                <div className="divide-y divide-[#1a1a21]">
                   {suggestions.map((item, idx) => {
                     const isActive = idx === selectedIndex;
                     return (
@@ -737,7 +808,8 @@ export function HeroTerminal({
                         aria-selected={isActive}
                         onMouseDown={(e) => e.preventDefault()}
                         onMouseEnter={() => setSelectedIndex(idx)}
-                        onClick={() => {
+                        onClick={(e) => {
+                          e.stopPropagation();
                           runCommand(item.cmd);
                           setInput("");
                           inputRef.current?.focus();
@@ -745,34 +817,34 @@ export function HeroTerminal({
                         className={cn(
                           "flex w-full items-center justify-between gap-3 px-2.5 py-1.5 text-left font-mono transition-colors",
                           isActive
-                            ? "bg-signal-wash/35 text-ink"
-                            : "bg-paper text-ink-soft hover:bg-paper-raised hover:text-ink",
+                            ? "bg-[#ff6b3d]/15 text-white"
+                            : "bg-[#09090c] text-zinc-300 hover:bg-[#121218] hover:text-white",
                         )}
                       >
                         <div className="flex min-w-0 items-center gap-2">
                           <span
                             className={cn(
                               "text-xs",
-                              isActive ? "text-signal-deep" : "text-muted-foreground",
+                              isActive ? "text-[#ff6b3d]" : "text-zinc-500",
                             )}
                           >
                             $
                           </span>
-                          <span className="truncate text-xs font-medium text-ink">
+                          <span className="truncate text-xs font-medium text-zinc-100">
                             {item.cmd}
                           </span>
                         </div>
 
                         <div className="flex min-w-0 items-center gap-2">
-                          <span className="hidden truncate text-[0.65rem] text-muted-foreground sm:inline">
+                          <span className="hidden truncate text-[0.65rem] text-zinc-400 sm:inline">
                             {item.description}
                           </span>
                           <span
                             className={cn(
                               "shrink-0 rounded-xs border px-1.5 py-0.5 text-[0.55rem] uppercase tracking-[0.08em]",
                               item.badge === "PROJECT"
-                                ? "border-signal/40 bg-signal-wash/40 text-signal-deep"
-                                : "border-line bg-paper-raised text-muted-foreground",
+                                ? "border-[#ff6b3d]/40 bg-[#ff6b3d]/15 text-[#ff9b7a]"
+                                : "border-[#272732] bg-[#111116] text-zinc-400",
                             )}
                           >
                             {item.badge}
@@ -796,20 +868,20 @@ export function HeroTerminal({
               runCommand(commandToRun);
               setInput("");
             }}
-            className="flex items-center gap-2 rounded-xs border border-line bg-paper px-2.5 py-1.5 focus-within:border-signal/60"
+            className="flex items-center gap-2 rounded-xs border border-[#272732] bg-[#050506] px-2.5 py-1.5 focus-within:border-[#ff6b3d]/70"
           >
-            <Terminal className="size-3.5 shrink-0 text-signal-deep" />
+            <Terminal className="size-3.5 shrink-0 text-[#ff6b3d]" />
             <span
               className={cn(
                 "inline-flex shrink-0 items-center rounded-xs px-1.5 py-0.5 font-mono text-[0.68rem] transition-colors",
                 cwdProject
-                  ? "border border-signal/35 bg-signal-wash/35 text-signal-deep"
-                  : "bg-paper-sunk text-ink-soft",
+                  ? "border border-[#ff6b3d]/40 bg-[#ff6b3d]/15 text-[#ff9b7a]"
+                  : "bg-zinc-900 text-zinc-300",
               )}
             >
               {promptPrefix}
             </span>
-            <span className="shrink-0 font-mono text-xs text-signal-deep">$</span>
+            <span className="shrink-0 font-mono text-xs text-[#ff6b3d]">$</span>
 
             <div className="relative flex min-w-0 flex-1 items-center">
               {ghostSuffix && (
@@ -818,7 +890,7 @@ export function HeroTerminal({
                   className="pointer-events-none absolute inset-0 flex items-center overflow-hidden whitespace-pre font-mono text-xs leading-normal"
                 >
                   <span className="invisible">{input}</span>
-                  <span className="text-muted-foreground/55">{ghostSuffix}</span>
+                  <span className="text-zinc-500">{ghostSuffix}</span>
                 </div>
               )}
               <input
@@ -832,7 +904,7 @@ export function HeroTerminal({
                 aria-expanded={showSuggestions}
                 autoComplete="off"
                 spellCheck={false}
-                className="relative z-10 w-full bg-transparent p-0 font-mono text-xs leading-normal text-ink outline-none"
+                className="relative z-10 w-full bg-transparent p-0 font-mono text-xs leading-normal text-zinc-100 caret-[#ff6b3d] outline-none"
               />
             </div>
 
@@ -842,7 +914,7 @@ export function HeroTerminal({
                 onMouseDown={(e) => e.preventDefault()}
                 onClick={() => acceptSuggestion(activeSuggestion.cmd)}
                 title="Accept suggestion (Tab)"
-                className="btn-tactile shrink-0 rounded-xs border border-line bg-paper-raised px-1.5 py-0.5 font-mono text-[0.58rem] uppercase tracking-[0.06em] text-muted-foreground hover:border-signal hover:text-ink"
+                className="btn-tactile shrink-0 rounded-xs border border-[#2a2a35] bg-[#111116] px-1.5 py-0.5 font-mono text-[0.58rem] uppercase tracking-[0.06em] text-zinc-300 hover:border-[#ff6b3d] hover:text-white"
               >
                 Tab
               </button>
@@ -851,7 +923,7 @@ export function HeroTerminal({
             <button
               type="submit"
               aria-label="Run command"
-              className="btn-tactile inline-flex size-7 shrink-0 items-center justify-center rounded-xs border border-line bg-paper-raised text-muted-foreground hover:border-signal hover:text-ink"
+              className="btn-tactile inline-flex size-7 shrink-0 items-center justify-center rounded-xs border border-[#2a2a35] bg-[#111116] text-zinc-400 hover:border-[#ff6b3d] hover:text-white"
             >
               <CornerDownLeft className="size-3.5" />
             </button>
