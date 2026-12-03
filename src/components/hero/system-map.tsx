@@ -27,6 +27,7 @@ type TopologyPreset = {
   tabLabel: string;
   title: string;
   subtitle: string;
+  featuredInHero?: boolean;
   nodes: readonly MapNode[];
   paths: readonly MapPath[];
 };
@@ -37,6 +38,7 @@ const topologies: readonly TopologyPreset[] = [
     tabLabel: "Health-Sphere",
     title: "Multi-tenant Healthcare API",
     subtitle: "REST + GraphQL + WebSockets + Idempotent Stripe",
+    featuredInHero: true,
     nodes: [
       {
         id: "client",
@@ -122,10 +124,11 @@ const topologies: readonly TopologyPreset[] = [
     ],
   },
   {
-    id: "voice-ai",
+    id: "ai-voice-agent",
     tabLabel: "AI Voice",
     title: "LiveKit Voice Agent Pipeline",
     subtitle: "Real-time STT → LLM → TTS conversational loop",
+    featuredInHero: true,
     nodes: [
       {
         id: "caller",
@@ -211,10 +214,100 @@ const topologies: readonly TopologyPreset[] = [
     ],
   },
   {
-    id: "microservices",
+    id: "fastapi-prod",
+    tabLabel: "fastapi-prod",
+    title: "fastapi-prod Clean Architecture",
+    subtitle: "CLI Scaffolder → Route → Service → Repository → DB",
+    nodes: [
+      {
+        id: "cli",
+        label: "CLI WIZARD",
+        sublabel: "uvx / pip CLI",
+        x: 130,
+        y: 12,
+        width: 140,
+        height: 44,
+        tag: "Flags or Prompts",
+        caption:
+          "Accepts database choice (--postgres/--mysql/--sqlite) and opt-in Redis, Celery, Docker flags.",
+      },
+      {
+        id: "routes",
+        label: "ROUTES",
+        sublabel: "FastAPI Factory",
+        x: 130,
+        y: 84,
+        width: 140,
+        height: 48,
+        tag: "HTTP Boundary",
+        caption:
+          "Lifespan events, request logging middleware, centralized exception handler, and /health.",
+      },
+      {
+        id: "services",
+        label: "SERVICES",
+        sublabel: "Domain Logic",
+        x: 8,
+        y: 182,
+        width: 118,
+        height: 52,
+        tag: "Zero DB Coupling",
+        caption:
+          "Business rules sit cleanly between HTTP routes and persistence repositories.",
+      },
+      {
+        id: "repos",
+        label: "REPOSITORY",
+        sublabel: "SQLAlchemy 2.x",
+        x: 141,
+        y: 182,
+        width: 118,
+        height: 52,
+        tag: "Async ORM",
+        caption:
+          "Typed async queries paired with pre-configured async Alembic migrations.",
+      },
+      {
+        id: "workers",
+        label: "REDIS + CELERY",
+        sublabel: "Opt-in Modules",
+        x: 274,
+        y: 182,
+        width: 118,
+        height: 52,
+        tag: "Background Jobs",
+        caption:
+          "Generated only when opted in—keeps lightweight services free of unused infrastructure.",
+      },
+      {
+        id: "infra",
+        label: "DOCKER + QA",
+        sublabel: "Compose + pytest",
+        x: 130,
+        y: 292,
+        width: 140,
+        height: 48,
+        tag: "Ship Ready",
+        caption:
+          "Includes docker-compose.yml, Makefile, pytest suite, ruff, black, isort, and mypy.",
+      },
+    ],
+    paths: [
+      { id: "fp-1", d: "M200 56 V84", nodes: ["cli", "routes"] },
+      { id: "fp-2", d: "M200 132 V156 H67 V182", nodes: ["routes", "services"] },
+      { id: "fp-3", d: "M200 132 V182", nodes: ["routes", "repos"] },
+      { id: "fp-4", d: "M200 132 V156 H333 V182", nodes: ["routes", "workers"] },
+      { id: "fp-5", d: "M67 234 V264 H200 V292", nodes: ["services", "infra"] },
+      { id: "fp-6", d: "M200 234 V292", nodes: ["repos", "infra"] },
+      { id: "fp-7", d: "M333 234 V264 H200 V292", nodes: ["workers", "infra"] },
+    ],
+  },
+  {
+    id: "microservices-fastapi",
     tabLabel: "Microservices",
     title: "Distributed Feed Architecture",
     subtitle: "API Gateway + Isolated DBs + Redis Fan-Out",
+    featuredInHero: true,
     nodes: [
       {
         id: "edge",
@@ -299,26 +392,389 @@ const topologies: readonly TopologyPreset[] = [
       { id: "m-7", d: "M200 248 V292", nodes: ["feed", "docker"] },
     ],
   },
+  {
+    id: "cloud-notes",
+    tabLabel: "Cloud Notes",
+    title: "Cloud Notes Encrypted Workspace",
+    subtitle: "Dual Editors + Client-Side Crypto + Google Drive Backup",
+    nodes: [
+      {
+        id: "ui",
+        label: "FLUENT UI",
+        sublabel: "Multi-Tab Shell",
+        x: 130,
+        y: 12,
+        width: 140,
+        height: 44,
+        tag: "React + TypeScript",
+        caption:
+          "Windows 11 Notepad-inspired workspace tracking cursor coordinates, lines, and encoding.",
+      },
+      {
+        id: "editors",
+        label: "DUAL EDITORS",
+        sublabel: "TipTap + CodeMirror 6",
+        x: 130,
+        y: 84,
+        width: 140,
+        height: 48,
+        tag: "Rich + Markdown",
+        caption:
+          "Switches seamlessly between formatted TipTap rich text and CodeMirror 6 markdown.",
+      },
+      {
+        id: "crypto",
+        label: "CRYPTO LAYER",
+        sublabel: "Zero-Knowledge",
+        x: 8,
+        y: 182,
+        width: 118,
+        height: 52,
+        tag: "Client Encryption",
+        caption:
+          "Encrypts note payloads client-side before transmission so servers never store plaintext.",
+      },
+      {
+        id: "tabs",
+        label: "LOCAL CACHE",
+        sublabel: "Tab Persistence",
+        x: 141,
+        y: 182,
+        width: 118,
+        height: 52,
+        tag: "Offline Ready",
+        caption:
+          "Preserves unsaved tabs, cursor state, and rapid switching across browser sessions.",
+      },
+      {
+        id: "drive",
+        label: "DRIVE SYNC",
+        sublabel: "Automated Backup",
+        x: 274,
+        y: 182,
+        width: 118,
+        height: 52,
+        tag: "Cloud Export",
+        caption:
+          "Pushes scheduled encrypted snapshots directly to the user's Google Drive.",
+      },
+      {
+        id: "api",
+        label: "VERCEL API",
+        sublabel: "Cloud Sync Backend",
+        x: 130,
+        y: 292,
+        width: 140,
+        height: 48,
+        tag: "Split Deployment",
+        caption:
+          "Dedicated backend API service deployed on Vercel coordinating encrypted note storage.",
+      },
+    ],
+    paths: [
+      { id: "cn-1", d: "M200 56 V84", nodes: ["ui", "editors"] },
+      { id: "cn-2", d: "M200 132 V156 H67 V182", nodes: ["editors", "crypto"] },
+      { id: "cn-3", d: "M200 132 V182", nodes: ["editors", "tabs"] },
+      { id: "cn-4", d: "M200 132 V156 H333 V182", nodes: ["editors", "drive"] },
+      { id: "cn-5", d: "M67 234 V264 H200 V292", nodes: ["crypto", "api"] },
+      { id: "cn-6", d: "M200 234 V292", nodes: ["tabs", "api"] },
+      { id: "cn-7", d: "M333 234 V264 H200 V292", nodes: ["drive", "api"] },
+    ],
+  },
+  {
+    id: "copysync",
+    tabLabel: "CopySync",
+    title: "CopySync Cross-Device Pipeline",
+    subtitle: "Ephemeral QR Pairing + Google OAuth + FastAPI + Postgres",
+    nodes: [
+      {
+        id: "devices",
+        label: "PHONE + PC",
+        sublabel: "Web Clients",
+        x: 130,
+        y: 12,
+        width: 140,
+        height: 44,
+        tag: "Cross-Platform",
+        caption:
+          "Mobile and desktop browsers share short clipboard text and persistent notes.",
+      },
+      {
+        id: "api",
+        label: "FASTAPI",
+        sublabel: "Sync Gateway",
+        x: 130,
+        y: 84,
+        width: 140,
+        height: 48,
+        tag: "REST Endpoints",
+        caption:
+          "Handles session pairing, clipboard payload validation, and note CRUD routes.",
+      },
+      {
+        id: "qr",
+        label: "QR SESSION",
+        sublabel: "Ephemeral Token",
+        x: 8,
+        y: 182,
+        width: 118,
+        height: 52,
+        tag: "Instant Handshake",
+        caption:
+          "Links phone and desktop in seconds via temporary scoped QR pairing codes.",
+      },
+      {
+        id: "oauth",
+        label: "GOOGLE OAUTH",
+        sublabel: "Server Callback",
+        x: 141,
+        y: 182,
+        width: 118,
+        height: 52,
+        tag: "Signed JWT",
+        caption:
+          "Exchanges Google OAuth credentials strictly server-side and issues signed app JWTs.",
+      },
+      {
+        id: "alembic",
+        label: "ALEMBIC",
+        sublabel: "Schema Versioning",
+        x: 274,
+        y: 182,
+        width: 118,
+        height: 52,
+        tag: "Migrations",
+        caption:
+          "Versioned database migrations keeping staging and production schemas in sync.",
+      },
+      {
+        id: "pg",
+        label: "POSTGRESQL",
+        sublabel: "clipsync_db",
+        x: 130,
+        y: 292,
+        width: 140,
+        height: 48,
+        tag: "Durable Notes",
+        caption:
+          "Persists signed-in user notes and device pairing metadata reliably.",
+      },
+    ],
+    paths: [
+      { id: "cs-1", d: "M200 56 V84", nodes: ["devices", "api"] },
+      { id: "cs-2", d: "M200 132 V156 H67 V182", nodes: ["api", "qr"] },
+      { id: "cs-3", d: "M200 132 V182", nodes: ["api", "oauth"] },
+      { id: "cs-4", d: "M200 132 V156 H333 V182", nodes: ["api", "alembic"] },
+      { id: "cs-5", d: "M67 234 V264 H200 V292", nodes: ["qr", "pg"] },
+      { id: "cs-6", d: "M200 234 V292", nodes: ["oauth", "pg"] },
+      { id: "cs-7", d: "M333 234 V264 H200 V292", nodes: ["alembic", "pg"] },
+    ],
+  },
+  {
+    id: "totp-2fa",
+    tabLabel: "TOTP 2FA",
+    title: "TOTP Two-Factor Auth Flow",
+    subtitle: "Python 3.13 + FastAPI + RFC 6238 Authenticator Verification",
+    nodes: [
+      {
+        id: "login",
+        label: "STAGE 01",
+        sublabel: "Email + Password",
+        x: 130,
+        y: 12,
+        width: 140,
+        height: 44,
+        tag: "Primary Factor",
+        caption:
+          "Verifies hashed user credentials before issuing a pending 2FA challenge.",
+      },
+      {
+        id: "fastapi",
+        label: "FASTAPI",
+        sublabel: "Python 3.13 Core",
+        x: 130,
+        y: 84,
+        width: 140,
+        height: 48,
+        tag: "OpenAPI /docs",
+        caption:
+          "Exposes typed auth endpoints and interactive Swagger docs on FastAPI Cloud.",
+      },
+      {
+        id: "qr",
+        label: "PROVISION",
+        sublabel: "Secret + QR URI",
+        x: 8,
+        y: 182,
+        width: 118,
+        height: 52,
+        tag: "Enrollment",
+        caption:
+          "Generates Base32 secret keys and otpauth:// URIs for Google Authenticator / Authy.",
+      },
+      {
+        id: "totp",
+        label: "TOTP VERIFY",
+        sublabel: "30–60s Window",
+        x: 141,
+        y: 182,
+        width: 118,
+        height: 52,
+        tag: "RFC 6238",
+        caption:
+          "Validates time-synchronized 6-digit OTP codes with clock-drift tolerance.",
+      },
+      {
+        id: "audit",
+        label: "GUARD",
+        sublabel: "Challenge State",
+        x: 274,
+        y: 182,
+        width: 118,
+        height: 52,
+        tag: "Replay Protection",
+        caption:
+          "Blocks unverified sessions from accessing protected application endpoints.",
+      },
+      {
+        id: "cloud",
+        label: "FASTAPI CLOUD",
+        sublabel: "Live Deployment",
+        x: 130,
+        y: 292,
+        width: 140,
+        height: 48,
+        tag: "Production URL",
+        caption:
+          "Hosted live with public Swagger playground for end-to-end 2FA testing.",
+      },
+    ],
+    paths: [
+      { id: "tf-1", d: "M200 56 V84", nodes: ["login", "fastapi"] },
+      { id: "tf-2", d: "M200 132 V156 H67 V182", nodes: ["fastapi", "qr"] },
+      { id: "tf-3", d: "M200 132 V182", nodes: ["fastapi", "totp"] },
+      { id: "tf-4", d: "M200 132 V156 H333 V182", nodes: ["fastapi", "audit"] },
+      { id: "tf-5", d: "M67 234 V264 H200 V292", nodes: ["qr", "cloud"] },
+      { id: "tf-6", d: "M200 234 V292", nodes: ["totp", "cloud"] },
+      { id: "tf-7", d: "M333 234 V264 H200 V292", nodes: ["audit", "cloud"] },
+    ],
+  },
+  {
+    id: "mh2-store",
+    tabLabel: "MH2 Store",
+    title: "MH2 Wine & Spirits Storefront",
+    subtitle: "Next.js 16 App Router + Supabase Postgres + Staff /admin",
+    nodes: [
+      {
+        id: "shopper",
+        label: "STOREFRONT",
+        sublabel: "Mobile + Desktop",
+        x: 130,
+        y: 12,
+        width: 140,
+        height: 44,
+        tag: "Apple HIG UI",
+        caption:
+          "Responsive glassmorphic navigation with sticky mobile pickup & delivery actions.",
+      },
+      {
+        id: "nextjs",
+        label: "NEXT.JS 16",
+        sublabel: "App Router + SSR",
+        x: 130,
+        y: 84,
+        width: 140,
+        height: 48,
+        tag: "Server Pagination",
+        caption:
+          "Renders paginated cellar catalogs (16 items/page) with live search and sorting.",
+      },
+      {
+        id: "carousel",
+        label: "CATALOG",
+        sublabel: "Dept Carousels",
+        x: 8,
+        y: 182,
+        width: 118,
+        height: 52,
+        tag: "Motion UX",
+        caption:
+          "Touch-friendly promotional sliders and continuous department discovery.",
+      },
+      {
+        id: "fulfill",
+        label: "FULFILLMENT",
+        sublabel: "Pickup + Uber Eats",
+        x: 141,
+        y: 182,
+        width: 118,
+        height: 52,
+        tag: "1-Tap Flows",
+        caption:
+          "Direct 1-tap Uber Eats delivery routing and 15-minute curbside pickup.",
+      },
+      {
+        id: "admin",
+        label: "STAFF ADMIN",
+        sublabel: "Protected /admin",
+        x: 274,
+        y: 182,
+        width: 118,
+        height: 52,
+        tag: "Inventory CRUD",
+        caption:
+          "Authenticated staff portal for real-time product, pricing, and stock toggles.",
+      },
+      {
+        id: "supabase",
+        label: "SUPABASE",
+        sublabel: "PostgreSQL",
+        x: 130,
+        y: 292,
+        width: 140,
+        height: 48,
+        tag: "Live Catalog DB",
+        caption:
+          "Backs storefront queries, stock filters, and admin inventory mutations.",
+      },
+    ],
+    paths: [
+      { id: "mh-1", d: "M200 56 V84", nodes: ["shopper", "nextjs"] },
+      { id: "mh-2", d: "M200 132 V156 H67 V182", nodes: ["nextjs", "carousel"] },
+      { id: "mh-3", d: "M200 132 V182", nodes: ["nextjs", "fulfill"] },
+      { id: "mh-4", d: "M200 132 V156 H333 V182", nodes: ["nextjs", "admin"] },
+      { id: "mh-5", d: "M67 234 V264 H200 V292", nodes: ["carousel", "supabase"] },
+      { id: "mh-6", d: "M200 234 V292", nodes: ["fulfill", "supabase"] },
+      { id: "mh-7", d: "M333 234 V264 H200 V292", nodes: ["admin", "supabase"] },
+    ],
+  },
 ];
 
 export function SystemMap({
   initialPresetId,
+  lockedPresetId,
 }: {
   initialPresetId?: string;
+  lockedPresetId?: string;
 }) {
-  const [presetId, setPresetId] = React.useState<string>(
-    initialPresetId ?? topologies[0].id,
-  );
-  const [activeNodeId, setActiveNodeId] = React.useState<string | null>("api");
+  const effectiveDefault = lockedPresetId ?? initialPresetId ?? topologies[0].id;
+  const [presetId, setPresetId] = React.useState<string>(effectiveDefault);
+  const [activeNodeId, setActiveNodeId] = React.useState<string | null>(null);
   const reduceMotion = useReducedMotion();
 
   React.useEffect(() => {
-    if (initialPresetId) {
-      setPresetId(initialPresetId);
-      const found = topologies.find((item) => item.id === initialPresetId);
+    const target = lockedPresetId ?? initialPresetId;
+    if (target) {
+      setPresetId(target);
+      const found = topologies.find((item) => item.id === target);
       setActiveNodeId(found?.nodes[1]?.id ?? null);
     }
-  }, [initialPresetId]);
+  }, [initialPresetId, lockedPresetId]);
+
+  const visibleTabs = React.useMemo(
+    () => topologies.filter((t) => t.featuredInHero),
+    [],
+  );
 
   const preset =
     topologies.find((item) => item.id === presetId) ?? topologies[0];
@@ -339,45 +795,49 @@ export function SystemMap({
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line px-4 py-3">
         <div className="flex items-center gap-2">
           <Network className="size-3.5 text-signal-deep" aria-hidden="true" />
-          <span className="eyebrow text-ink">Architecture Inspector</span>
+          <span className="eyebrow text-ink">
+            {lockedPresetId ? `System Architecture · ${preset.tabLabel}` : "Architecture Inspector"}
+          </span>
         </div>
 
-        <LayoutGroup id="system-map-tabs">
-          <div
-            role="tablist"
-            aria-label="Architecture topologies"
-            className="flex items-center gap-1 rounded-sm border border-line bg-paper p-0.5"
-          >
-            {topologies.map((item) => {
-              const selected = item.id === preset.id;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={selected}
-                  onClick={() => handlePresetChange(item.id)}
-                  className={cn(
-                    "btn-tactile relative rounded-xs px-2.5 py-1 font-mono text-[0.625rem] uppercase tracking-[0.08em]",
-                    selected
-                      ? "text-ink"
-                      : "text-muted-foreground hover:text-ink",
-                  )}
-                >
-                  {selected && (
-                    <motion.span
-                      layoutId="topo-tab-pill"
-                      transition={{ type: "spring", stiffness: 420, damping: 32 }}
-                      className="absolute inset-0 rounded-xs bg-paper-sunk"
-                      aria-hidden="true"
-                    />
-                  )}
-                  <span className="relative z-10">{item.tabLabel}</span>
-                </button>
-              );
-            })}
-          </div>
-        </LayoutGroup>
+        {!lockedPresetId && (
+          <LayoutGroup id="system-map-tabs">
+            <div
+              role="tablist"
+              aria-label="Architecture topologies"
+              className="flex items-center gap-1 rounded-sm border border-line bg-paper p-0.5"
+            >
+              {visibleTabs.map((item) => {
+                const selected = item.id === preset.id;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={selected}
+                    onClick={() => handlePresetChange(item.id)}
+                    className={cn(
+                      "btn-tactile relative rounded-xs px-2.5 py-1 font-mono text-[0.625rem] uppercase tracking-[0.08em]",
+                      selected
+                        ? "text-ink"
+                        : "text-muted-foreground hover:text-ink",
+                    )}
+                  >
+                    {selected && (
+                      <motion.span
+                        layoutId="topo-tab-pill"
+                        transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                        className="absolute inset-0 rounded-xs bg-paper-sunk"
+                        aria-hidden="true"
+                      />
+                    )}
+                    <span className="relative z-10">{item.tabLabel}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </LayoutGroup>
+        )}
       </div>
 
       <div className="relative overflow-hidden p-4">
@@ -386,7 +846,7 @@ export function SystemMap({
           aria-hidden="true"
         />
 
-        <div className="relative mb-2 flex items-center justify-between">
+        <div className="relative mb-2 flex items-center justify-between gap-2">
           <span className="font-mono text-[0.65rem] uppercase tracking-[0.1em] text-ink-soft">
             {preset.title}
           </span>
@@ -405,7 +865,7 @@ export function SystemMap({
           >
             <svg
               viewBox="0 0 400 356"
-              className="relative block h-auto w-full"
+              className="relative mx-auto block h-auto max-h-[380px] w-full max-w-[460px]"
               role="img"
               aria-label={`${preset.title}: interactive architecture diagram`}
             >

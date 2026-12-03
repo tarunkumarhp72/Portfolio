@@ -33,11 +33,6 @@ export function ProjectDetailPage({
       ? projects[currentIdx + 1]
       : null;
 
-  const hasInteractiveTopology =
-    project.id === "health-sphere" ||
-    project.id === "ai-voice-agent" ||
-    project.id === "microservices-fastapi";
-
   return (
     <motion.article
       key={project.id}
@@ -195,24 +190,14 @@ export function ProjectDetailPage({
         </aside>
       </div>
 
-      {project.id === "fastapi-prod" && <FastApiCliPreview />}
+      <div className="mt-10">
+        <p className="eyebrow mb-3 text-muted-foreground">
+          Interactive System Architecture Diagram
+        </p>
+        <SystemMap lockedPresetId={project.id} />
+      </div>
 
-      {hasInteractiveTopology && (
-        <div className="mt-10">
-          <p className="eyebrow mb-3 text-muted-foreground">
-            Interactive System Architecture Diagram
-          </p>
-          <SystemMap
-            initialPresetId={
-              project.id === "ai-voice-agent"
-                ? "voice-ai"
-                : project.id === "microservices-fastapi"
-                  ? "microservices"
-                  : "health-sphere"
-            }
-          />
-        </div>
-      )}
+      {project.id === "fastapi-prod" && <FastApiCliPreview />}
 
       <nav
         aria-label="Adjacent projects"
