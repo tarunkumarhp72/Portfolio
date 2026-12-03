@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Tarun Kumar monogram">
+  <rect width="64" height="64" rx="6" fill="#141613" />
+  <path d="M13 18h16v4h-6v24h-4V22h-6z" fill="#e7e9e3" />
+  <path d="M33 18h4v11l10-11h5L41 30l11 16h-5l-9-13-1 1v12h-4z" fill="#e7e9e3" />
+  <rect x="13" y="50" width="38" height="3" fill="#d8421c" />
+</svg>
