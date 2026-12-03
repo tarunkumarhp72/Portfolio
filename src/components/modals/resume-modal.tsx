@@ -67,63 +67,64 @@ export function ResumeModal({
                 transition={{ type: "spring", stiffness: 380, damping: 30 }}
                 className="fixed top-1/2 left-1/2 z-50 max-h-[88vh] w-[94vw] max-w-3xl -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-lg border border-line-strong bg-paper-raised p-6 shadow-2xl outline-none sm:p-8"
               >
-                <div className="flex flex-wrap items-start justify-between gap-4 border-b border-line pb-5">
-                  <div>
+                <div className="border-b border-line pb-5">
+                  <div className="flex items-center justify-between gap-3">
                     <p className="eyebrow text-signal-deep">Curriculum Vitae</p>
-                    <DialogPrimitive.Title className="mt-1 font-display text-2xl tracking-[-0.025em] text-ink sm:text-3xl">
-                      {profile.name}
-                    </DialogPrimitive.Title>
-                    <DialogPrimitive.Description className="mt-1 text-xs text-ink-soft sm:text-sm">
-                      {profile.linkedInTagline}
-                    </DialogPrimitive.Description>
-                    <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-[0.68rem] text-muted-foreground">
-                      <span className="inline-flex items-center gap-1.5">
-                        <MapPin className="size-3.5 shrink-0 text-signal-deep" />
-                        <span>{profile.location}</span>
-                      </span>
-                      <a
-                        href={`mailto:${profile.email}`}
-                        className="inline-flex items-center gap-1.5 text-ink-soft transition-colors hover:text-signal-deep"
+
+                    <div className="flex shrink-0 items-center gap-2 print:hidden">
+                      <button
+                        type="button"
+                        onClick={() => window.print()}
+                        className="btn-tactile inline-flex min-h-9 items-center gap-1.5 rounded-sm bg-primary px-3 py-1.5 font-mono text-[0.65rem] uppercase tracking-[0.08em] text-primary-foreground hover:bg-signal-deep"
                       >
-                        <GmailMark className="size-3.5 shrink-0" />
-                        <span>{profile.email}</span>
-                      </a>
-                      <a
-                        href={profile.github}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex items-center gap-1.5 text-ink-soft transition-colors hover:text-signal-deep"
+                        <Printer className="size-3.5" />
+                        Print / Save PDF
+                      </button>
+                      <DialogPrimitive.Close
+                        aria-label="Close resume modal"
+                        className="btn-tactile inline-flex size-9 items-center justify-center rounded-sm border border-line bg-paper text-muted-foreground hover:border-line-strong hover:text-ink"
                       >
-                        <GitHubMark className="size-3.5 shrink-0 text-ink" />
-                        <span>github.com/{profile.handle}</span>
-                      </a>
-                      <a
-                        href={profile.linkedIn}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex items-center gap-1.5 text-ink-soft transition-colors hover:text-signal-deep"
-                      >
-                        <LinkedInMark className="size-3.5 shrink-0 text-[#0A66C2]" />
-                        <span>LinkedIn</span>
-                      </a>
+                        <X className="size-4" />
+                      </DialogPrimitive.Close>
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-2 print:hidden">
-                    <button
-                      type="button"
-                      onClick={() => window.print()}
-                      className="btn-tactile inline-flex min-h-9 items-center gap-1.5 rounded-sm bg-primary px-3 py-1.5 font-mono text-[0.65rem] uppercase tracking-[0.08em] text-primary-foreground hover:bg-signal-deep"
+                  <DialogPrimitive.Title className="mt-2 font-display text-2xl tracking-[-0.025em] text-ink sm:text-3xl">
+                    {profile.name}
+                  </DialogPrimitive.Title>
+                  <DialogPrimitive.Description className="mt-1 text-xs text-ink-soft sm:text-sm">
+                    {profile.linkedInTagline}
+                  </DialogPrimitive.Description>
+                  <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-[0.68rem] text-muted-foreground">
+                    <span className="inline-flex items-center gap-1.5">
+                      <MapPin className="size-3.5 shrink-0 text-signal-deep" />
+                      <span>{profile.location}</span>
+                    </span>
+                    <a
+                      href={`mailto:${profile.email}`}
+                      className="inline-flex items-center gap-1.5 text-ink-soft transition-colors hover:text-signal-deep"
                     >
-                      <Printer className="size-3.5" />
-                      Print / Save PDF
-                    </button>
-                    <DialogPrimitive.Close
-                      aria-label="Close resume modal"
-                      className="btn-tactile inline-flex size-9 items-center justify-center rounded-sm border border-line bg-paper text-muted-foreground hover:border-line-strong hover:text-ink"
+                      <GmailMark className="size-3.5 shrink-0" />
+                      <span>{profile.email}</span>
+                    </a>
+                    <a
+                      href={profile.github}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1.5 text-ink-soft transition-colors hover:text-signal-deep"
                     >
-                      <X className="size-4" />
-                    </DialogPrimitive.Close>
+                      <GitHubMark className="size-3.5 shrink-0 text-ink" />
+                      <span>github.com/{profile.handle}</span>
+                    </a>
+                    <a
+                      href={profile.linkedIn}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1.5 text-ink-soft transition-colors hover:text-signal-deep"
+                    >
+                      <LinkedInMark className="size-3.5 shrink-0 text-[#0A66C2]" />
+                      <span>LinkedIn</span>
+                    </a>
                   </div>
                 </div>
 

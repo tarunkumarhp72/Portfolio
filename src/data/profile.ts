@@ -199,7 +199,7 @@ export const projects: readonly ProjectItem[] = [
     metrics: [
       { label: "Transport", value: "LiveKit WebRTC" },
       { label: "Pipeline", value: "Deepgram → Groq → TTS" },
-      { label: "Stars", value: "2 ★ on GitHub" },
+      { label: "Personas", value: "3 YAML Agent Modes" },
     ],
     stack: ["Python", "LiveKit", "Deepgram STT", "Groq LLM", "TTS", "YAML"],
     language: "Python",
@@ -230,7 +230,7 @@ export const projects: readonly ProjectItem[] = [
     metrics: [
       { label: "Install", value: "uvx / pip CLI" },
       { label: "Pattern", value: "Route → Service → Repo" },
-      { label: "Stars", value: "2 ★ on GitHub" },
+      { label: "Stack Opts", value: "Celery · Redis · Docker" },
     ],
     stack: ["Python", "FastAPI", "SQLAlchemy 2.x", "Alembic", "Celery", "Redis", "Docker"],
     language: "Python",
