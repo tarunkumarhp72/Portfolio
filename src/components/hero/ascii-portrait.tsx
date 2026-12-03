@@ -10,29 +10,64 @@ export function AsciiPortrait({
   onModeChange?: (mode: PortraitMode) => void;
 }) {
   return (
-    <div className="relative mx-auto w-full max-w-[420px]">
-      {/* Subtle Coral Halo behind the square frame */}
+    <div
+      className="group relative mx-auto aspect-square w-full max-w-[460px] overflow-hidden select-none"
+      role="img"
+      aria-label={`Portrait of ${profile.name}`}
+    >
+      {/* Subtle top-left dot matrix texture */}
       <div
-        className="pointer-events-none absolute -inset-4 -z-10 rounded-2xl"
+        className="pointer-events-none absolute top-4 left-2 h-36 w-36 opacity-35"
         style={{
-          background:
-            "radial-gradient(circle at 35% 35%, color-mix(in oklab, var(--signal) 26%, transparent), transparent 68%)",
-          opacity: theme === "dark" ? 0.5 : 0.85,
+          backgroundImage:
+            "radial-gradient(circle, var(--line-strong) 1px, transparent 1px)",
+          backgroundSize: "14px 14px",
         }}
         aria-hidden="true"
       />
 
-      {/* Clean Square Portrait Frame */}
-      <div className="group relative aspect-square w-full overflow-hidden rounded-xl border border-line-strong bg-paper-raised p-2 shadow-[0_14px_38px_-18px_rgba(20,18,14,0.2)] transition-transform duration-300 hover:-translate-y-1">
-        <div className="relative size-full overflow-hidden rounded-lg bg-paper-sunk">
-          <img
-            src="/avatar.jpg"
-            alt={profile.name}
-            className="size-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-            draggable={false}
-          />
-        </div>
+      {/* Warm Coral-Orange Orb Halo behind Subject */}
+      <div
+        className="pointer-events-none absolute top-[18%] left-[12%] size-[76%] rounded-full"
+        style={{
+          background:
+            "radial-gradient(circle at 62% 48%, color-mix(in oklab, var(--signal) 78%, #ffb288) 0%, color-mix(in oklab, var(--signal) 36%, transparent) 58%, transparent 76%)",
+          opacity: theme === "dark" ? 0.55 : 0.85,
+        }}
+        aria-hidden="true"
+      />
+
+      {/* Delicate Curved Orbital Arc + Solid Coral Dot */}
+      <svg
+        viewBox="0 0 500 500"
+        className="pointer-events-none absolute inset-0 size-full"
+        aria-hidden="true"
+      >
+        <path
+          d="M 28 395 A 220 220 0 0 1 210 232"
+          fill="none"
+          stroke="var(--signal)"
+          strokeWidth="1.4"
+          strokeOpacity="0.65"
+        />
+        <circle cx="72" cy="316" r="5" fill="var(--signal)" />
+      </svg>
+
+      {/* Background-Removed Cutout Portrait */}
+      <div className="relative z-10 flex size-full items-end justify-center">
+        <img
+          src="/avatar-cutout.png"
+          alt={profile.name}
+          className="size-full object-contain object-bottom transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+          draggable={false}
+        />
       </div>
+
+      {/* Soft bottom fade merging blazer cleanly into page canvas */}
+      <div
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-16 bg-gradient-to-t from-paper via-paper/55 to-transparent"
+        aria-hidden="true"
+      />
     </div>
   );
 }
