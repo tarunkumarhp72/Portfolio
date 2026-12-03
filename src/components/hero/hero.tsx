@@ -14,7 +14,7 @@ import { HeroTerminal } from "@/components/hero/hero-terminal";
 import { SystemMap } from "@/components/hero/system-map";
 import { TechMarquee } from "@/components/hero/tech-marquee";
 import { LineReveal } from "@/components/motion/line-reveal";
-import { GitHubMark } from "@/components/ui/brand-icons";
+import { GitHubMark, LinkedInMark } from "@/components/ui/brand-icons";
 import { Button } from "@/components/ui/button";
 import { profile } from "@/data/profile";
 import type { ThemeMode } from "@/hooks/use-theme";
@@ -173,6 +173,7 @@ export function Hero({
                     target="_blank"
                     rel="noreferrer"
                   >
+                    <LinkedInMark className="size-4 text-[#0A66C2]" />
                     LinkedIn
                     <ArrowUpRight className="size-4" />
                   </a>

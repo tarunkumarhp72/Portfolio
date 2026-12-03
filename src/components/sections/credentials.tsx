@@ -2,6 +2,7 @@ import { ArrowUpRight, GraduationCap } from "lucide-react";
 
 import { Section } from "@/components/layout/section";
 import { StaggerGroup, StaggerItem } from "@/components/motion/stagger";
+import { GitHubMark } from "@/components/ui/brand-icons";
 import { education, githubTelemetry, profile } from "@/data/profile";
 
 export function CredentialsSection() {
@@ -53,6 +54,7 @@ export function CredentialsSection() {
             rel="noreferrer"
             className="group inline-flex items-center gap-1.5 font-mono text-[0.65rem] uppercase tracking-[0.12em] text-signal-deep"
           >
+            <GitHubMark className="size-3.5" />
             @{profile.handle}
             <ArrowUpRight className="size-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
           </a>

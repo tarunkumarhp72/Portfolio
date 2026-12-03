@@ -5,11 +5,12 @@ import {
   useScroll,
   useSpring,
 } from "motion/react";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Briefcase, Building2, MapPin } from "lucide-react";
 
 import { Section } from "@/components/layout/section";
 import { StaggerGroup, StaggerItem } from "@/components/motion/stagger";
 import { Badge } from "@/components/ui/badge";
+import { LinkedInMark } from "@/components/ui/brand-icons";
 import { experience, profile } from "@/data/profile";
 
 export function ExperienceSection() {
@@ -65,10 +66,12 @@ export function ExperienceSection() {
                   />
 
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <h3 className="font-display text-2xl tracking-[-0.025em] sm:text-3xl">
-                      {company.name}
+                    <h3 className="inline-flex items-center gap-2 font-display text-2xl tracking-[-0.025em] sm:text-3xl">
+                      <Building2 className="size-5 shrink-0 text-signal-deep" aria-hidden="true" />
+                      <span>{company.name}</span>
                     </h3>
-                    <span className="font-mono text-[0.65rem] uppercase tracking-[0.1em] text-muted-foreground">
+                    <span className="inline-flex items-center gap-1.5 font-mono text-[0.65rem] uppercase tracking-[0.1em] text-muted-foreground">
+                      <MapPin className="size-3 shrink-0 text-signal-deep" aria-hidden="true" />
                       {company.mode} · {company.location}
                     </span>
                   </div>
@@ -100,8 +103,9 @@ export function ExperienceSection() {
 
                         <div className="rounded-md border border-line bg-paper-raised p-5 transition-colors hover:border-line-strong">
                           <div className="flex flex-wrap items-baseline justify-between gap-2">
-                            <h4 className="font-display text-xl tracking-[-0.02em] text-ink">
-                              {role.title}
+                            <h4 className="inline-flex items-center gap-2 font-display text-xl tracking-[-0.02em] text-ink">
+                              <Briefcase className="size-4 shrink-0 text-signal-deep" aria-hidden="true" />
+                              <span>{role.title}</span>
                             </h4>
                             {role.duration === "Current" && (
                               <span className="rounded-xs border border-live/40 bg-paper px-2 py-0.5 font-mono text-[0.6rem] uppercase tracking-[0.1em] text-live">
@@ -165,6 +169,7 @@ export function ExperienceSection() {
           rel="noreferrer"
           className="btn-tactile group inline-flex items-center gap-2 rounded-sm border border-line bg-paper-raised px-3.5 py-2 font-mono text-[0.6875rem] uppercase tracking-[0.12em] text-signal-deep hover:border-signal/60"
         >
+          <LinkedInMark className="size-3.5 text-[#0A66C2]" />
           View LinkedIn Profile
           <ArrowUpRight className="size-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
         </a>

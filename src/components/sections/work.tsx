@@ -5,13 +5,22 @@ import {
   motion,
   useReducedMotion,
 } from "motion/react";
-import { ArrowRight, ArrowUpRight, ExternalLink, GitFork, Globe, Star } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Code2,
+  ExternalLink,
+  GitFork,
+  Globe,
+  Star,
+} from "lucide-react";
 
 import { Section } from "@/components/layout/section";
 import { SpotlightSurface } from "@/components/motion/spotlight-surface";
 import { RepoArchive } from "@/components/sections/repo-archive";
 import { Badge } from "@/components/ui/badge";
 import { GitHubMark } from "@/components/ui/brand-icons";
+import { CategoryIcon, ProjectIcon } from "@/components/ui/project-icon";
 import {
   profile,
   projects,
@@ -83,6 +92,13 @@ export function WorkSection({
                       aria-hidden="true"
                     />
                   )}
+                  <CategoryIcon
+                    category={cat.id}
+                    className={cn(
+                      "relative z-10 size-3.5",
+                      selected ? "text-signal-deep" : "text-muted-foreground",
+                    )}
+                  />
                   <span className="relative z-10">{cat.label}</span>
                   <span className="relative z-10 font-mono text-[0.6rem] tabular-nums text-signal-deep">
                     {count}
@@ -99,6 +115,7 @@ export function WorkSection({
           rel="noreferrer"
           className="btn-tactile group inline-flex items-center gap-2 rounded-sm border border-line bg-paper-raised px-3 py-1.5 font-mono text-[0.6875rem] uppercase tracking-[0.1em] text-signal-deep hover:border-signal/60"
         >
+          <GitHubMark className="size-3.5" />
           All GitHub Repositories
           <ArrowUpRight className="size-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
         </a>
@@ -127,7 +144,8 @@ export function WorkSection({
                         {project.index}
                       </span>
                       <span className="h-3 w-px bg-line" aria-hidden="true" />
-                      <span className="font-mono text-[0.65rem] uppercase tracking-[0.1em] text-muted-foreground">
+                      <span className="inline-flex items-center gap-1 font-mono text-[0.65rem] uppercase tracking-[0.1em] text-muted-foreground">
+                        <Code2 className="size-3 text-signal-deep" aria-hidden="true" />
                         {project.language}
                       </span>
                       {project.stars ? (
@@ -163,12 +181,20 @@ export function WorkSection({
                     )}
                   </div>
 
-                  <h3 className="mt-4 font-display text-2xl leading-tight tracking-[-0.025em] text-ink transition-colors group-hover:text-signal">
-                    {project.name}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-ink-soft">
-                    {project.tagline}
-                  </p>
+                  <div className="mt-4 flex items-start gap-3">
+                    <ProjectIcon
+                      projectId={project.id}
+                      category={project.category}
+                    />
+                    <div className="min-w-0">
+                      <h3 className="font-display text-2xl leading-tight tracking-[-0.025em] text-ink transition-colors group-hover:text-signal">
+                        {project.name}
+                      </h3>
+                      <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">
+                        {project.tagline}
+                      </p>
+                    </div>
+                  </div>
                 </div>
 
                 <div className="mt-6">

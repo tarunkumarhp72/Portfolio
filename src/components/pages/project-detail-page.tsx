@@ -1,11 +1,17 @@
 import { motion, useReducedMotion } from "motion/react";
 import {
+  AlertCircle,
   ArrowLeft,
   ArrowRight,
   ArrowUpRight,
   CheckCircle2,
+  Code2,
+  Compass,
+  Cpu,
   ExternalLink,
   Globe,
+  Layers,
+  Network,
 } from "lucide-react";
 
 import { SystemMap } from "@/components/hero/system-map";
@@ -13,6 +19,7 @@ import { FastApiCliPreview } from "@/components/sections/fastapi-cli-preview";
 import { ProjectVisualPreview } from "@/components/sections/project-visual-preview";
 import { Badge } from "@/components/ui/badge";
 import { GitHubMark } from "@/components/ui/brand-icons";
+import { ProjectIcon } from "@/components/ui/project-icon";
 import { projects, type ProjectItem } from "@/data/profile";
 
 export function ProjectDetailPage({
@@ -62,8 +69,9 @@ export function ProjectDetailPage({
         <div className="flex flex-wrap items-center gap-2.5">
           <Badge
             variant="outline"
-            className="rounded-xs border-line bg-paper-raised px-2.5 py-0.5 font-mono text-[0.625rem] uppercase tracking-[0.1em] text-signal-deep"
+            className="inline-flex items-center gap-1.5 rounded-xs border-line bg-paper-raised px-2.5 py-0.5 font-mono text-[0.625rem] uppercase tracking-[0.1em] text-signal-deep"
           >
+            <Code2 className="size-3" aria-hidden="true" />
             {project.language}
           </Badge>
 
@@ -79,9 +87,16 @@ export function ProjectDetailPage({
           </span>
         </div>
 
-        <h1 className="display mt-4 text-[clamp(2.2rem,5vw,4rem)] text-pretty text-ink">
-          {project.name}
-        </h1>
+        <div className="mt-4 flex items-center gap-4">
+          <ProjectIcon
+            projectId={project.id}
+            category={project.category}
+            size="lg"
+          />
+          <h1 className="display text-[clamp(2.2rem,5vw,4rem)] text-pretty text-ink">
+            {project.name}
+          </h1>
+        </div>
 
         <p className="mt-4 max-w-[60ch] text-lg leading-relaxed text-ink-soft">
           {project.tagline}
@@ -132,21 +147,28 @@ export function ProjectDetailPage({
       <div className="mt-10 grid gap-8 lg:grid-cols-12">
         <div className="space-y-8 lg:col-span-7">
           <section className="rounded-md border border-line bg-paper-raised p-6">
-            <h2 className="eyebrow text-signal-deep">Overview</h2>
+            <h2 className="eyebrow inline-flex items-center gap-1.5 text-signal-deep">
+              <Compass className="size-3.5" aria-hidden="true" />
+              Overview
+            </h2>
             <p className="mt-3 text-base leading-relaxed text-ink-soft">
               {project.description}
             </p>
           </section>
 
           <section className="rounded-md border border-line bg-paper-raised p-6">
-            <h2 className="eyebrow text-signal-deep">Problem &amp; Constraints</h2>
+            <h2 className="eyebrow inline-flex items-center gap-1.5 text-signal-deep">
+              <AlertCircle className="size-3.5" aria-hidden="true" />
+              Problem &amp; Constraints
+            </h2>
             <p className="mt-3 text-sm leading-relaxed text-ink-soft sm:text-base">
               {project.problem}
             </p>
           </section>
 
           <section className="rounded-md border border-line bg-paper-raised p-6">
-            <h2 className="eyebrow text-signal-deep">
+            <h2 className="eyebrow inline-flex items-center gap-1.5 text-signal-deep">
+              <Cpu className="size-3.5" aria-hidden="true" />
               Architecture &amp; Engineering Solution
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-ink-soft sm:text-base">
@@ -157,7 +179,8 @@ export function ProjectDetailPage({
 
         <aside className="space-y-6 lg:col-span-5">
           <section className="rounded-md border border-line bg-paper-raised p-6">
-            <h2 className="eyebrow text-muted-foreground">
+            <h2 className="eyebrow inline-flex items-center gap-1.5 text-muted-foreground">
+              <CheckCircle2 className="size-3.5 text-signal-deep" aria-hidden="true" />
               Key Capabilities Delivered
             </h2>
             <ul className="mt-4 space-y-3">
@@ -174,7 +197,10 @@ export function ProjectDetailPage({
           </section>
 
           <section className="rounded-md border border-line bg-paper-raised p-6">
-            <h2 className="eyebrow text-muted-foreground">Tech Stack</h2>
+            <h2 className="eyebrow inline-flex items-center gap-1.5 text-muted-foreground">
+              <Layers className="size-3.5 text-signal-deep" aria-hidden="true" />
+              Tech Stack
+            </h2>
             <div className="mt-4 flex flex-wrap gap-2">
               {project.stack.map((tech) => (
                 <Badge
@@ -191,7 +217,8 @@ export function ProjectDetailPage({
       </div>
 
       <div className="mt-10">
-        <p className="eyebrow mb-3 text-muted-foreground">
+        <p className="eyebrow mb-3 inline-flex items-center gap-1.5 text-muted-foreground">
+          <Network className="size-3.5 text-signal-deep" aria-hidden="true" />
           Interactive System Architecture Diagram
         </p>
         <SystemMap lockedPresetId={project.id} />

@@ -1,7 +1,16 @@
+import { AudioLines, Database, Layers, Server, type LucideIcon } from "lucide-react";
+
 import { Section } from "@/components/layout/section";
 import { SpotlightSurface } from "@/components/motion/spotlight-surface";
 import { StaggerGroup, StaggerItem } from "@/components/motion/stagger";
 import { capabilities, profile } from "@/data/profile";
+
+const CAPABILITY_ICONS: Record<string, LucideIcon> = {
+  "01": Server,
+  "02": Database,
+  "03": AudioLines,
+  "04": Layers,
+};
 
 export function ProfileSection() {
   return (
@@ -47,39 +56,43 @@ export function ProfileSection() {
             What I Architect &amp; Ship
           </p>
           <StaggerGroup className="mt-4 grid gap-4 sm:grid-cols-2">
-            {capabilities.map((cap) => (
-              <StaggerItem key={cap.index}>
-                <SpotlightSurface className="flex h-full flex-col justify-between rounded-md border border-line bg-paper-raised p-5 transition-colors hover:border-line-strong">
-                  <div>
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono text-[0.65rem] tabular-nums text-signal-deep">
-                        {cap.index}
-                      </span>
-                      <span className="font-mono text-[0.6rem] uppercase tracking-[0.08em] text-muted-foreground">
-                        {cap.metric}
-                      </span>
+            {capabilities.map((cap) => {
+              const Icon = CAPABILITY_ICONS[cap.index] ?? Layers;
+              return (
+                <StaggerItem key={cap.index}>
+                  <SpotlightSurface className="flex h-full flex-col justify-between rounded-md border border-line bg-paper-raised p-5 transition-colors hover:border-line-strong">
+                    <div>
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="inline-flex items-center gap-1.5 font-mono text-[0.65rem] tabular-nums text-signal-deep">
+                          <Icon className="size-3.5" aria-hidden="true" />
+                          {cap.index}
+                        </span>
+                        <span className="font-mono text-[0.6rem] uppercase tracking-[0.08em] text-muted-foreground">
+                          {cap.metric}
+                        </span>
+                      </div>
+                      <h3 className="mt-3 font-display text-xl tracking-[-0.02em] text-ink">
+                        {cap.title}
+                      </h3>
+                      <p className="mt-2 text-sm leading-relaxed text-ink-soft">
+                        {cap.summary}
+                      </p>
                     </div>
-                    <h3 className="mt-3 font-display text-xl tracking-[-0.02em] text-ink">
-                      {cap.title}
-                    </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-ink-soft">
-                      {cap.summary}
-                    </p>
-                  </div>
 
-                  <div className="mt-4 flex flex-wrap gap-1.5 border-t border-line pt-3">
-                    {cap.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="rounded-xs border border-line bg-paper px-2 py-0.5 font-mono text-[0.6rem] uppercase tracking-[0.08em] text-muted-foreground"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                </SpotlightSurface>
-              </StaggerItem>
-            ))}
+                    <div className="mt-4 flex flex-wrap gap-1.5 border-t border-line pt-3">
+                      {cap.tags.map((tag) => (
+                        <span
+                          key={tag}
+                          className="rounded-xs border border-line bg-paper px-2 py-0.5 font-mono text-[0.6rem] uppercase tracking-[0.08em] text-muted-foreground"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                  </SpotlightSurface>
+                </StaggerItem>
+              );
+            })}
           </StaggerGroup>
         </div>
       </div>

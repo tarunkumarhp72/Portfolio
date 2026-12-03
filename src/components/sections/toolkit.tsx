@@ -1,8 +1,14 @@
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Cpu, Database, Server, type LucideIcon } from "lucide-react";
 
 import { Section } from "@/components/layout/section";
 import { StaggerGroup, StaggerItem } from "@/components/motion/stagger";
 import { toolkit } from "@/data/profile";
+
+const GROUP_ICONS: Record<string, LucideIcon> = {
+  backend: Server,
+  data: Database,
+  "ai-infra": Cpu,
+};
 
 export function ToolkitSection({
   onSelectProject,
@@ -17,16 +23,25 @@ export function ToolkitSection({
       description="Production tools used across APIs, databases, background queues, voice AI, and full-stack delivery."
     >
       <StaggerGroup className="grid gap-4 md:grid-cols-3">
-        {toolkit.map((group) => (
-          <StaggerItem key={group.id}>
-            <div className="flex h-full flex-col justify-between rounded-md border border-line bg-paper-raised p-6">
-              <div>
-                <h3 className="font-display text-lg tracking-[-0.02em] text-ink">
-                  {group.group}
-                </h3>
-                <p className="mt-1 font-mono text-[0.65rem] uppercase tracking-[0.1em] text-muted-foreground">
-                  {group.caption}
-                </p>
+        {toolkit.map((group) => {
+          const GroupIcon = GROUP_ICONS[group.id] ?? Server;
+          return (
+            <StaggerItem key={group.id}>
+              <div className="flex h-full flex-col justify-between rounded-md border border-line bg-paper-raised p-6">
+                <div>
+                  <div className="flex items-center gap-2.5">
+                    <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-sm border border-line bg-paper text-signal-deep">
+                      <GroupIcon className="size-4" aria-hidden="true" />
+                    </span>
+                    <div>
+                      <h3 className="font-display text-lg tracking-[-0.02em] text-ink">
+                        {group.group}
+                      </h3>
+                      <p className="font-mono text-[0.65rem] uppercase tracking-[0.1em] text-muted-foreground">
+                        {group.caption}
+                      </p>
+                    </div>
+                  </div>
 
                 <ul className="mt-5">
                   {group.items.map((item) => {
@@ -70,7 +85,8 @@ export function ToolkitSection({
               </div>
             </div>
           </StaggerItem>
-        ))}
+          );
+        })}
       </StaggerGroup>
 
       <p className="mt-5 max-w-[66ch] text-xs leading-relaxed text-muted-foreground">

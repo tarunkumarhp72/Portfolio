@@ -1,9 +1,9 @@
 import * as React from "react";
-import { ArrowUpRight, Check, Mail, Send } from "lucide-react";
+import { ArrowUpRight, Check, FileText, Send } from "lucide-react";
 
 import { CopyButton } from "@/components/animate-ui/components/buttons/copy";
 import { Reveal } from "@/components/motion/reveal";
-import { GitHubMark } from "@/components/ui/brand-icons";
+import { GitHubMark, GmailMark, LinkedInMark } from "@/components/ui/brand-icons";
 import {
   Tooltip,
   TooltipContent,
@@ -89,7 +89,7 @@ export function ContactSection({
                 </p>
 
                 <div className="mt-6 inline-flex flex-wrap items-center gap-2.5 rounded-sm border border-night-line bg-night-raised px-3.5 py-2">
-                  <Mail className="size-4 text-night-signal" />
+                  <GmailMark className="size-4 shrink-0" />
                   <a
                     href={`mailto:${profile.email}`}
                     className="font-mono text-xs text-night-ink transition-colors hover:text-night-signal sm:text-sm"
@@ -117,6 +117,7 @@ export function ContactSection({
                     rel="noreferrer"
                     className="btn-tactile group inline-flex min-h-10 items-center gap-2 rounded-sm border border-night-line bg-night-raised px-4 text-xs font-medium text-night-ink hover:border-night-ink"
                   >
+                    <LinkedInMark className="size-3.5 text-[#0A66C2]" />
                     LinkedIn
                     <ArrowUpRight className="size-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                   </a>
@@ -137,6 +138,7 @@ export function ContactSection({
                     onClick={onOpenResume}
                     className="btn-tactile inline-flex min-h-10 items-center gap-2 rounded-sm border border-night-line bg-night-raised px-4 text-xs font-medium text-night-ink hover:border-night-ink"
                   >
+                    <FileText className="size-3.5 text-night-signal" />
                     View / Print Resume
                   </button>
                 </div>

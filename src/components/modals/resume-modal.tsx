@@ -1,7 +1,24 @@
 import { Dialog as DialogPrimitive } from "radix-ui";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { ArrowUpRight, Printer, X } from "lucide-react";
+import {
+  ArrowUpRight,
+  Briefcase,
+  ChevronRight,
+  FileText,
+  FolderGit2,
+  GraduationCap,
+  Layers,
+  MapPin,
+  Printer,
+  X,
+} from "lucide-react";
 
+import {
+  GitHubMark,
+  GmailMark,
+  LinkedInMark,
+} from "@/components/ui/brand-icons";
+import { ProjectIcon } from "@/components/ui/project-icon";
 import {
   education,
   experience,
@@ -59,9 +76,37 @@ export function ResumeModal({
                     <DialogPrimitive.Description className="mt-1 text-xs text-ink-soft sm:text-sm">
                       {profile.linkedInTagline}
                     </DialogPrimitive.Description>
-                    <p className="mt-2 font-mono text-[0.65rem] text-muted-foreground">
-                      {profile.location} · {profile.email} · github.com/{profile.handle}
-                    </p>
+                    <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-[0.68rem] text-muted-foreground">
+                      <span className="inline-flex items-center gap-1.5">
+                        <MapPin className="size-3.5 shrink-0 text-signal-deep" />
+                        <span>{profile.location}</span>
+                      </span>
+                      <a
+                        href={`mailto:${profile.email}`}
+                        className="inline-flex items-center gap-1.5 text-ink-soft transition-colors hover:text-signal-deep"
+                      >
+                        <GmailMark className="size-3.5 shrink-0" />
+                        <span>{profile.email}</span>
+                      </a>
+                      <a
+                        href={profile.github}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1.5 text-ink-soft transition-colors hover:text-signal-deep"
+                      >
+                        <GitHubMark className="size-3.5 shrink-0 text-ink" />
+                        <span>github.com/{profile.handle}</span>
+                      </a>
+                      <a
+                        href={profile.linkedIn}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1.5 text-ink-soft transition-colors hover:text-signal-deep"
+                      >
+                        <LinkedInMark className="size-3.5 shrink-0 text-[#0A66C2]" />
+                        <span>LinkedIn</span>
+                      </a>
+                    </div>
                   </div>
 
                   <div className="flex items-center gap-2 print:hidden">
@@ -84,14 +129,20 @@ export function ResumeModal({
 
                 <div className="mt-6 space-y-6 text-sm">
                   <div>
-                    <h3 className="eyebrow text-muted-foreground">Summary</h3>
+                    <h3 className="eyebrow inline-flex items-center gap-1.5 text-muted-foreground">
+                      <FileText className="size-3.5 text-signal-deep" />
+                      Summary
+                    </h3>
                     <p className="mt-2 leading-relaxed text-ink-soft">
                       {profile.summary}
                     </p>
                   </div>
 
                   <div>
-                    <h3 className="eyebrow text-muted-foreground">Experience</h3>
+                    <h3 className="eyebrow inline-flex items-center gap-1.5 text-muted-foreground">
+                      <Briefcase className="size-3.5 text-signal-deep" />
+                      Experience
+                    </h3>
                     {experience.map((comp) => (
                       <div key={comp.name} className="mt-3 space-y-4">
                         <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -117,7 +168,10 @@ export function ResumeModal({
                             </div>
                             <ul className="mt-1.5 space-y-1 text-xs leading-relaxed text-muted-foreground">
                               {role.highlights.map((h) => (
-                                <li key={h}>• {h}</li>
+                                <li key={h} className="flex items-start gap-1.5">
+                                  <ChevronRight className="mt-0.5 size-3 shrink-0 text-signal-deep" />
+                                  <span>{h}</span>
+                                </li>
                               ))}
                             </ul>
                           </div>
@@ -127,7 +181,8 @@ export function ResumeModal({
                   </div>
 
                   <div>
-                    <h3 className="eyebrow text-muted-foreground">
+                    <h3 className="eyebrow inline-flex items-center gap-1.5 text-muted-foreground">
+                      <FolderGit2 className="size-3.5 text-signal-deep" />
                       Key Engineering Projects
                     </h3>
                     <div className="mt-3 grid gap-3 sm:grid-cols-2">
@@ -137,19 +192,25 @@ export function ResumeModal({
                           className="rounded-sm border border-line bg-paper p-3"
                         >
                           <div className="flex items-center justify-between gap-2">
-                            <span className="font-medium text-ink">
-                              {proj.name}
+                            <span className="inline-flex min-w-0 items-center gap-2 font-medium text-ink">
+                              <ProjectIcon
+                                projectId={proj.id}
+                                category={proj.category}
+                                size="sm"
+                              />
+                              <span className="truncate">{proj.name}</span>
                             </span>
                             <a
                               href={proj.githubUrl}
                               target="_blank"
                               rel="noreferrer"
-                              className="inline-flex items-center gap-0.5 font-mono text-[0.6rem] text-signal-deep hover:underline"
+                              className="inline-flex shrink-0 items-center gap-1 font-mono text-[0.6rem] text-signal-deep hover:underline"
                             >
+                              <GitHubMark className="size-3" />
                               Repo <ArrowUpRight className="size-3" />
                             </a>
                           </div>
-                          <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+                          <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
                             {proj.tagline}
                           </p>
                         </div>
@@ -159,7 +220,8 @@ export function ResumeModal({
 
                   <div className="grid gap-5 sm:grid-cols-2">
                     <div>
-                      <h3 className="eyebrow text-muted-foreground">
+                      <h3 className="eyebrow inline-flex items-center gap-1.5 text-muted-foreground">
+                        <GraduationCap className="size-3.5 text-signal-deep" />
                         Education
                       </h3>
                       <div className="mt-2.5 space-y-3">
@@ -180,7 +242,8 @@ export function ResumeModal({
                     </div>
 
                     <div>
-                      <h3 className="eyebrow text-muted-foreground">
+                      <h3 className="eyebrow inline-flex items-center gap-1.5 text-muted-foreground">
+                        <Layers className="size-3.5 text-signal-deep" />
                         Core Stack
                       </h3>
                       <div className="mt-2.5 space-y-2 text-xs text-ink-soft">

@@ -13,3 +13,50 @@ export function GitHubMark({ className, ...props }: SVGProps<SVGSVGElement>) {
     </svg>
   );
 }
+
+export function LinkedInMark({ className, ...props }: SVGProps<SVGSVGElement>) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+      className={className}
+      {...props}
+    >
+      <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+    </svg>
+  );
+}
+
+export function GmailMark({ className, ...props }: SVGProps<SVGSVGElement>) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      aria-hidden="true"
+      className={className}
+      {...props}
+    >
+      <path
+        d="M22 6.75V18a1.5 1.5 0 0 1-1.5 1.5H17.5V10.7L12 14.825 6.5 10.7V19.5H3.5A1.5 1.5 0 0 1 2 18V6.75C2 5.41 3.53 4.64 4.6 5.44L6.5 6.865 12 10.99l5.5-4.125 1.9-1.425C20.47 4.64 22 5.41 22 6.75Z"
+        fill="#EA4335"
+      />
+      <path
+        d="M2 6.75V18a1.5 1.5 0 0 0 1.5 1.5H6.5V10.7L2 7.325V6.75Z"
+        fill="#4285F4"
+      />
+      <path
+        d="M22 6.75V18a1.5 1.5 0 0 1-1.5 1.5H17.5V10.7L22 7.325V6.75Z"
+        fill="#34A853"
+      />
+      <path
+        d="M17.5 10.7V6.865l1.9-1.425A1.625 1.625 0 0 1 22 6.75v.575L17.5 10.7Z"
+        fill="#FBBC05"
+      />
+      <path
+        d="M6.5 10.7V6.865L4.6 5.44A1.625 1.625 0 0 0 2 6.75v.575L6.5 10.7Z"
+        fill="#C5221F"
+      />
+    </svg>
+  );
+}
