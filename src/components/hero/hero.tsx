@@ -31,10 +31,12 @@ export function Hero({
   theme,
   onOpenCommand,
   onOpenResume,
+  onOpenProject,
 }: {
   theme: ThemeMode;
   onOpenCommand: () => void;
   onOpenResume: () => void;
+  onOpenProject?: (projectId: string) => void;
 }) {
   const [specialtyIdx, setSpecialtyIdx] = React.useState(0);
   const [workbenchTab, setWorkbenchTab] = React.useState<"topology" | "terminal">(
@@ -282,7 +284,7 @@ export function Hero({
                 exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
                 transition={{ duration: 0.18 }}
               >
-                <HeroTerminal />
+                <HeroTerminal onOpenProject={onOpenProject} />
               </motion.div>
             )}
           </AnimatePresence>

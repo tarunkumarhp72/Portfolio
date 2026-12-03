@@ -119,6 +119,7 @@ export function App() {
                   theme={theme}
                   onOpenCommand={() => setCommandOpen(true)}
                   onOpenResume={() => setResumeOpen(true)}
+                  onOpenProject={openProjectPage}
                 />
                 <ProfileSection />
                 <WorkSection onOpenProject={openProjectPage} />
