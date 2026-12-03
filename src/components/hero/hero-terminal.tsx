@@ -631,7 +631,16 @@ export function HeroTerminal({
                 className="space-y-1"
               >
                 <div className="flex items-center gap-2 text-signal-deep">
-                  <span className="text-muted-foreground">{entry.cwd}</span>
+                  <span
+                    className={cn(
+                      "rounded-xs px-1 py-0.5 text-[0.68rem]",
+                      entry.cwd !== "~"
+                        ? "bg-signal-wash/30 text-signal-deep"
+                        : "text-muted-foreground",
+                    )}
+                  >
+                    {entry.cwd}
+                  </span>
                   <span>$</span>
                   <span className="text-ink">{entry.cmd}</span>
                 </div>
@@ -767,9 +776,17 @@ export function HeroTerminal({
             className="flex items-center gap-2 rounded-xs border border-line bg-paper px-2.5 py-1.5 focus-within:border-signal/60"
           >
             <Terminal className="size-3.5 shrink-0 text-signal-deep" />
-            <span className="hidden shrink-0 font-mono text-[0.68rem] text-muted-foreground sm:inline">
-              {promptPrefix}$
+            <span
+              className={cn(
+                "inline-flex shrink-0 items-center rounded-xs px-1.5 py-0.5 font-mono text-[0.68rem] transition-colors",
+                cwdProject
+                  ? "border border-signal/35 bg-signal-wash/35 text-signal-deep"
+                  : "bg-paper-sunk text-ink-soft",
+              )}
+            >
+              {promptPrefix}
             </span>
+            <span className="shrink-0 font-mono text-xs text-signal-deep">$</span>
 
             <div className="relative flex min-w-0 flex-1 items-center">
               {ghostSuffix && (
@@ -787,13 +804,12 @@ export function HeroTerminal({
                 value={input}
                 onChange={handleInputChange}
                 onKeyDown={handleKeyDown}
-                placeholder='Type "help", "cd ai-voice-agent", "open ..."'
                 aria-label="Interactive terminal input"
                 aria-autocomplete="list"
                 aria-expanded={showSuggestions}
                 autoComplete="off"
                 spellCheck={false}
-                className="relative z-10 w-full bg-transparent p-0 font-mono text-xs leading-normal text-ink outline-none placeholder:text-muted-foreground"
+                className="relative z-10 w-full bg-transparent p-0 font-mono text-xs leading-normal text-ink outline-none"
               />
             </div>
 
