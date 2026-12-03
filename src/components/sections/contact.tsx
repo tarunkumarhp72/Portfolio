@@ -50,23 +50,23 @@ export function ContactSection({
       aria-labelledby="contact-title"
       className="mx-auto max-w-7xl scroll-mt-24 px-4 pb-24 sm:px-6 lg:px-8 lg:pb-16"
     >
-      <div className="relative overflow-hidden rounded-md border border-night-line bg-night px-6 py-12 text-night-ink sm:px-10 sm:py-16 lg:px-14 lg:py-18">
+      <div className="relative overflow-hidden rounded-md border border-line bg-paper-raised px-6 py-12 text-ink sm:px-10 sm:py-16 lg:px-14 lg:py-18">
         <div
-          className="pointer-events-none absolute inset-0 opacity-[0.06]"
+          className="pointer-events-none absolute inset-0 opacity-60"
           style={{
             backgroundImage:
-              "linear-gradient(to right, #e9eae2 1px, transparent 1px), linear-gradient(to bottom, #e9eae2 1px, transparent 1px)",
+              "linear-gradient(to right, var(--line) 1px, transparent 1px), linear-gradient(to bottom, var(--line) 1px, transparent 1px)",
             backgroundSize: "36px 36px",
           }}
           aria-hidden="true"
         />
 
         <div className="relative">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-night-line pb-4">
-            <p className="eyebrow text-night-muted">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-4">
+            <p className="eyebrow text-signal-deep">
               06 / Contact
             </p>
-            <p className="eyebrow text-night-muted">
+            <p className="eyebrow text-muted-foreground">
               {profile.shortLocation} &mdash; {time} IST
             </p>
           </div>
@@ -76,23 +76,23 @@ export function ContactSection({
               <div className="lg:col-span-6">
                 <h2
                   id="contact-title"
-                  className="display max-w-[16ch] text-[clamp(2.1rem,4.4vw,3.75rem)] text-balance text-night-ink"
+                  className="display max-w-[16ch] text-[clamp(2.1rem,4.4vw,3.75rem)] text-balance text-ink"
                 >
                   Building something in{" "}
-                  <span className="text-night-signal">Python, AI, or SaaS?</span>
+                  <span className="text-signal-deep">Python, AI, or SaaS?</span>
                 </h2>
 
-                <p className="mt-6 max-w-[46ch] text-base leading-relaxed text-night-muted">
+                <p className="mt-6 max-w-[46ch] text-base leading-relaxed text-ink-soft">
                   Open to Python backend engineering roles, FastAPI/Django
                   architectures, real-time AI voice systems, and high-impact
                   full-stack builds.
                 </p>
 
-                <div className="mt-6 inline-flex flex-wrap items-center gap-2.5 rounded-sm border border-night-line bg-night-raised px-3.5 py-2">
+                <div className="mt-6 inline-flex flex-wrap items-center gap-2.5 rounded-sm border border-line bg-paper px-3.5 py-2">
                   <GmailMark className="size-4 shrink-0" />
                   <a
                     href={`mailto:${profile.email}`}
-                    className="font-mono text-xs text-night-ink transition-colors hover:text-night-signal sm:text-sm"
+                    className="font-mono text-xs text-ink transition-colors hover:text-signal-deep sm:text-sm"
                   >
                     {profile.email}
                   </a>
@@ -103,7 +103,7 @@ export function ContactSection({
                         ariaLabel="Copy email address"
                         variant="outline"
                         size="xs"
-                        className="border-night-line bg-transparent text-night-ink hover:border-night-ink hover:bg-night [&_svg]:text-night-muted"
+                        className="border-line bg-paper-raised text-ink hover:border-signal/60 hover:bg-paper [&_svg]:text-muted-foreground"
                       />
                     </TooltipTrigger>
                     <TooltipContent side="top">Copy email</TooltipContent>
@@ -115,7 +115,7 @@ export function ContactSection({
                     href={profile.linkedIn}
                     target="_blank"
                     rel="noreferrer"
-                    className="btn-tactile group inline-flex min-h-10 items-center gap-2 rounded-sm border border-night-line bg-night-raised px-4 text-xs font-medium text-night-ink hover:border-night-ink"
+                    className="btn-tactile group inline-flex min-h-10 items-center gap-2 rounded-sm border border-line bg-paper px-4 text-xs font-medium text-ink hover:border-signal/60"
                   >
                     <LinkedInMark className="size-3.5 text-[#0A66C2]" />
                     LinkedIn
@@ -126,9 +126,9 @@ export function ContactSection({
                     href={profile.githubReposUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="btn-tactile group inline-flex min-h-10 items-center gap-2 rounded-sm border border-night-line bg-night-raised px-4 text-xs font-medium text-night-ink hover:border-night-ink"
+                    className="btn-tactile group inline-flex min-h-10 items-center gap-2 rounded-sm border border-line bg-paper px-4 text-xs font-medium text-ink hover:border-signal/60"
                   >
-                    <GitHubMark className="size-3.5 text-night-signal" />
+                    <GitHubMark className="size-3.5 text-signal-deep" />
                     GitHub ({profile.repoCount})
                     <ArrowUpRight className="size-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                   </a>
@@ -136,9 +136,9 @@ export function ContactSection({
                   <button
                     type="button"
                     onClick={onOpenResume}
-                    className="btn-tactile inline-flex min-h-10 items-center gap-2 rounded-sm border border-night-line bg-night-raised px-4 text-xs font-medium text-night-ink hover:border-night-ink"
+                    className="btn-tactile inline-flex min-h-10 items-center gap-2 rounded-sm border border-line bg-paper px-4 text-xs font-medium text-ink hover:border-signal/60"
                   >
-                    <FileText className="size-3.5 text-night-signal" />
+                    <FileText className="size-3.5 text-signal-deep" />
                     View / Print Resume
                   </button>
                 </div>
@@ -146,12 +146,12 @@ export function ContactSection({
 
               <form
                 onSubmit={handleSubmit}
-                className="rounded-md border border-night-line bg-night-raised p-5 sm:p-6 lg:col-span-6"
+                className="rounded-md border border-line bg-paper p-5 sm:p-6 lg:col-span-6"
               >
-                <p className="eyebrow text-night-muted">Quick Inquiry Composer</p>
+                <p className="eyebrow text-muted-foreground">Quick Inquiry Composer</p>
 
                 <div className="mt-4">
-                  <span className="block font-mono text-[0.625rem] uppercase tracking-[0.1em] text-night-muted">
+                  <span className="block font-mono text-[0.625rem] uppercase tracking-[0.1em] text-muted-foreground">
                     Topic
                   </span>
                   <div className="mt-2 flex flex-wrap gap-1.5">
@@ -163,8 +163,8 @@ export function ContactSection({
                         className={cn(
                           "btn-tactile rounded-xs border px-2.5 py-1.5 font-mono text-[0.625rem] uppercase tracking-[0.06em]",
                           topic === item
-                            ? "border-night-signal bg-night-signal/15 text-night-ink"
-                            : "border-night-line bg-night text-night-muted hover:text-night-ink",
+                            ? "border-signal bg-signal-wash/40 text-ink"
+                            : "border-line bg-paper-raised text-muted-foreground hover:border-line-strong hover:text-ink",
                         )}
                       >
                         {item}
@@ -176,7 +176,7 @@ export function ContactSection({
                 <div className="mt-4">
                   <label
                     htmlFor="contact-name"
-                    className="block font-mono text-[0.625rem] uppercase tracking-[0.1em] text-night-muted"
+                    className="block font-mono text-[0.625rem] uppercase tracking-[0.1em] text-muted-foreground"
                   >
                     Your Name
                   </label>
@@ -186,14 +186,14 @@ export function ContactSection({
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="Alex / Hiring Team"
-                    className="mt-1.5 h-10 w-full rounded-sm border border-night-line bg-night px-3 text-sm text-night-ink outline-none placeholder:text-night-muted/60 focus:border-night-signal"
+                    className="mt-1.5 h-10 w-full rounded-sm border border-line bg-paper-raised px-3 text-sm text-ink outline-none placeholder:text-muted-foreground/60 focus:border-signal"
                   />
                 </div>
 
                 <div className="mt-4">
                   <label
                     htmlFor="contact-message"
-                    className="block font-mono text-[0.625rem] uppercase tracking-[0.1em] text-night-muted"
+                    className="block font-mono text-[0.625rem] uppercase tracking-[0.1em] text-muted-foreground"
                   >
                     Message
                   </label>
@@ -203,18 +203,18 @@ export function ContactSection({
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
                     placeholder="Share role details, system scope, or project timeline..."
-                    className="mt-1.5 w-full rounded-sm border border-night-line bg-night p-3 text-sm text-night-ink outline-none placeholder:text-night-muted/60 focus:border-night-signal"
+                    className="mt-1.5 w-full rounded-sm border border-line bg-paper-raised p-3 text-sm text-ink outline-none placeholder:text-muted-foreground/60 focus:border-signal"
                   />
                 </div>
 
                 <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
                   <button
                     type="submit"
-                    className="btn-tactile inline-flex min-h-10 items-center gap-2 rounded-sm bg-night-ink px-5 text-xs font-medium text-night hover:bg-white"
+                    className="btn-tactile inline-flex min-h-10 items-center gap-2 rounded-sm bg-primary px-5 text-xs font-medium text-primary-foreground hover:bg-signal-deep"
                   >
                     {sentNotice ? (
                       <>
-                        <Check className="size-3.5 text-live" />
+                        <Check className="size-3.5" />
                         Opening Email Draft...
                       </>
                     ) : (
@@ -224,7 +224,7 @@ export function ContactSection({
                       </>
                     )}
                   </button>
-                  <span className="font-mono text-[0.6rem] uppercase tracking-[0.08em] text-night-muted">
+                  <span className="font-mono text-[0.6rem] uppercase tracking-[0.08em] text-muted-foreground">
                     {profile.email}
                   </span>
                 </div>
