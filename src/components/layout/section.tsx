@@ -24,7 +24,7 @@ export function Section({
       id={id}
       aria-labelledby={`${id}-title`}
       className={cn(
-        "mx-auto max-w-7xl scroll-mt-24 px-4 py-14 sm:px-6 lg:px-8 lg:py-20",
+        "mx-auto max-w-[1680px] scroll-mt-24 px-4 py-14 sm:px-6 lg:px-10 lg:py-20 xl:px-12",
         className,
       )}
     >

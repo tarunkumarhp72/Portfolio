@@ -46,7 +46,7 @@ export function ProjectDetailPage({
       initial={reduceMotion ? { opacity: 1 } : { opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-      className="mx-auto max-w-5xl px-4 pt-8 pb-24 sm:px-6 lg:px-8 lg:pt-12"
+      className="mx-auto max-w-[1520px] px-4 pt-8 pb-24 sm:px-6 lg:px-10 lg:pt-12 xl:px-12"
     >
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-5">
         <button

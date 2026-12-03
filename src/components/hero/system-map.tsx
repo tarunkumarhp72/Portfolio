@@ -791,7 +791,7 @@ export function SystemMap({
     activeNode !== null && pathNodes.includes(activeNode.id);
 
   return (
-    <div className="relative overflow-hidden rounded-md border border-line bg-paper-raised">
+    <div className="relative flex h-full flex-col justify-between overflow-hidden rounded-md border border-line bg-paper-raised">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line px-4 py-3">
         <div className="flex items-center gap-2">
           <Network className="size-3.5 text-signal-deep" aria-hidden="true" />
@@ -805,7 +805,7 @@ export function SystemMap({
             <div
               role="tablist"
               aria-label="Architecture topologies"
-              className="flex items-center gap-1 rounded-sm border border-line bg-paper p-0.5"
+              className="flex flex-wrap items-center gap-1 rounded-sm border border-line bg-paper p-0.5"
             >
               {visibleTabs.map((item) => {
                 const selected = item.id === preset.id;
@@ -840,7 +840,7 @@ export function SystemMap({
         )}
       </div>
 
-      <div className="relative overflow-hidden p-4">
+      <div className="relative flex-1 overflow-hidden p-4">
         <div
           className="field-grid pointer-events-none absolute inset-0 opacity-45"
           aria-hidden="true"
@@ -865,7 +865,7 @@ export function SystemMap({
           >
             <svg
               viewBox="0 0 400 356"
-              className="relative mx-auto block h-auto max-h-[380px] w-full max-w-[460px]"
+              className="relative mx-auto block h-auto max-h-[380px] w-full max-w-[520px]"
               role="img"
               aria-label={`${preset.title}: interactive architecture diagram`}
             >

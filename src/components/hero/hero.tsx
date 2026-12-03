@@ -3,6 +3,7 @@ import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from "motion/r
 import {
   ArrowDown,
   ArrowUpRight,
+  Columns2,
   Command,
   Cpu,
   FileText,
@@ -39,10 +40,31 @@ export function Hero({
   onOpenProject?: (projectId: string) => void;
 }) {
   const [specialtyIdx, setSpecialtyIdx] = React.useState(0);
-  const [workbenchTab, setWorkbenchTab] = React.useState<"topology" | "terminal">(
-    "topology",
+  const [isXlDesktop, setIsXlDesktop] = React.useState(() =>
+    typeof window !== "undefined" ? window.innerWidth >= 1280 : false,
+  );
+  const [workbenchTab, setWorkbenchTab] = React.useState<
+    "split" | "topology" | "terminal"
+  >(() =>
+    typeof window !== "undefined" && window.innerWidth >= 1280
+      ? "split"
+      : "topology",
   );
   const reduceMotion = useReducedMotion();
+
+  React.useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1280px)");
+    const onChange = (e: MediaQueryListEvent) => setIsXlDesktop(e.matches);
+    setIsXlDesktop(mq.matches);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
+
+  const effectiveTab = isXlDesktop
+    ? workbenchTab
+    : workbenchTab === "split"
+      ? "topology"
+      : workbenchTab;
 
   React.useEffect(() => {
     if (reduceMotion) return;
@@ -58,8 +80,8 @@ export function Hero({
       aria-labelledby="hero-title"
       className="relative overflow-x-clip pt-4 pb-10 sm:pt-6 lg:pt-8 lg:pb-14"
     >
-      <div className="mx-auto flex min-h-[calc(100svh-5.5rem)] max-w-7xl flex-col justify-between px-4 sm:px-6 lg:px-8">
-        <div className="grid flex-1 items-center gap-8 py-4 md:grid-cols-12 md:gap-8 lg:gap-12">
+      <div className="mx-auto flex min-h-[calc(100svh-5.5rem)] max-w-[1680px] flex-col justify-between px-4 sm:px-6 lg:px-10 xl:px-12">
+        <div className="grid flex-1 items-center gap-8 py-4 md:grid-cols-12 md:gap-8 lg:gap-12 xl:gap-16">
           {/* LEFT: Clean Framed Square Portrait */}
           <div className="min-w-0 md:col-span-6 lg:col-span-5">
             <AsciiPortrait theme={theme} />
@@ -105,7 +127,7 @@ export function Hero({
               </LineReveal>
             </h1>
 
-            <div className="mt-6 max-w-[50ch]">
+            <div className="mt-6 max-w-[58ch]">
               <p className="text-base leading-relaxed text-ink-soft sm:text-[1.05rem]">
                 Software Engineer at{" "}
                 <strong className="font-semibold text-ink">
@@ -205,7 +227,7 @@ export function Hero({
       </div>
 
       {/* Interactive Architecture & Live Terminal Workbench */}
-      <div className="mx-auto mt-10 max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto mt-10 max-w-[1680px] px-4 sm:px-6 lg:px-10 xl:px-12">
         <div className="rounded-md border border-line bg-paper-raised p-4 sm:p-5">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
             <div>
@@ -219,15 +241,37 @@ export function Hero({
               <div className="flex items-center gap-1 rounded-sm border border-line bg-paper p-0.5">
                 <button
                   type="button"
-                  onClick={() => setWorkbenchTab("topology")}
+                  onClick={() => setWorkbenchTab("split")}
                   className={cn(
-                    "btn-tactile relative inline-flex items-center gap-1.5 whitespace-nowrap rounded-xs px-3 py-1.5 font-mono text-[0.65rem] uppercase tracking-[0.08em]",
-                    workbenchTab === "topology"
+                    "btn-tactile relative hidden items-center gap-1.5 whitespace-nowrap rounded-xs px-3 py-1.5 font-mono text-[0.65rem] uppercase tracking-[0.08em] xl:inline-flex",
+                    effectiveTab === "split"
                       ? "text-ink"
                       : "text-muted-foreground hover:text-ink",
                   )}
                 >
-                  {workbenchTab === "topology" && (
+                  {effectiveTab === "split" && (
+                    <motion.span
+                      layoutId="workbench-mode-pill"
+                      transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                      className="absolute inset-0 rounded-xs bg-paper-sunk"
+                      aria-hidden="true"
+                    />
+                  )}
+                  <Columns2 className="relative z-10 size-3.5 text-signal-deep" />
+                  <span className="relative z-10">Split View</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setWorkbenchTab("topology")}
+                  className={cn(
+                    "btn-tactile relative inline-flex items-center gap-1.5 whitespace-nowrap rounded-xs px-3 py-1.5 font-mono text-[0.65rem] uppercase tracking-[0.08em]",
+                    effectiveTab === "topology"
+                      ? "text-ink"
+                      : "text-muted-foreground hover:text-ink",
+                  )}
+                >
+                  {effectiveTab === "topology" && (
                     <motion.span
                       layoutId="workbench-mode-pill"
                       transition={{ type: "spring", stiffness: 420, damping: 32 }}
@@ -244,12 +288,12 @@ export function Hero({
                   onClick={() => setWorkbenchTab("terminal")}
                   className={cn(
                     "btn-tactile relative inline-flex items-center gap-1.5 whitespace-nowrap rounded-xs px-3 py-1.5 font-mono text-[0.65rem] uppercase tracking-[0.08em]",
-                    workbenchTab === "terminal"
+                    effectiveTab === "terminal"
                       ? "text-ink"
                       : "text-muted-foreground hover:text-ink",
                   )}
                 >
-                  {workbenchTab === "terminal" && (
+                  {effectiveTab === "terminal" && (
                     <motion.span
                       layoutId="workbench-mode-pill"
                       transition={{ type: "spring", stiffness: 420, damping: 32 }}
@@ -267,7 +311,23 @@ export function Hero({
           </div>
 
           <AnimatePresence mode="wait">
-            {workbenchTab === "topology" ? (
+            {effectiveTab === "split" ? (
+              <motion.div
+                key="split"
+                initial={reduceMotion ? { opacity: 1 } : { opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
+                transition={{ duration: 0.18 }}
+                className="grid items-stretch gap-5 xl:grid-cols-12"
+              >
+                <div className="min-w-0 xl:col-span-7">
+                  <SystemMap />
+                </div>
+                <div className="min-w-0 xl:col-span-5">
+                  <HeroTerminal onOpenProject={onOpenProject} />
+                </div>
+              </motion.div>
+            ) : effectiveTab === "topology" ? (
               <motion.div
                 key="topology"
                 initial={reduceMotion ? { opacity: 1 } : { opacity: 0, y: 6 }}

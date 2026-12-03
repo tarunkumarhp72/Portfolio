@@ -48,7 +48,7 @@ export function ContactSection({
     <section
       id="contact"
       aria-labelledby="contact-title"
-      className="mx-auto max-w-7xl scroll-mt-24 px-4 pb-24 sm:px-6 lg:px-8 lg:pb-16"
+      className="mx-auto max-w-[1680px] scroll-mt-24 px-4 pb-24 sm:px-6 lg:px-10 lg:pb-16 xl:px-12"
     >
       <div className="relative overflow-hidden rounded-md border border-line bg-paper-raised px-6 py-12 text-ink sm:px-10 sm:py-16 lg:px-14 lg:py-18">
         <div

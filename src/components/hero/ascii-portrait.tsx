@@ -11,7 +11,7 @@ export function AsciiPortrait({
 }) {
   return (
     <div
-      className="group relative mx-auto aspect-square w-full max-w-[460px] overflow-hidden select-none"
+      className="group relative mx-auto aspect-square w-full max-w-[440px] overflow-hidden select-none lg:max-w-[500px] xl:max-w-[540px]"
       role="img"
       aria-label={`Portrait of ${profile.name}`}
     >

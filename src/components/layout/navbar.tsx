@@ -37,8 +37,8 @@ export function Navbar({
   const time = useLocalTime();
 
   return (
-    <header className="sticky top-0 z-40 px-3 pt-3 sm:px-6 sm:pt-4 print:hidden">
-      <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-3 rounded-lg border border-line bg-paper-raised/92 px-3.5 shadow-[0_4px_20px_-8px_rgba(20,18,14,0.08)] backdrop-blur-md sm:px-5">
+    <header className="sticky top-0 z-40 px-4 pt-3 sm:px-6 sm:pt-4 lg:px-10 xl:px-12 print:hidden">
+      <div className="mx-auto flex h-14 max-w-[1680px] items-center justify-between gap-3 rounded-lg border border-line bg-paper-raised/92 px-3.5 shadow-[0_4px_20px_-8px_rgba(20,18,14,0.08)] backdrop-blur-md sm:px-5">
         <a
           href="#top"
           onClick={(e) => {
