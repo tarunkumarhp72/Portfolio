@@ -5,13 +5,11 @@ import {
   ArrowUpRight,
   Command,
   Cpu,
-  Eye,
   FileText,
-  Grid3x3,
   Terminal,
 } from "lucide-react";
 
-import { AsciiPortrait, type PortraitMode } from "@/components/hero/ascii-portrait";
+import { AsciiPortrait } from "@/components/hero/ascii-portrait";
 import { HeroTerminal } from "@/components/hero/hero-terminal";
 import { SystemMap } from "@/components/hero/system-map";
 import { TechMarquee } from "@/components/hero/tech-marquee";
@@ -39,7 +37,6 @@ export function Hero({
   onOpenResume: () => void;
 }) {
   const [specialtyIdx, setSpecialtyIdx] = React.useState(0);
-  const [portraitMode, setPortraitMode] = React.useState<PortraitMode>("ascii");
   const [workbenchTab, setWorkbenchTab] = React.useState<"topology" | "terminal">(
     "topology",
   );
@@ -61,17 +58,13 @@ export function Hero({
     >
       <div className="mx-auto flex min-h-[calc(100svh-5.5rem)] max-w-7xl flex-col justify-between px-4 sm:px-6 lg:px-8">
         <div className="grid flex-1 items-center gap-8 py-4 md:grid-cols-12 md:gap-8 lg:gap-12">
-          {/* LEFT: Interactive Portrait with Coral Halo */}
-          <div className="min-w-0 md:col-span-6 lg:col-span-6">
-            <AsciiPortrait
-              theme={theme}
-              mode={portraitMode}
-              onModeChange={setPortraitMode}
-            />
+          {/* LEFT: Clean Framed Square Portrait */}
+          <div className="min-w-0 md:col-span-6 lg:col-span-5">
+            <AsciiPortrait theme={theme} />
           </div>
 
           {/* RIGHT: Editorial Headline, Bio & Actions */}
-          <div className="min-w-0 md:col-span-6 lg:col-span-6">
+          <div className="min-w-0 md:col-span-6 lg:col-span-7">
             <div className="flex flex-wrap items-start justify-between gap-3 border-b border-line pb-3">
               <div className="inline-flex flex-wrap items-center gap-2 font-mono text-[0.625rem] uppercase tracking-[0.12em] text-muted-foreground">
                 <span>CS Soft Solutions · Mohali</span>
@@ -196,47 +189,7 @@ export function Hero({
           </div>
         </div>
 
-        {/* Full-width Portrait Control Strip */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line py-3">
-          <span className="font-mono text-[0.625rem] uppercase tracking-[0.12em] text-muted-foreground">
-            Hover portrait to clear ASCII &amp; inspect photo
-          </span>
-
-          <div
-            role="group"
-            aria-label="Portrait display mode"
-            className="flex items-center gap-1 rounded-md border border-line bg-paper-raised p-1"
-          >
-            {(
-              [
-                { id: "ascii", label: "ASCII", icon: Terminal },
-                { id: "halftone", label: "Halftone", icon: Grid3x3 },
-                { id: "clear", label: "Clear", icon: Eye },
-              ] as const
-            ).map((opt) => {
-              const active = portraitMode === opt.id;
-              const Icon = opt.icon;
-              return (
-                <button
-                  key={opt.id}
-                  type="button"
-                  onClick={() => setPortraitMode(opt.id)}
-                  className={cn(
-                    "btn-tactile inline-flex items-center gap-1.5 rounded-sm border px-2.5 py-1 font-mono text-[0.625rem] uppercase tracking-[0.08em]",
-                    active
-                      ? "border-signal/60 bg-signal-wash/50 text-ink"
-                      : "border-transparent text-muted-foreground hover:border-line hover:text-ink",
-                  )}
-                >
-                  <Icon className="size-3 text-signal-deep" />
-                  {opt.label}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
-        <dl className="mt-2 grid grid-cols-1 gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+        <dl className="mt-4 grid grid-cols-1 gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
           {facts.map((fact) => (
             <div key={fact.label} className="bg-paper-raised px-5 py-4">
               <dt className="eyebrow text-muted-foreground">{fact.label}</dt>
