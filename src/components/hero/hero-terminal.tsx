@@ -156,7 +156,8 @@ function getSuggestions(
           badge: "CMD",
           keywords: "cd .. back home parent",
         },
-        ...ALL_SUGGESTIONS,
+        // Inside a project directory, only suggest `cd ..` for `cd` (no sibling projects)
+        ...ALL_SUGGESTIONS.filter((item) => !item.cmd.startsWith("cd ")),
       ]
     : [...ALL_SUGGESTIONS];
 
@@ -276,6 +277,28 @@ function evaluateCommand(
 
   if (lower.startsWith("cd ")) {
     const target = trimmed.slice(3).trim();
+    if (cwdProject) {
+      if (target.startsWith("../")) {
+        const sibling = findProject(target.slice(3));
+        if (sibling) {
+          return {
+            lines: [
+              `Changed directory to ~/${sibling.id}`,
+              ...formatProjectInspect(sibling),
+            ],
+            nextCwdProject: sibling,
+            matchedProject: sibling,
+          };
+        }
+      }
+      return {
+        lines: [
+          `cd: no such subdirectory in ~/${cwdProject.id}: ${target}`,
+          'Run "cd .." to return to ~ before switching projects.',
+        ],
+      };
+    }
+
     const project = findProject(target);
     if (project) {
       return {
