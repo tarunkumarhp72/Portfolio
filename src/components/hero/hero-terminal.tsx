@@ -442,7 +442,7 @@ function evaluateCommand(
 
   return {
     lines: [
-      `tarun@mohali:~$ command not found: ${raw}`,
+      `shadow0007@:~$ command not found: ${raw}`,
       'Type "help", use Tab autocomplete, or click one of the quick commands below.',
     ],
   };
@@ -664,8 +664,7 @@ export function HeroTerminal({
       <div className="flex items-center justify-between border-b border-[#1d1d24] bg-[#0b0b0e] px-3.5 py-2 font-mono text-[0.65rem] text-zinc-400">
         <div className="flex min-w-0 items-center gap-2">
           <Terminal className="size-3.5 shrink-0 text-[#ff6b3d]" />
-          <span className="truncate text-zinc-300">tarun@mohali</span>
-          <span className="text-zinc-600">:</span>
+          <span className="truncate text-zinc-300">shadow0007@</span>
           <span
             className={cn(
               "truncate rounded-xs px-1.5 py-0.5 text-[0.62rem]",
@@ -716,8 +715,7 @@ export function HeroTerminal({
                 className="space-y-1"
               >
                 <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="text-emerald-400/90">tarun@mohali</span>
-                  <span className="text-zinc-600">:</span>
+                  <span className="text-emerald-400/90">shadow0007@</span>
                   <span
                     className={cn(
                       "rounded-xs px-1.5 py-0.5 text-[0.68rem]",
