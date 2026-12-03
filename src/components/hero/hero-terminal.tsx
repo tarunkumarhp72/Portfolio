@@ -683,7 +683,7 @@ export function HeroTerminal({
       {/* Scrollback viewport */}
       <div
         ref={scrollRef}
-        className="h-[296px] flex-1 space-y-2.5 overflow-y-auto bg-[#050506] p-3.5 font-mono text-[0.65rem] leading-snug xl:max-h-[430px]"
+        className="min-h-[320px] grow basis-auto space-y-2.5 overflow-y-auto bg-[#050506] p-4 font-mono text-[0.65rem] leading-snug sm:min-h-[340px] xl:max-h-[430px]"
       >
         <AnimatePresence initial={false}>
           {history.length === 0 ? (
