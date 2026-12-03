@@ -1,109 +1,86 @@
 import { Section } from "@/components/layout/section";
-import { profile } from "@/data/profile";
-
-const notes = [
-  {
-    index: "01",
-    title: "Make it legible.",
-    body: "A service the next engineer cannot understand is a liability, even if it passes tests.",
-  },
-  {
-    index: "02",
-    title: "Keep data honest.",
-    body: "Schemas, constraints, and queries are product decisions. Treat them that way.",
-  },
-  {
-    index: "03",
-    title: "Ship without drama.",
-    body: "A release should be a routine event. Boring deploys are a feature.",
-  },
-] as const;
-
-const domains = [
-  "Healthcare technology",
-  "Enterprise delivery",
-  "Product engineering",
-] as const;
+import { SpotlightSurface } from "@/components/motion/spotlight-surface";
+import { StaggerGroup, StaggerItem } from "@/components/motion/stagger";
+import { capabilities, profile } from "@/data/profile";
 
 export function ProfileSection() {
   return (
     <Section
       id="profile"
       index="01"
-      title="The short version"
-      description="What I do, how I think about it, and where the work has happened."
+      title="Engineering Overview"
+      description="What I build, how services are structured, and the core systems behind my work."
     >
-      <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
-        <div className="lg:col-span-7">
-          <p className="display max-w-[18ch] text-[clamp(1.9rem,3.2vw,3rem)] text-balance">
-            Most of the value in backend work is invisible when it is done well.
+      <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
+        <div className="lg:col-span-5">
+          <p className="display max-w-[18ch] text-[clamp(1.85rem,3vw,2.65rem)] text-balance">
+            Clean backend architecture built for real-world load.
           </p>
 
-          <div className="mt-8 max-w-[58ch] space-y-5 text-[0.95rem] leading-relaxed text-ink-soft">
+          <div className="mt-6 space-y-4 text-base leading-relaxed text-ink-soft">
             <p>
-              I work on the service layer, the data model, and the release path.
-              The goal is software another engineer can pick up without a tour,
-              and that someone on support can reason about without a whiteboard.
+              I specialize in Python backend engineering — building scalable
+              REST and GraphQL APIs with FastAPI, Django REST Framework, and
+              Flask, backed by PostgreSQL, SQLAlchemy, and Alembic.
             </p>
             <p>
-              My experience is concentrated in Java and Spring Boot, building
-              microservices for data-heavy products. The last few years have
-              been in healthcare technology, where edge cases have names and a
-              bad release has a cost.
-            </p>
-            <p>
-              I care about clear contracts between services, SQL that stays fast
-              as tables grow, and deploys that are boring in the best way.
+              Across production work at CS Soft Solutions and open-source
+              repositories, I design multi-tenant SaaS backends, LiveKit AI
+              voice pipelines, Celery + Redis async queues, and idempotent
+              Stripe payment systems, paired with React/Next.js frontends when
+              shipping end-to-end products.
             </p>
           </div>
 
-          <figure className="mt-10 border-l-2 border-signal pl-5">
-            <blockquote className="max-w-[46ch] font-display text-lg leading-snug tracking-[-0.015em] text-ink">
+          <figure className="mt-8 border-l-2 border-signal pl-5">
+            <blockquote className="font-display text-lg leading-snug tracking-[-0.015em] text-ink">
               &ldquo;{profile.summary}&rdquo;
             </blockquote>
             <figcaption className="mt-3 font-mono text-[0.65rem] uppercase tracking-[0.12em] text-muted-foreground">
-              Tarun Kumar / LinkedIn summary
+              Tarun Kumar · LinkedIn &amp; GitHub Bio
             </figcaption>
           </figure>
         </div>
 
-        <div className="lg:col-span-5">
-          <p className="eyebrow text-muted-foreground">Operating notes</p>
-          <ol className="mt-4">
-            {notes.map((note) => (
-              <li key={note.index} className="border-t border-line py-5">
-                <div className="flex items-baseline gap-3">
-                  <span className="font-mono text-[0.65rem] tabular-nums text-signal-deep">
-                    {note.index}
-                  </span>
-                  <h3 className="font-display text-xl tracking-[-0.02em]">
-                    {note.title}
-                  </h3>
-                </div>
-                <p className="mt-2 pl-7 text-sm leading-relaxed text-muted-foreground">
-                  {note.body}
-                </p>
-              </li>
-            ))}
-          </ol>
+        <div className="lg:col-span-7">
+          <p className="eyebrow text-muted-foreground">
+            What I Architect &amp; Ship
+          </p>
+          <StaggerGroup className="mt-4 grid gap-4 sm:grid-cols-2">
+            {capabilities.map((cap) => (
+              <StaggerItem key={cap.index}>
+                <SpotlightSurface className="flex h-full flex-col justify-between rounded-md border border-line bg-paper-raised p-5 transition-colors hover:border-line-strong">
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-mono text-[0.65rem] tabular-nums text-signal-deep">
+                        {cap.index}
+                      </span>
+                      <span className="font-mono text-[0.6rem] uppercase tracking-[0.08em] text-muted-foreground">
+                        {cap.metric}
+                      </span>
+                    </div>
+                    <h3 className="mt-3 font-display text-xl tracking-[-0.02em] text-ink">
+                      {cap.title}
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-ink-soft">
+                      {cap.summary}
+                    </p>
+                  </div>
 
-          <div className="mt-8 border-t border-line pt-5">
-            <p className="eyebrow text-muted-foreground">Domains</p>
-            <ul className="mt-3 space-y-1.5">
-              {domains.map((domain) => (
-                <li
-                  key={domain}
-                  className="flex items-center gap-2 text-sm text-ink-soft"
-                >
-                  <span
-                    className="size-1 rounded-full bg-signal"
-                    aria-hidden="true"
-                  />
-                  {domain}
-                </li>
-              ))}
-            </ul>
-          </div>
+                  <div className="mt-4 flex flex-wrap gap-1.5 border-t border-line pt-3">
+                    {cap.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="rounded-xs border border-line bg-paper px-2 py-0.5 font-mono text-[0.6rem] uppercase tracking-[0.08em] text-muted-foreground"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </SpotlightSurface>
+              </StaggerItem>
+            ))}
+          </StaggerGroup>
         </div>
       </div>
     </Section>

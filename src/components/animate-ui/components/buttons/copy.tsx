@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils";
 import { useControlledState } from "@/hooks/use-controlled-state";
 
 const buttonVariants = cva(
-  "relative flex shrink-0 items-center justify-center rounded-sm outline-none transition-[box-shadow,_color,_background-color,_border-color,_outline-color,_text-decoration-color,_fill,_stroke] focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/40 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "btn-tactile relative flex shrink-0 items-center justify-center rounded-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/40 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
@@ -125,10 +125,10 @@ function CopyButton({
         <motion.span
           key={isCopied ? "check" : "copy"}
           data-slot="copy-button-icon"
-          initial={{ opacity: 0, scale: 0.5 }}
-          animate={{ opacity: 1, scale: 1 }}
-          exit={{ opacity: 0, scale: 0.5 }}
-          transition={{ type: "spring", duration: 0.3, bounce: 0.2 }}
+          initial={{ opacity: 0.4, y: 2 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -2 }}
+          transition={{ duration: 0.16 }}
         >
           {renderIcon()}
         </motion.span>

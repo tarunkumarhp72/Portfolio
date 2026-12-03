@@ -8,6 +8,7 @@ import {
 import { ArrowUpRight } from "lucide-react";
 
 import { Section } from "@/components/layout/section";
+import { StaggerGroup, StaggerItem } from "@/components/motion/stagger";
 import { Badge } from "@/components/ui/badge";
 import { experience, profile } from "@/data/profile";
 
@@ -17,7 +18,7 @@ export function ExperienceSection() {
 
   const { scrollYProgress } = useScroll({
     target: timelineRef,
-    offset: ["start 75%", "end 55%"],
+    offset: ["start 75%", "end 60%"],
   });
 
   const scaleY = useSpring(scrollYProgress, {
@@ -29,13 +30,13 @@ export function ExperienceSection() {
   return (
     <Section
       id="experience"
-      index="02"
-      title="Where I've worked"
-      description="Seven years across product teams, enterprise delivery, and healthcare technology."
+      index="03"
+      title="Work Experience"
+      description="Progression from Python trainee to Software Engineer shipping production backends in Mohali."
     >
       <div ref={timelineRef} className="relative">
         <div
-          className="absolute top-0 left-[0.3rem] h-full w-px bg-line md:left-[10rem]"
+          className="absolute top-0 left-[0.3rem] h-full w-px bg-line md:left-[10.5rem]"
           aria-hidden="true"
         >
           <motion.div
@@ -44,90 +45,127 @@ export function ExperienceSection() {
           />
         </div>
 
-        <ol className="space-y-12 md:space-y-16">
+        <div className="space-y-12">
           {experience.map((company) => (
-            <li
-              key={company.name}
-              className="relative grid gap-4 pl-7 md:grid-cols-[9rem_1fr] md:gap-10 md:pl-0"
-            >
-              <div className="md:pr-6 md:text-right">
-                <p className="font-mono text-[0.6875rem] uppercase tracking-[0.12em] text-signal-deep">
-                  {company.period}
-                </p>
-                {company.location && (
-                  <p className="mt-1 font-mono text-[0.65rem] uppercase tracking-[0.12em] text-muted-foreground">
-                    {company.location}
+            <div key={company.name} className="space-y-10">
+              <div className="relative grid gap-4 pl-7 md:grid-cols-[9.5rem_1fr] md:gap-10 md:pl-0">
+                <div className="md:pr-6 md:text-right">
+                  <p className="font-mono text-[0.6875rem] uppercase tracking-[0.12em] text-signal-deep">
+                    {company.period}
                   </p>
-                )}
-              </div>
+                  <p className="mt-1 font-mono text-[0.625rem] uppercase tracking-[0.1em] text-muted-foreground">
+                    {company.totalDuration}
+                  </p>
+                </div>
 
-              <div className="relative md:pl-10">
-                <span
-                  className="absolute top-1.5 -left-[1.45rem] size-2 rounded-full bg-signal outline-2 outline-paper md:-left-[1.5rem]"
-                  aria-hidden="true"
-                />
+                <div className="relative md:pl-10">
+                  <span
+                    className="absolute top-2 -left-[1.45rem] size-2 rounded-xs bg-signal md:-left-[1.5rem]"
+                    aria-hidden="true"
+                  />
 
-                <h3 className="font-display text-2xl tracking-[-0.025em] sm:text-3xl">
-                  {company.name}
-                </h3>
+                  <div className="flex flex-wrap items-baseline justify-between gap-2">
+                    <h3 className="font-display text-2xl tracking-[-0.025em] sm:text-3xl">
+                      {company.name}
+                    </h3>
+                    <span className="font-mono text-[0.65rem] uppercase tracking-[0.1em] text-muted-foreground">
+                      {company.mode} · {company.location}
+                    </span>
+                  </div>
 
-                {company.summary && (
-                  <p className="mt-2 max-w-[58ch] text-sm leading-relaxed text-muted-foreground">
+                  <p className="mt-3 max-w-[64ch] text-sm leading-relaxed text-ink-soft">
                     {company.summary}
                   </p>
-                )}
-
-                <ul className="mt-5 space-y-0">
-                  {company.roles.map((role) => (
-                    <li
-                      key={`${company.name}-${role.title}`}
-                      className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-t border-line py-2.5"
-                    >
-                      <span className="text-sm font-medium text-ink">
-                        {role.title}
-                      </span>
-                      <span className="font-mono text-[0.6875rem] tabular-nums text-muted-foreground">
-                        {role.period}
-                      </span>
-                      {role.note && (
-                        <span className="w-full text-xs text-muted-foreground">
-                          {role.note}
-                        </span>
-                      )}
-                    </li>
-                  ))}
-                </ul>
-
-                {company.stack && (
-                  <div className="mt-4 flex flex-wrap gap-1.5">
-                    {company.stack.map((item) => (
-                      <Badge
-                        key={item}
-                        variant="outline"
-                        className="rounded-sm border-line bg-transparent px-2 py-0.5 font-mono text-[0.625rem] tracking-[0.08em] text-muted-foreground uppercase"
-                      >
-                        {item}
-                      </Badge>
-                    ))}
-                  </div>
-                )}
+                </div>
               </div>
-            </li>
+
+              <StaggerGroup className="space-y-8">
+                {company.roles.map((role) => (
+                  <StaggerItem key={`${company.name}-${role.title}`}>
+                    <div className="relative grid gap-3 pl-7 md:grid-cols-[9.5rem_1fr] md:gap-10 md:pl-0">
+                      <div className="md:pr-6 md:text-right">
+                        <p className="font-mono text-[0.65rem] tabular-nums uppercase tracking-[0.1em] text-ink-soft">
+                          {role.period}
+                        </p>
+                        <p className="mt-0.5 font-mono text-[0.6rem] uppercase tracking-[0.1em] text-muted-foreground">
+                          {role.duration}
+                        </p>
+                      </div>
+
+                      <div className="relative md:pl-10">
+                        <span
+                          className="absolute top-2 -left-[1.42rem] size-2 rounded-xs border border-signal bg-paper md:-left-[1.48rem]"
+                          aria-hidden="true"
+                        />
+
+                        <div className="rounded-md border border-line bg-paper-raised p-5 transition-colors hover:border-line-strong">
+                          <div className="flex flex-wrap items-baseline justify-between gap-2">
+                            <h4 className="font-display text-xl tracking-[-0.02em] text-ink">
+                              {role.title}
+                            </h4>
+                            {role.duration === "Current" && (
+                              <span className="rounded-xs border border-live/40 bg-paper px-2 py-0.5 font-mono text-[0.6rem] uppercase tracking-[0.1em] text-live">
+                                Active Role
+                              </span>
+                            )}
+                          </div>
+
+                          {role.note && (
+                            <p className="mt-1.5 text-sm text-ink-soft">
+                              {role.note}
+                            </p>
+                          )}
+
+                          <ul className="mt-4 space-y-2 border-t border-line pt-3.5">
+                            {role.highlights.map((item) => (
+                              <li
+                                key={item}
+                                className="flex items-start gap-2.5 text-sm leading-relaxed text-muted-foreground"
+                              >
+                                <span
+                                  className="mt-2 size-1 shrink-0 rounded-xs bg-signal"
+                                  aria-hidden="true"
+                                />
+                                <span>{item}</span>
+                              </li>
+                            ))}
+                          </ul>
+
+                          {role.tags && (
+                            <div className="mt-4 flex flex-wrap gap-1.5">
+                              {role.tags.map((tag) => (
+                                <Badge
+                                  key={tag}
+                                  variant="outline"
+                                  className="rounded-xs border-line bg-paper px-2 py-0.5 font-mono text-[0.625rem] uppercase tracking-[0.08em] text-muted-foreground"
+                                >
+                                  {tag}
+                                </Badge>
+                              ))}
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  </StaggerItem>
+                ))}
+              </StaggerGroup>
+            </div>
           ))}
-        </ol>
+        </div>
       </div>
 
       <div className="mt-12 flex flex-col gap-3 border-t border-line pt-5 sm:flex-row sm:items-center sm:justify-between">
-        <p className="max-w-[52ch] text-xs leading-relaxed text-muted-foreground">
-          Full dates, recommendations, and the complete history are on LinkedIn.
+        <p className="max-w-[56ch] text-xs leading-relaxed text-muted-foreground">
+          Full timeline, recommendations, and endorsements are verified on LinkedIn.
         </p>
         <a
           href={profile.linkedIn}
           target="_blank"
           rel="noreferrer"
-          className="group inline-flex items-center gap-2 font-mono text-[0.65rem] uppercase tracking-[0.12em] text-signal-deep"
+          className="btn-tactile group inline-flex items-center gap-2 rounded-sm border border-line bg-paper-raised px-3.5 py-2 font-mono text-[0.6875rem] uppercase tracking-[0.12em] text-signal-deep hover:border-signal/60"
         >
-          View LinkedIn
+          View LinkedIn Profile
           <ArrowUpRight className="size-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
         </a>
       </div>

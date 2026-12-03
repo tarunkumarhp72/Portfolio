@@ -23,7 +23,10 @@ export function Section({
     <section
       id={id}
       aria-labelledby={`${id}-title`}
-      className={cn("scroll-mt-24 py-16 lg:scroll-mt-8 lg:py-24", className)}
+      className={cn(
+        "mx-auto max-w-7xl scroll-mt-24 px-4 py-14 sm:px-6 lg:px-8 lg:py-20",
+        className,
+      )}
     >
       <header className="grid gap-5 border-t border-line pt-6 md:grid-cols-12 md:gap-8">
         <p className="eyebrow text-signal-deep md:col-span-2">
@@ -37,12 +40,12 @@ export function Section({
         <SubHeading
           as="p"
           variant="small"
-          className="max-w-[42ch] leading-relaxed md:col-span-4"
+          className="max-w-[44ch] leading-relaxed md:col-span-4"
         >
           {description}
         </SubHeading>
       </header>
-      <div className="mt-12 lg:mt-16">{children}</div>
+      <div className="mt-10 lg:mt-14">{children}</div>
     </section>
   );
 }

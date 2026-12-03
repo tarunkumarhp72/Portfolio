@@ -1,84 +1,78 @@
+import { ArrowUpRight, GraduationCap } from "lucide-react";
+
 import { Section } from "@/components/layout/section";
-import { awards, certifications, education } from "@/data/profile";
+import { StaggerGroup, StaggerItem } from "@/components/motion/stagger";
+import { education, githubTelemetry, profile } from "@/data/profile";
 
 export function CredentialsSection() {
   return (
     <Section
       id="credentials"
       index="05"
-      title="The record"
-      description="Education, recognition, and the certificates that back the toolkit."
+      title="Education & Telemetry"
+      description="Academic background in Computer Applications and verified engineering footprint across GitHub and LinkedIn."
     >
       <div>
-        <p className="eyebrow text-muted-foreground">Education</p>
-        <div className="mt-4 grid gap-px border border-line bg-line sm:grid-cols-2">
+        <p className="eyebrow text-muted-foreground">Academic Record</p>
+        <StaggerGroup className="mt-4 grid gap-4 sm:grid-cols-2">
           {education.map((entry) => (
-            <div key={entry.qualification} className="bg-paper p-6 sm:p-7">
-              <p className="font-mono text-[0.65rem] uppercase tracking-[0.12em] text-signal-deep">
-                {entry.period}
-              </p>
-              <h3 className="mt-2 font-display text-xl leading-tight tracking-[-0.02em]">
-                {entry.qualification}
-              </h3>
-              <p className="mt-2 max-w-[34ch] text-sm leading-relaxed text-muted-foreground">
-                {entry.institution}
-              </p>
-            </div>
+            <StaggerItem key={entry.qualification}>
+              <div className="h-full rounded-md border border-line bg-paper-raised p-6 sm:p-7">
+                <div className="flex items-center justify-between gap-2">
+                  <p className="font-mono text-[0.65rem] uppercase tracking-[0.12em] text-signal-deep">
+                    {entry.period}
+                  </p>
+                  <GraduationCap className="size-4 text-muted-foreground" />
+                </div>
+                <h3 className="mt-3 font-display text-xl leading-tight tracking-[-0.02em] text-ink">
+                  {entry.qualification}
+                </h3>
+                <p className="mt-1 font-mono text-[0.6875rem] uppercase tracking-[0.08em] text-ink-soft">
+                  {entry.field}
+                </p>
+                <p className="mt-2.5 text-sm font-medium text-ink">
+                  {entry.institution}
+                </p>
+                <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+                  {entry.note}
+                </p>
+              </div>
+            </StaggerItem>
           ))}
-        </div>
+        </StaggerGroup>
       </div>
 
-      <div className="mt-14 grid gap-12 lg:grid-cols-12 lg:gap-10">
-        <div className="lg:col-span-5">
-          <div className="flex items-baseline justify-between gap-4 border-b border-line pb-3">
-            <p className="eyebrow text-muted-foreground">Recognition</p>
-            <p className="font-mono text-[0.65rem] tabular-nums text-muted-foreground">
-              {String(awards.length).padStart(2, "0")}
-            </p>
-          </div>
-          <ol>
-            {awards.map((award) => (
-              <li key={award.title} className="border-b border-line py-4">
-                <div className="flex items-baseline justify-between gap-4">
-                  <h3 className="text-sm font-medium text-ink">
-                    {award.title}
-                  </h3>
-                  <span className="shrink-0 font-mono text-[0.65rem] tabular-nums text-muted-foreground">
-                    {award.date}
-                  </span>
-                </div>
-                <p className="mt-0.5 text-xs text-muted-foreground">{award.organisation}</p>
-              </li>
-            ))}
-          </ol>
+      <div className="mt-12">
+        <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-line pb-3">
+          <p className="eyebrow text-muted-foreground">
+            Engineering Footprint
+          </p>
+          <a
+            href={profile.githubReposUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="group inline-flex items-center gap-1.5 font-mono text-[0.65rem] uppercase tracking-[0.12em] text-signal-deep"
+          >
+            @{profile.handle}
+            <ArrowUpRight className="size-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+          </a>
         </div>
 
-        <div className="lg:col-span-7">
-          <div className="flex items-baseline justify-between gap-4 border-b border-line pb-3">
-            <p className="eyebrow text-muted-foreground">Certifications</p>
-            <p className="font-mono text-[0.65rem] tabular-nums text-muted-foreground">
-              {String(certifications.length).padStart(2, "0")}
-            </p>
-          </div>
-          <ol>
-            {certifications.map((cert) => (
-              <li
-                key={`${cert.title}-${cert.date}`}
-                className="grid grid-cols-[3.25rem_1fr] items-baseline gap-3 border-b border-line py-2.5 sm:grid-cols-[4rem_1fr_auto] sm:gap-4"
-              >
-                <span className="font-mono text-[0.65rem] tabular-nums text-muted-foreground">
-                  {cert.date}
-                </span>
-                <span className="text-sm leading-snug text-ink">
-                  {cert.title}
-                </span>
-                <span className="col-start-2 font-mono text-[0.625rem] uppercase tracking-[0.1em] text-muted-foreground sm:col-start-auto sm:text-right">
-                  {cert.issuer}
-                </span>
-              </li>
-            ))}
-          </ol>
-        </div>
+        <StaggerGroup className="mt-4 grid grid-cols-1 gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+          {githubTelemetry.map((stat) => (
+            <StaggerItem key={stat.label}>
+              <div className="h-full bg-paper p-5 sm:p-6">
+                <p className="eyebrow text-muted-foreground">{stat.label}</p>
+                <p className="mt-2.5 font-display text-3xl tracking-[-0.03em] text-ink">
+                  {stat.value}
+                </p>
+                <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+                  {stat.detail}
+                </p>
+              </div>
+            </StaggerItem>
+          ))}
+        </StaggerGroup>
       </div>
     </Section>
   );

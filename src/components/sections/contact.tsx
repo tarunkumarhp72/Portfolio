@@ -1,91 +1,232 @@
-import { ArrowUpRight } from "lucide-react";
+import * as React from "react";
+import { ArrowUpRight, Check, Mail, Send } from "lucide-react";
 
 import { CopyButton } from "@/components/animate-ui/components/buttons/copy";
 import { Reveal } from "@/components/motion/reveal";
-import { useLocalTime } from "@/hooks/use-local-time";
-import { profile } from "@/data/profile";
+import { GitHubMark } from "@/components/ui/brand-icons";
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
+import { profile } from "@/data/profile";
+import { useLocalTime } from "@/hooks/use-local-time";
+import { cn } from "@/lib/utils";
 
-export function ContactSection() {
+const TOPICS = [
+  "Backend Engineering",
+  "AI Voice / LLM",
+  "Full-Stack SaaS",
+  "Collaboration",
+] as const;
+
+export function ContactSection({
+  onOpenResume,
+}: {
+  onOpenResume: () => void;
+}) {
   const time = useLocalTime();
+  const [name, setName] = React.useState("");
+  const [topic, setTopic] = React.useState<string>(TOPICS[0]);
+  const [message, setMessage] = React.useState("");
+  const [sentNotice, setSentNotice] = React.useState(false);
+
+  const handleSubmit = (event: React.FormEvent) => {
+    event.preventDefault();
+    const subject = encodeURIComponent(
+      `[${topic}] Portfolio Inquiry${name ? ` from ${name}` : ""}`,
+    );
+    const body = encodeURIComponent(
+      `${message.trim() || "Hi Tarun, I'd like to connect regarding a project/role."}\n\n— ${name || "Visitor"}`,
+    );
+    window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
+    setSentNotice(true);
+    window.setTimeout(() => setSentNotice(false), 3000);
+  };
 
   return (
     <section
       id="contact"
       aria-labelledby="contact-title"
-      className="scroll-mt-24 pb-6 lg:scroll-mt-8"
+      className="mx-auto max-w-7xl scroll-mt-24 px-4 pb-24 sm:px-6 lg:px-8 lg:pb-16"
     >
-      <div className="relative overflow-hidden bg-night px-6 py-12 text-night-ink sm:px-10 sm:py-16 lg:px-14 lg:py-20">
+      <div className="relative overflow-hidden rounded-md border border-night-line bg-night px-6 py-12 text-night-ink sm:px-10 sm:py-16 lg:px-14 lg:py-18">
         <div
-          className="pointer-events-none absolute inset-0 opacity-[0.07]"
+          className="pointer-events-none absolute inset-0 opacity-[0.06]"
           style={{
             backgroundImage:
               "linear-gradient(to right, #e9eae2 1px, transparent 1px), linear-gradient(to bottom, #e9eae2 1px, transparent 1px)",
-            backgroundSize: "40px 40px",
+            backgroundSize: "36px 36px",
           }}
           aria-hidden="true"
         />
 
         <div className="relative">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-night-line pb-4">
-            <p className="eyebrow flex items-center gap-2 text-night-muted">
-              <span className="size-1.5 rounded-full bg-night-signal" aria-hidden="true" />
+            <p className="eyebrow text-night-muted">
               06 / Contact
             </p>
-            <p className="eyebrow text-night-muted">Noida, IN &mdash; {time} IST</p>
+            <p className="eyebrow text-night-muted">
+              {profile.shortLocation} &mdash; {time} IST
+            </p>
           </div>
 
           <Reveal>
-            <h2
-              id="contact-title"
-              className="display mt-10 max-w-[16ch] text-[clamp(2.2rem,5vw,4.5rem)] text-balance text-night-ink"
-            >
-              Have a system worth getting{" "}
-              <span className="text-night-signal">right?</span>
-            </h2>
-
-            <div className="mt-8 grid gap-8 lg:grid-cols-12 lg:gap-10">
-              <p className="max-w-[46ch] text-[0.95rem] leading-relaxed text-night-muted lg:col-span-7">
-                I&rsquo;m always interested in conversations about backend
-                architecture, data-heavy systems, and the unglamorous work that
-                keeps them running. LinkedIn is the fastest way to reach me.
-              </p>
-
-              <div className="flex flex-col items-start gap-4 lg:col-span-5 lg:items-end">
-                <a
-                  href={profile.linkedIn}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="group inline-flex items-center gap-3 bg-night-ink px-5 py-3 text-sm font-medium text-night transition-colors hover:bg-white"
+            <div className="mt-10 grid gap-10 lg:grid-cols-12 lg:gap-12">
+              <div className="lg:col-span-6">
+                <h2
+                  id="contact-title"
+                  className="display max-w-[16ch] text-[clamp(2.1rem,4.4vw,3.75rem)] text-balance text-night-ink"
                 >
-                  Message on LinkedIn
-                  <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                </a>
+                  Building something in{" "}
+                  <span className="text-night-signal">Python, AI, or SaaS?</span>
+                </h2>
 
-                <div className="flex items-center gap-2">
+                <p className="mt-6 max-w-[46ch] text-base leading-relaxed text-night-muted">
+                  Open to Python backend engineering roles, FastAPI/Django
+                  architectures, real-time AI voice systems, and high-impact
+                  full-stack builds.
+                </p>
+
+                <div className="mt-6 inline-flex flex-wrap items-center gap-2.5 rounded-sm border border-night-line bg-night-raised px-3.5 py-2">
+                  <Mail className="size-4 text-night-signal" />
+                  <a
+                    href={`mailto:${profile.email}`}
+                    className="font-mono text-xs text-night-ink transition-colors hover:text-night-signal sm:text-sm"
+                  >
+                    {profile.email}
+                  </a>
                   <Tooltip>
                     <TooltipTrigger asChild>
                       <CopyButton
-                        content={profile.linkedIn}
-                        ariaLabel="Copy LinkedIn profile URL"
+                        content={profile.email}
+                        ariaLabel="Copy email address"
                         variant="outline"
-                        size="sm"
-                        className="border-night-line bg-transparent text-night-ink hover:border-night-ink hover:bg-night-raised [&_svg]:text-night-muted"
+                        size="xs"
+                        className="border-night-line bg-transparent text-night-ink hover:border-night-ink hover:bg-night [&_svg]:text-night-muted"
                       />
                     </TooltipTrigger>
-                    <TooltipContent side="top">
-                      Copy profile URL
-                    </TooltipContent>
+                    <TooltipContent side="top">Copy email</TooltipContent>
                   </Tooltip>
-                  <span className="font-mono text-[0.65rem] uppercase tracking-[0.12em] text-night-muted">
-                    Copy link
-                  </span>
+                </div>
+
+                <div className="mt-6 flex flex-wrap items-center gap-2.5">
+                  <a
+                    href={profile.linkedIn}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="btn-tactile group inline-flex min-h-10 items-center gap-2 rounded-sm border border-night-line bg-night-raised px-4 text-xs font-medium text-night-ink hover:border-night-ink"
+                  >
+                    LinkedIn
+                    <ArrowUpRight className="size-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                  </a>
+
+                  <a
+                    href={profile.githubReposUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="btn-tactile group inline-flex min-h-10 items-center gap-2 rounded-sm border border-night-line bg-night-raised px-4 text-xs font-medium text-night-ink hover:border-night-ink"
+                  >
+                    <GitHubMark className="size-3.5 text-night-signal" />
+                    GitHub ({profile.repoCount})
+                    <ArrowUpRight className="size-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                  </a>
+
+                  <button
+                    type="button"
+                    onClick={onOpenResume}
+                    className="btn-tactile inline-flex min-h-10 items-center gap-2 rounded-sm border border-night-line bg-night-raised px-4 text-xs font-medium text-night-ink hover:border-night-ink"
+                  >
+                    View / Print Resume
+                  </button>
                 </div>
               </div>
+
+              <form
+                onSubmit={handleSubmit}
+                className="rounded-md border border-night-line bg-night-raised p-5 sm:p-6 lg:col-span-6"
+              >
+                <p className="eyebrow text-night-muted">Quick Inquiry Composer</p>
+
+                <div className="mt-4">
+                  <span className="block font-mono text-[0.625rem] uppercase tracking-[0.1em] text-night-muted">
+                    Topic
+                  </span>
+                  <div className="mt-2 flex flex-wrap gap-1.5">
+                    {TOPICS.map((item) => (
+                      <button
+                        key={item}
+                        type="button"
+                        onClick={() => setTopic(item)}
+                        className={cn(
+                          "btn-tactile rounded-xs border px-2.5 py-1.5 font-mono text-[0.625rem] uppercase tracking-[0.06em]",
+                          topic === item
+                            ? "border-night-signal bg-night-signal/15 text-night-ink"
+                            : "border-night-line bg-night text-night-muted hover:text-night-ink",
+                        )}
+                      >
+                        {item}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="mt-4">
+                  <label
+                    htmlFor="contact-name"
+                    className="block font-mono text-[0.625rem] uppercase tracking-[0.1em] text-night-muted"
+                  >
+                    Your Name
+                  </label>
+                  <input
+                    id="contact-name"
+                    type="text"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    placeholder="Alex / Hiring Team"
+                    className="mt-1.5 h-10 w-full rounded-sm border border-night-line bg-night px-3 text-sm text-night-ink outline-none placeholder:text-night-muted/60 focus:border-night-signal"
+                  />
+                </div>
+
+                <div className="mt-4">
+                  <label
+                    htmlFor="contact-message"
+                    className="block font-mono text-[0.625rem] uppercase tracking-[0.1em] text-night-muted"
+                  >
+                    Message
+                  </label>
+                  <textarea
+                    id="contact-message"
+                    rows={3}
+                    value={message}
+                    onChange={(e) => setMessage(e.target.value)}
+                    placeholder="Share role details, system scope, or project timeline..."
+                    className="mt-1.5 w-full rounded-sm border border-night-line bg-night p-3 text-sm text-night-ink outline-none placeholder:text-night-muted/60 focus:border-night-signal"
+                  />
+                </div>
+
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+                  <button
+                    type="submit"
+                    className="btn-tactile inline-flex min-h-10 items-center gap-2 rounded-sm bg-night-ink px-5 text-xs font-medium text-night hover:bg-white"
+                  >
+                    {sentNotice ? (
+                      <>
+                        <Check className="size-3.5 text-live" />
+                        Opening Email Draft...
+                      </>
+                    ) : (
+                      <>
+                        <Send className="size-3.5" />
+                        Send via Email App
+                      </>
+                    )}
+                  </button>
+                  <span className="font-mono text-[0.6rem] uppercase tracking-[0.08em] text-night-muted">
+                    {profile.email}
+                  </span>
+                </div>
+              </form>
             </div>
           </Reveal>
         </div>
@@ -93,9 +234,9 @@ export function ContactSection() {
 
       <div className="flex flex-col gap-3 border-b border-line py-5 sm:flex-row sm:items-center sm:justify-between">
         <p className="font-mono text-[0.65rem] uppercase tracking-[0.12em] text-muted-foreground">
-          &copy; {new Date().getFullYear()} Tarun Kumar
+          &copy; {new Date().getFullYear()} {profile.name} (@{profile.handle})
         </p>
-        <p className="max-w-[54ch] font-mono text-[0.65rem] leading-relaxed uppercase tracking-[0.1em] text-muted-foreground">
+        <p className="max-w-[56ch] font-mono text-[0.65rem] leading-relaxed uppercase tracking-[0.1em] text-muted-foreground">
           {profile.sourceNote}
         </p>
       </div>
