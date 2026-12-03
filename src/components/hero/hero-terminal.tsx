@@ -199,10 +199,9 @@ type EvalResult = {
 function formatProjectInspect(p: ProjectItem): readonly string[] {
   return [
     `${p.name} (${p.language}) — ${p.tagline}`,
-    `Stack:   ${p.stack.join(" · ")}`,
-    `Note:    ${p.architectureNote}`,
-    `GitHub:  ${p.githubUrl}`,
-    ...(p.liveUrl ? [`Live:    ${p.liveUrl}`] : []),
+    `Stack:  ${p.stack.slice(0, 5).join(" · ")}`,
+    `Repo:   ${p.githubUrl}`,
+    ...(p.liveUrl ? [`Live:   ${p.liveUrl}`] : []),
   ];
 }
 
@@ -241,10 +240,8 @@ function evaluateCommand(
   if (lower === "whoami") {
     return {
       lines: [
-        `${profile.name} (@${profile.handle})`,
-        `Role:     ${profile.role} @ ${profile.company}`,
-        `Location: ${profile.location} (IST)`,
-        "Focus:    Python · FastAPI · Django DRF · Celery · Redis · LiveKit AI",
+        `${profile.name} — ${profile.role} @ ${profile.company}`,
+        "FastAPI · Django DRF · PostgreSQL · Redis · LiveKit AI",
       ],
     };
   }
@@ -467,13 +464,6 @@ export function HeroTerminal({
       cmd: "whoami",
       lines: evaluateCommand("whoami", null).lines,
     },
-    {
-      id: 2,
-      cwd: "~",
-      cmd: "curl /health-sphere",
-      lines: evaluateCommand("curl /health-sphere", null).lines,
-      project: findProject("health-sphere"),
-    },
   ]);
 
   const reduceMotion = useReducedMotion();
@@ -693,12 +683,12 @@ export function HeroTerminal({
       {/* Scrollback viewport */}
       <div
         ref={scrollRef}
-        className="h-[310px] flex-1 space-y-3 overflow-y-auto bg-[#050506] p-4 font-mono text-[0.72rem] leading-relaxed xl:max-h-[430px]"
+        className="h-[296px] flex-1 space-y-2.5 overflow-y-auto bg-[#050506] p-3.5 font-mono text-[0.65rem] leading-snug xl:max-h-[430px]"
       >
         <AnimatePresence initial={false}>
           {history.length === 0 ? (
             <p className="text-zinc-500">
-              Terminal cleared. Click a command below or type &ldquo;help&rdquo;.
+              Terminal cleared. Type &ldquo;help&rdquo; or pick a command below.
             </p>
           ) : (
             history.map((entry) => (
@@ -707,7 +697,7 @@ export function HeroTerminal({
                 initial={reduceMotion ? { opacity: 1 } : { opacity: 0, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.18 }}
-                className="space-y-1"
+                className="space-y-0.5"
               >
                 <div className="flex flex-wrap items-center gap-1.5">
                   <span>
@@ -722,23 +712,23 @@ export function HeroTerminal({
                 {entry.lines.map((line, i) => (
                   <p
                     key={`${entry.id}-${i}`}
-                    className="whitespace-pre-wrap break-words pl-4 text-zinc-300"
+                    className="whitespace-pre-wrap break-words pl-3 text-zinc-400"
                   >
                     {renderTerminalLine(line)}
                   </p>
                 ))}
                 {entry.project && onOpenProject && (
-                  <div className="pl-4 pt-1">
+                  <div className="pl-3 pt-1">
                     <button
                       type="button"
                       onClick={(e) => {
                         e.stopPropagation();
                         onOpenProject(entry.project!.id);
                       }}
-                      className="btn-tactile inline-flex items-center gap-1 rounded-xs border border-[#2a2a35] bg-[#0e0e13] px-2.5 py-1 font-mono text-[0.625rem] text-[#ff8b66] hover:border-[#ff6b3d] hover:text-white"
+                      className="btn-tactile inline-flex items-center gap-1 rounded-xs border border-[#2a2a35] bg-[#0e0e13] px-2 py-0.5 font-mono text-[0.58rem] text-[#ff8b66] hover:border-[#ff6b3d] hover:text-white"
                     >
                       Open {entry.project.name} Diagram
-                      <ArrowUpRight className="size-3" />
+                      <ArrowUpRight className="size-2.5" />
                     </button>
                   </div>
                 )}
@@ -749,8 +739,8 @@ export function HeroTerminal({
       </div>
 
       {/* Bottom quick commands + live autocomplete prompt */}
-      <div className="border-t border-[#1d1d24] bg-[#0b0b0e] p-3">
-        <div className="mb-2.5 flex flex-wrap gap-1.5">
+      <div className="border-t border-[#1d1d24] bg-[#0b0b0e] p-2.5">
+        <div className="mb-2 flex flex-wrap gap-1">
           {QUICK_COMMANDS.map((cmd) => (
             <button
               key={cmd}
@@ -759,7 +749,7 @@ export function HeroTerminal({
                 e.stopPropagation();
                 runCommand(cmd);
               }}
-              className="btn-tactile rounded-xs border border-[#24242d] bg-[#050506] px-2 py-1 font-mono text-[0.625rem] text-zinc-300 hover:border-[#ff6b3d] hover:text-white"
+              className="btn-tactile rounded-xs border border-[#24242d] bg-[#050506] px-1.5 py-0.5 font-mono text-[0.58rem] text-zinc-400 hover:border-[#ff6b3d] hover:text-white"
             >
               {cmd}
             </button>
