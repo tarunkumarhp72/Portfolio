@@ -662,18 +662,13 @@ export function HeroTerminal({
     >
       {/* Terminal window header */}
       <div className="flex items-center justify-between border-b border-[#1d1d24] bg-[#0b0b0e] px-3.5 py-2 font-mono text-[0.65rem] text-zinc-400">
-        <div className="flex min-w-0 items-center gap-2">
+        <div className="flex min-w-0 items-center gap-1.5">
           <Terminal className="size-3.5 shrink-0 text-[#ff6b3d]" />
-          <span className="truncate text-zinc-300">shadow0007@</span>
-          <span
-            className={cn(
-              "truncate rounded-xs px-1.5 py-0.5 text-[0.62rem]",
-              cwdProject
-                ? "border border-[#ff6b3d]/35 bg-[#ff6b3d]/12 text-[#ff9b7a]"
-                : "bg-zinc-900 text-zinc-300",
-            )}
-          >
-            {promptPrefix}
+          <span className="truncate">
+            <span className="text-emerald-400/90">shadow0007@</span>
+            <span className={cwdProject ? "font-medium text-[#ff9b7a]" : "text-sky-400/90"}>
+              {promptPrefix}
+            </span>
           </span>
         </div>
 
@@ -715,16 +710,11 @@ export function HeroTerminal({
                 className="space-y-1"
               >
                 <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="text-emerald-400/90">shadow0007@</span>
-                  <span
-                    className={cn(
-                      "rounded-xs px-1.5 py-0.5 text-[0.68rem]",
-                      entry.cwd !== "~"
-                        ? "border border-[#ff6b3d]/30 bg-[#ff6b3d]/12 text-[#ff9b7a]"
-                        : "bg-zinc-900/90 text-zinc-400",
-                    )}
-                  >
-                    {entry.cwd}
+                  <span>
+                    <span className="text-emerald-400/90">shadow0007@</span>
+                    <span className={entry.cwd !== "~" ? "font-medium text-[#ff9b7a]" : "text-sky-400/90"}>
+                      {entry.cwd}
+                    </span>
                   </span>
                   <span className="text-[#ff6b3d]">$</span>
                   <span className="text-zinc-100">{entry.cmd}</span>
@@ -868,16 +858,11 @@ export function HeroTerminal({
             }}
             className="flex items-center gap-2 rounded-xs border border-[#272732] bg-[#050506] px-2.5 py-1.5 focus-within:border-[#ff6b3d]/70"
           >
-            <Terminal className="size-3.5 shrink-0 text-[#ff6b3d]" />
-            <span
-              className={cn(
-                "inline-flex shrink-0 items-center rounded-xs px-1.5 py-0.5 font-mono text-[0.68rem] transition-colors",
-                cwdProject
-                  ? "border border-[#ff6b3d]/40 bg-[#ff6b3d]/15 text-[#ff9b7a]"
-                  : "bg-zinc-900 text-zinc-300",
-              )}
-            >
-              {promptPrefix}
+            <span className="shrink-0 font-mono text-xs">
+              <span className="hidden text-emerald-400/90 sm:inline">shadow0007@</span>
+              <span className={cwdProject ? "font-medium text-[#ff9b7a]" : "text-sky-400/90"}>
+                {promptPrefix}
+              </span>
             </span>
             <span className="shrink-0 font-mono text-xs text-[#ff6b3d]">$</span>
 
