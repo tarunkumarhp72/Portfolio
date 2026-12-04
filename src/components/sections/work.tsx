@@ -12,7 +12,8 @@ import {
   ExternalLink,
   GitFork,
   Globe,
-  Star,
+  Images,
+  LayoutGrid,
 } from "lucide-react";
 
 import { Section } from "@/components/layout/section";
@@ -43,6 +44,9 @@ export function WorkSection({
 }) {
   const [activeCategory, setActiveCategory] =
     React.useState<ProjectCategory>("all");
+  const [viewMode, setViewMode] = React.useState<"carousel" | "grid">(
+    "carousel",
+  );
   const reduceMotion = useReducedMotion();
 
   const filteredProjects = React.useMemo(() => {
@@ -110,63 +114,95 @@ export function WorkSection({
           </div>
         </LayoutGroup>
 
-        <a
-          href={profile.githubReposUrl}
-          target="_blank"
-          rel="noreferrer"
-          className="btn-tactile group inline-flex items-center gap-2 rounded-sm border border-line bg-paper-raised px-3 py-1.5 font-mono text-[0.6875rem] uppercase tracking-[0.1em] text-signal-deep hover:border-signal/60"
-        >
-          <GitHubMark className="size-3.5" />
-          All GitHub Repositories
-          <ArrowUpRight className="size-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-        </a>
+        <div className="flex flex-wrap items-center gap-2">
+          <div
+            role="group"
+            aria-label="Projects view mode"
+            className="flex items-center gap-1 rounded-sm border border-line bg-paper p-0.5"
+          >
+            <button
+              type="button"
+              onClick={() => setViewMode("carousel")}
+              aria-pressed={viewMode === "carousel"}
+              className={cn(
+                "btn-tactile inline-flex items-center gap-1.5 rounded-xs px-2.5 py-1.5 font-mono text-[0.65rem] uppercase tracking-[0.08em]",
+                viewMode === "carousel"
+                  ? "bg-paper-sunk text-ink"
+                  : "text-muted-foreground hover:text-ink",
+              )}
+            >
+              <Images className="size-3.5 text-signal-deep" />
+              <span>Carousel</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setViewMode("grid")}
+              aria-pressed={viewMode === "grid"}
+              className={cn(
+                "btn-tactile inline-flex items-center gap-1.5 rounded-xs px-2.5 py-1.5 font-mono text-[0.65rem] uppercase tracking-[0.08em]",
+                viewMode === "grid"
+                  ? "bg-paper-sunk text-ink"
+                  : "text-muted-foreground hover:text-ink",
+              )}
+            >
+              <LayoutGrid className="size-3.5 text-signal-deep" />
+              <span>Grid</span>
+            </button>
+          </div>
+
+          <a
+            href={profile.githubReposUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="btn-tactile group inline-flex items-center gap-2 rounded-sm border border-line bg-paper-raised px-3 py-1.5 font-mono text-[0.6875rem] uppercase tracking-[0.1em] text-signal-deep hover:border-signal/60"
+          >
+            <GitHubMark className="size-3.5" />
+            All GitHub Repositories
+            <ArrowUpRight className="size-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+          </a>
+        </div>
       </div>
 
-      <ProjectShowcaseCarousel
-        items={filteredProjects}
-        onOpenProject={onOpenProject}
-      />
-
-      <motion.div layout className="mt-8 grid gap-5 md:grid-cols-2">
-        <AnimatePresence mode="popLayout">
-          {filteredProjects.map((project) => (
-            <motion.article
-              key={project.id}
-              layout
-              initial={reduceMotion ? { opacity: 1 } : { opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.97 }}
-              transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-              className="flex min-w-0"
-            >
-              <SpotlightSurface
-                onClick={() => onOpenProject(project.id)}
-                className="group flex w-full min-w-0 cursor-pointer flex-col justify-between rounded-md border border-line bg-paper-raised p-5 transition-colors hover:border-signal/60 sm:p-6"
+      {viewMode === "carousel" ? (
+        <ProjectShowcaseCarousel
+          items={filteredProjects}
+          onOpenProject={onOpenProject}
+        />
+      ) : (
+        <motion.div layout className="mt-8 grid gap-5 md:grid-cols-2">
+          <AnimatePresence mode="popLayout">
+            {filteredProjects.map((project) => (
+              <motion.article
+                key={project.id}
+                layout
+                initial={reduceMotion ? { opacity: 1 } : { opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.97 }}
+                transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                className="flex min-w-0"
               >
-                <div>
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div className="flex items-center gap-2.5">
-                      <span className="font-mono text-[0.6875rem] tabular-nums text-signal-deep">
-                        {project.index}
-                      </span>
-                      <span className="h-3 w-px bg-line" aria-hidden="true" />
-                      <span className="inline-flex items-center gap-1 font-mono text-[0.65rem] uppercase tracking-[0.1em] text-muted-foreground">
-                        <Code2 className="size-3 text-signal-deep" aria-hidden="true" />
-                        {project.language}
-                      </span>
-                      {project.stars ? (
-                        <span className="inline-flex items-center gap-1 font-mono text-[0.65rem] text-ink-soft">
-                          <Star className="size-3 fill-signal text-signal" />
-                          {project.stars}
+                <SpotlightSurface
+                  onClick={() => onOpenProject(project.id)}
+                  className="group flex w-full min-w-0 cursor-pointer flex-col justify-between rounded-md border border-line bg-paper-raised p-5 transition-colors hover:border-signal/60 sm:p-6"
+                >
+                  <div>
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex items-center gap-2.5">
+                        <span className="font-mono text-[0.6875rem] tabular-nums text-signal-deep">
+                          {project.index}
                         </span>
-                      ) : null}
-                      {project.forks ? (
-                        <span className="inline-flex items-center gap-1 font-mono text-[0.65rem] text-ink-soft">
-                          <GitFork className="size-3 text-muted-foreground" />
-                          {project.forks}
+                        <span className="h-3 w-px bg-line" aria-hidden="true" />
+                        <span className="inline-flex items-center gap-1 font-mono text-[0.65rem] uppercase tracking-[0.1em] text-muted-foreground">
+                          <Code2 className="size-3 text-signal-deep" aria-hidden="true" />
+                          {project.language}
                         </span>
-                      ) : null}
-                    </div>
+                        {project.forks ? (
+                          <span className="inline-flex items-center gap-1 font-mono text-[0.65rem] text-ink-soft">
+                            <GitFork className="size-3 text-muted-foreground" />
+                            {project.forks}
+                          </span>
+                        ) : null}
+                      </div>
 
                     {project.liveUrl ? (
                       <a
@@ -246,6 +282,7 @@ export function WorkSection({
           ))}
         </AnimatePresence>
       </motion.div>
+      )}
 
       <RepoArchive />
     </Section>

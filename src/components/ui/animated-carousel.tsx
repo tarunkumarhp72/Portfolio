@@ -57,7 +57,7 @@ export function CarouselNavigator({
   return (
     <div
       className={cn(
-        "inline-flex flex-wrap items-center gap-2 rounded-full border border-line bg-paper-sunk/90 px-2.5 py-1.5 backdrop-blur-xs",
+        "inline-flex shrink-0 flex-nowrap items-center gap-1.5 whitespace-nowrap rounded-full border border-line bg-paper-sunk/90 px-2 py-1.5 backdrop-blur-xs",
         className,
       )}
     >
@@ -66,15 +66,15 @@ export function CarouselNavigator({
         onClick={goPrev}
         whileTap={reduceMotion ? undefined : { scale: 0.92 }}
         aria-label="Previous slide"
-        className="btn-tactile inline-flex size-8 items-center justify-center rounded-full border border-line bg-paper text-ink hover:border-signal hover:text-signal-deep"
+        className="btn-tactile inline-flex size-7 shrink-0 items-center justify-center rounded-full border border-line bg-paper text-ink hover:border-signal hover:text-signal-deep"
       >
-        <ChevronLeft className="size-4" />
+        <ChevronLeft className="size-3.5" />
       </motion.button>
 
       <div
         role="tablist"
         aria-label="Slide selector"
-        className="flex items-center gap-1.5 px-1"
+        className="flex shrink-0 items-center gap-1 px-0.5"
       >
         {Array.from({ length: totalSlides }).map((_, i) => {
           const isActive = i === currentIndex;
@@ -89,10 +89,10 @@ export function CarouselNavigator({
               layout={!reduceMotion}
               transition={{ type: "spring", stiffness: 360, damping: 30 }}
               className={cn(
-                "relative h-2.5 overflow-hidden rounded-full transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-signal",
+                "relative h-2 overflow-hidden rounded-full transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-signal",
                 isActive
-                  ? "w-10 bg-line-strong sm:w-12"
-                  : "w-2.5 bg-line-strong/70 hover:bg-signal/50",
+                  ? "w-7 bg-line-strong sm:w-9"
+                  : "w-2 bg-line-strong/70 hover:bg-signal/50",
               )}
             >
               {isActive && (
@@ -120,9 +120,9 @@ export function CarouselNavigator({
           whileTap={reduceMotion ? undefined : { scale: 0.92 }}
           aria-label={paused ? "Resume auto-advance" : "Pause auto-advance"}
           title={paused ? "Resume slideshow" : "Pause slideshow"}
-          className="btn-tactile inline-flex size-8 items-center justify-center rounded-full border border-line bg-paper text-muted-foreground hover:border-signal hover:text-ink"
+          className="btn-tactile inline-flex size-7 shrink-0 items-center justify-center rounded-full border border-line bg-paper text-muted-foreground hover:border-signal hover:text-ink"
         >
-          {paused ? <Play className="size-3.5" /> : <Pause className="size-3.5" />}
+          {paused ? <Play className="size-3" /> : <Pause className="size-3" />}
         </motion.button>
       )}
 
@@ -131,9 +131,9 @@ export function CarouselNavigator({
         onClick={goNext}
         whileTap={reduceMotion ? undefined : { scale: 0.92 }}
         aria-label="Next slide"
-        className="btn-tactile inline-flex size-8 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-xs hover:bg-signal-deep"
+        className="btn-tactile inline-flex size-7 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-xs hover:bg-signal-deep"
       >
-        <ChevronRight className="size-4" />
+        <ChevronRight className="size-3.5" />
       </motion.button>
     </div>
   );
