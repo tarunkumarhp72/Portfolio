@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" fill="none">
+  <defs>
+    <linearGradient id="bg-fastapi-prod-1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b0d12"/>
+      <stop offset="60%" stop-color="#11141c"/>
+      <stop offset="100%" stop-color="#191518"/>
+    </linearGradient>
+    <radialGradient id="glow-fastapi-prod-1" cx="82%" cy="18%" r="55%">
+      <stop offset="0%" stop-color="#ff5a26" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#ff5a26" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid-fastapi-prod-1" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1e2330" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1280" height="720" fill="url(#bg-fastapi-prod-1)"/>
+  <rect width="1280" height="720" fill="url(#grid-fastapi-prod-1)" opacity="0.6"/>
+  <rect width="1280" height="720" fill="url(#glow-fastapi-prod-1)"/>
+
+  <!-- Outer Browser/App Chrome Frame -->
+  <rect x="48" y="42" width="1184" height="636" rx="12" fill="#0e1118" fill-opacity="0.92" stroke="#252b38" stroke-width="1.5"/>
+  <path d="M 48 92 H 1232" stroke="#222734" stroke-width="1.2"/>
+
+  <!-- Top Bar Label -->
+  <rect x="76" y="61" width="10" height="10" rx="2" fill="#ff5a26"/>
+  <rect x="94" y="61" width="10" height="10" rx="2" fill="#2f3647"/>
+  <rect x="112" y="61" width="10" height="10" rx="2" fill="#2f3647"/>
+  <text x="148" y="72" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" letter-spacing="1.8" fill="#9ca3af">FASTAPI-PROD · PYTHON CLI · SQLALCHEMY 2.X · CELERY</text>
+  <rect x="1032" y="55" width="176" height="24" rx="4" fill="#181c26" stroke="#2c3344"/>
+  <text x="1120" y="71" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" letter-spacing="1.2" fill="#ff8b66">PLACEHOLDER 01/03</text>
+
+  <!-- Main Mock Content -->
+  <text x="92" y="168" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" letter-spacing="2" fill="#ff6b3d">01 / INTERACTIVE WIZARD</text>
+  <text x="92" y="232" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="44" font-weight="700" letter-spacing="-1" fill="#f5f3ef">fastapi-prod</text>
+  <text x="92" y="280" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="24" font-weight="400" fill="#a1a8b8">uvx fastapi-prod create service-api</text>
+
+  <!-- Simulated Endpoint / State Panel -->
+  <rect x="92" y="334" width="1096" height="104" rx="8" fill="#080a0f" stroke="#232836" stroke-width="1.2"/>
+  <rect x="92" y="334" width="6" height="104" rx="2" fill="#ff5a26"/>
+  <text x="124" y="372" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" letter-spacing="1.5" fill="#6b7280">ACTIVE SURFACE · SCREENSHOT SLOT 01</text>
+  <text x="124" y="408" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="20" fill="#e5e7eb">$ uvx fastapi-prod --postgres --redis --celery</text>
+
+  <!-- Capability Chips -->
+  <g transform="translate(92, 474)"><rect width="163" height="42" rx="6" fill="#14171f" stroke="#292f3d" stroke-width="1.2"/><circle cx="20" cy="21" r="4" fill="#ff6b3d"/><text x="34" y="26" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#e5e7eb">Route Layer</text></g><g transform="translate(271, 474)"><rect width="185" height="42" rx="6" fill="#14171f" stroke="#292f3d" stroke-width="1.2"/><circle cx="20" cy="21" r="4" fill="#ff6b3d"/><text x="34" y="26" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#e5e7eb">Service Layer</text></g><g transform="translate(472, 474)"><rect width="152" height="42" rx="6" fill="#14171f" stroke="#292f3d" stroke-width="1.2"/><circle cx="20" cy="21" r="4" fill="#ff6b3d"/><text x="34" y="26" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#e5e7eb">Repository</text></g><g transform="translate(640, 474)"><rect width="130" height="42" rx="6" fill="#14171f" stroke="#292f3d" stroke-width="1.2"/><circle cx="20" cy="21" r="4" fill="#ff6b3d"/><text x="34" y="26" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#e5e7eb">Async DB</text></g>
+
+  <!-- Footer Hint inside Placeholder -->
+  <path d="M 92 574 H 1188" stroke="#1e2330" stroke-width="1"/>
+  <text x="92" y="616" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#6b7280">Replace with screenshot at public/projects/fastapi-prod-1.png or update project.gallery in src/data/profile.ts</text>
+  <text x="1188" y="616" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#ff6b3d">SLIDE 01 / 03</text>
+</svg>

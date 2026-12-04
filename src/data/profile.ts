@@ -121,10 +121,9 @@ export type ProjectPreviewKind =
   | "app-window";
 
 export type ProjectGallerySlide = {
-  id: string;
-  label: string;
+  src: string;
+  title: string;
   caption: string;
-  imageUrl?: string;
 };
 
 export type ProjectItem = {
@@ -148,8 +147,8 @@ export type ProjectItem = {
   githubUrl: string;
   liveUrl?: string;
   liveLabel?: string;
-  updatedAt: string;
   gallery?: readonly ProjectGallerySlide[];
+  updatedAt: string;
 };
 
 export const projects: readonly ProjectItem[] = [
