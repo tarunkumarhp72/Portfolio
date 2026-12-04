@@ -16,7 +16,7 @@ import {
 
 import { SystemMap } from "@/components/hero/system-map";
 import { FastApiCliPreview } from "@/components/sections/fastapi-cli-preview";
-import { ProjectVisualPreview } from "@/components/sections/project-visual-preview";
+import { ProjectDetailCarousel } from "@/components/sections/project-detail-carousel";
 import { Badge } from "@/components/ui/badge";
 import { GitHubMark } from "@/components/ui/brand-icons";
 import { ProjectIcon } from "@/components/ui/project-icon";
@@ -140,9 +140,7 @@ export function ProjectDetailPage({
         ))}
       </div>
 
-      <div className="mt-8 overflow-hidden rounded-md border border-line bg-paper-raised">
-        <ProjectVisualPreview project={project} />
-      </div>
+      <ProjectDetailCarousel project={project} />
 
       <div className="mt-10 grid gap-8 lg:grid-cols-12">
         <div className="space-y-8 lg:col-span-7">

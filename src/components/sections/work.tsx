@@ -17,6 +17,7 @@ import {
 
 import { Section } from "@/components/layout/section";
 import { SpotlightSurface } from "@/components/motion/spotlight-surface";
+import { ProjectShowcaseCarousel } from "@/components/sections/project-showcase-carousel";
 import { RepoArchive } from "@/components/sections/repo-archive";
 import { Badge } from "@/components/ui/badge";
 import { GitHubMark } from "@/components/ui/brand-icons";
@@ -120,6 +121,11 @@ export function WorkSection({
           <ArrowUpRight className="size-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
         </a>
       </div>
+
+      <ProjectShowcaseCarousel
+        items={filteredProjects}
+        onOpenProject={onOpenProject}
+      />
 
       <motion.div layout className="mt-8 grid gap-5 md:grid-cols-2">
         <AnimatePresence mode="popLayout">

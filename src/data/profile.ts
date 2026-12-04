@@ -120,6 +120,13 @@ export type ProjectPreviewKind =
   | "service-mesh"
   | "app-window";
 
+export type ProjectGallerySlide = {
+  id: string;
+  label: string;
+  caption: string;
+  imageUrl?: string;
+};
+
 export type ProjectItem = {
   id: string;
   index: string;
@@ -142,6 +149,7 @@ export type ProjectItem = {
   liveUrl?: string;
   liveLabel?: string;
   updatedAt: string;
+  gallery?: readonly ProjectGallerySlide[];
 };
 
 export const projects: readonly ProjectItem[] = [
