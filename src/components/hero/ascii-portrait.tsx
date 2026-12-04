@@ -1,4 +1,5 @@
 import { profile } from "@/data/profile";
+import { cn } from "@/lib/utils";
 
 export type PortraitMode = "ascii" | "halftone" | "clear";
 
@@ -11,13 +12,13 @@ export function AsciiPortrait({
 }) {
   return (
     <div
-      className="group relative mx-auto aspect-square w-full max-w-[440px] overflow-hidden select-none lg:max-w-[500px] xl:max-w-[540px]"
+      className="group relative mx-auto aspect-[717/805] w-full max-w-[390px] select-none sm:max-w-[430px] lg:max-w-[460px] xl:max-w-[490px]"
       role="img"
       aria-label={`Portrait of ${profile.name}`}
     >
-      {/* Subtle top-left dot matrix texture */}
+      {/* Subtle top-left editorial dot matrix */}
       <div
-        className="pointer-events-none absolute top-4 left-2 h-36 w-36 opacity-35"
+        className="pointer-events-none absolute top-3 left-0 h-32 w-32 opacity-40"
         style={{
           backgroundImage:
             "radial-gradient(circle, var(--line-strong) 1px, transparent 1px)",
@@ -26,48 +27,75 @@ export function AsciiPortrait({
         aria-hidden="true"
       />
 
-      {/* Warm Coral-Orange Orb Halo behind Subject */}
+      {/* Soft theme-matched warm radial ambient halo behind the pebble cutout */}
       <div
-        className="pointer-events-none absolute top-[18%] left-[12%] size-[76%] rounded-full"
+        className="pointer-events-none absolute inset-[10%] rounded-full blur-2xl transition-opacity duration-500"
         style={{
           background:
-            "radial-gradient(circle at 62% 48%, color-mix(in oklab, var(--signal) 78%, #ffb288) 0%, color-mix(in oklab, var(--signal) 36%, transparent) 58%, transparent 76%)",
-          opacity: theme === "dark" ? 0.55 : 0.85,
+            "radial-gradient(circle at 54% 48%, color-mix(in oklab, var(--signal) 36%, transparent) 0%, transparent 72%)",
+          opacity: theme === "dark" ? 0.45 : 0.35,
         }}
         aria-hidden="true"
       />
 
-      {/* Delicate Curved Orbital Arc + Solid Coral Dot */}
+      {/* Delicate contour ring + orbital accent dot matching portfolio geometry */}
       <svg
-        viewBox="0 0 500 500"
+        viewBox="0 0 500 560"
         className="pointer-events-none absolute inset-0 size-full"
         aria-hidden="true"
       >
         <path
-          d="M 28 395 A 220 220 0 0 1 210 232"
+          d="M 42 418 A 230 230 0 0 1 196 146"
           fill="none"
           stroke="var(--signal)"
           strokeWidth="1.4"
+          strokeOpacity="0.55"
+        />
+        <path
+          d="M 358 112 A 225 225 0 0 1 468 386"
+          fill="none"
+          stroke="var(--line-strong)"
+          strokeWidth="1"
+          strokeDasharray="4 6"
           strokeOpacity="0.65"
         />
-        <circle cx="72" cy="316" r="5" fill="var(--signal)" />
+        <circle cx="52" cy="296" r="4.5" fill="var(--signal)" />
+        <circle
+          cx="434"
+          cy="176"
+          r="6"
+          fill="none"
+          stroke="var(--signal)"
+          strokeWidth="1.25"
+          strokeOpacity="0.6"
+        />
       </svg>
 
-      {/* Background-Removed Cutout Portrait */}
-      <div className="relative z-10 flex size-full items-end justify-center">
+      {/* Organic blob portrait cutout matching Light & Dark surfaces */}
+      <div className="relative z-10 flex size-full items-center justify-center p-2 sm:p-3">
         <img
-          src="/avatar-cutout.png"
+          src="/avatar-blob.png"
           alt={profile.name}
-          className="size-full object-contain object-bottom transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+          className={cn(
+            "size-full object-contain transition-transform duration-500 ease-out group-hover:scale-[1.02]",
+            theme === "dark"
+              ? "drop-shadow-[0_24px_48px_rgba(0,0,0,0.5)]"
+              : "drop-shadow-[0_22px_40px_rgba(20,18,14,0.14)]",
+          )}
           draggable={false}
         />
       </div>
 
-      {/* Soft bottom fade merging blazer cleanly into page canvas */}
+      {/* Reference-inspired bottom-left index anchor */}
       <div
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-16 bg-gradient-to-t from-paper via-paper/55 to-transparent"
+        className="pointer-events-none absolute bottom-3 left-1 z-20 sm:bottom-4 sm:left-2"
         aria-hidden="true"
-      />
+      >
+        <span className="block font-display text-3xl font-bold leading-none tracking-[-0.04em] text-ink sm:text-4xl">
+          01
+        </span>
+        <span className="mt-1.5 block h-[3px] w-8 bg-signal" />
+      </div>
     </div>
   );
 }
