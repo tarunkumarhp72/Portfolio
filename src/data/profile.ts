@@ -297,7 +297,7 @@ export const projects: readonly ProjectItem[] = [
     stack: ["TypeScript", "React", "TipTap", "CodeMirror 6", "Encryption", "Vercel"],
     language: "TypeScript",
     githubUrl: "https://github.com/tarunkumarhp72/cloud-notes",
-    liveUrl: "https://cloud-notes-liart.vercel.app",
+    liveUrl: "https://cloud-notes-web.vercel.app/",
     liveLabel: "Vercel Live",
     updatedAt: "Nov 2026",
   },
@@ -406,7 +406,7 @@ export type RepoArchiveEntry = {
 
 export const allRepositories: readonly RepoArchiveEntry[] = [
   { name: "Portfolio", language: "TypeScript", description: "Interactive software engineering portfolio (this site).", url: "https://github.com/tarunkumarhp72/Portfolio", updatedAt: "Dec 2026" },
-  { name: "cloud-notes", language: "TypeScript", description: "Privacy-first Windows 11 Notepad-inspired note editor with zero-knowledge encryption & Google Drive backups.", url: "https://github.com/tarunkumarhp72/cloud-notes", liveUrl: "https://cloud-notes-liart.vercel.app", updatedAt: "Nov 2026" },
+  { name: "cloud-notes", language: "TypeScript", description: "Privacy-first Windows 11 Notepad-inspired note editor with zero-knowledge encryption & Google Drive backups.", url: "https://github.com/tarunkumarhp72/cloud-notes", liveUrl: "https://cloud-notes-web.vercel.app/", updatedAt: "Nov 2026" },
   { name: "CopySync", language: "TypeScript", description: "Instantly sync clipboard and notes between phone and PC via QR pairing.", url: "https://github.com/tarunkumarhp72/CopySync", liveUrl: "https://copy-sync.vercel.app", updatedAt: "Nov 2026" },
   { name: "liquor-store-shop", language: "TypeScript", description: "Production Next.js 16 storefront with Supabase PostgreSQL, Uber Eats links, and staff /admin portal.", url: "https://github.com/tarunkumarhp72/liquor-store-shop", liveUrl: "https://liquor-store-shop.vercel.app", updatedAt: "Nov 2026" },
   { name: "avatar", language: "TypeScript", description: "Interactive TypeScript web application deployed on Vercel.", url: "https://github.com/tarunkumarhp72/avatar", liveUrl: "https://avatar-brown-chi.vercel.app", updatedAt: "Oct 2026" },
@@ -416,7 +416,7 @@ export const allRepositories: readonly RepoArchiveEntry[] = [
   { name: "TOTP-Based-2FA-Authentication-System-FastAPI", language: "Python", description: "Time-based One-Time Password (TOTP) 2FA backend service deployed live on FastAPI Cloud.", url: "https://github.com/tarunkumarhp72/TOTP-Based-2FA-Authentication-System-FastAPI", liveUrl: "https://totp-based-2fa-authentication-system-fastapi-a3c7ddc7.fastapicloud.dev/", updatedAt: "Jun 2026" },
   { name: "ai-voice-agent", language: "Python", description: "Real-time AI voice calling agent built with LiveKit, Deepgram STT, Groq LLM, and TTS.", url: "https://github.com/tarunkumarhp72/ai-voice-agent", stars: 2, updatedAt: "Apr 2026" },
   { name: "tarunkumarhp72", language: "Markdown", description: "GitHub profile README & technical stack summary.", url: "https://github.com/tarunkumarhp72/tarunkumarhp72", updatedAt: "Mar 2026" },
-  { name: "messaging_app", language: "JavaScript", description: "Real-time web messaging application deployed on Vercel.", url: "https://github.com/tarunkumarhp72/messaging_app", liveUrl: "https://messaging-app-phi-three.vercel.app", updatedAt: "Nov 2025" },
+  { name: "messaging_app", language: "JavaScript", description: "Real-time web messaging application.", url: "https://github.com/tarunkumarhp72/messaging_app", updatedAt: "Nov 2025" },
   { name: "n8n", language: "JavaScript", description: "Workflow automation experiments and n8n integrations.", url: "https://github.com/tarunkumarhp72/n8n", updatedAt: "Oct 2025" },
   { name: "ecommerce", language: "Python", description: "Full-stack e-commerce web app with React frontend and Django REST Framework backend.", url: "https://github.com/tarunkumarhp72/ecommerce", liveUrl: "https://ecommerce-6fhl.vercel.app", updatedAt: "Jun 2025" },
   { name: "sudoku", language: "JavaScript", description: "Interactive browser-based Sudoku puzzle game.", url: "https://github.com/tarunkumarhp72/sudoku", updatedAt: "Jun 2025" },
