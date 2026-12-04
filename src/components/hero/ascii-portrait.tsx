@@ -1,3 +1,6 @@
+import * as React from "react";
+import { motion, useMotionValue, useReducedMotion, useSpring } from "motion/react";
+
 import { profile } from "@/data/profile";
 import { cn } from "@/lib/utils";
 
@@ -14,9 +17,58 @@ export function AsciiPortrait({
   onModeChange?: (mode: PortraitMode) => void;
 }) {
   const isDark = theme === "dark";
+  const reduceMotion = useReducedMotion();
+  const containerRef = React.useRef<HTMLDivElement>(null);
+  const [hovered, setHovered] = React.useState(false);
+
+  // Normalized magnetic offset + SVG-space cursor coordinates for liquid stretch
+  const svgX = useMotionValue(360);
+  const svgY = useMotionValue(440);
+  const offsetX = useMotionValue(0);
+  const offsetY = useMotionValue(0);
+
+  // Viscous dual-stage springs for gooey liquid pull & surface attraction
+  const dropX = useSpring(svgX, { stiffness: 170, damping: 18, mass: 0.7 });
+  const dropY = useSpring(svgY, { stiffness: 170, damping: 18, mass: 0.7 });
+  const trailX = useSpring(svgX, { stiffness: 95, damping: 16, mass: 1.1 });
+  const trailY = useSpring(svgY, { stiffness: 95, damping: 16, mass: 1.1 });
+
+  const magnetBlobX = useSpring(offsetX, { stiffness: 140, damping: 20 });
+  const magnetBlobY = useSpring(offsetY, { stiffness: 140, damping: 20 });
+  const magnetSubjectX = useSpring(offsetX, { stiffness: 180, damping: 24 });
+  const magnetSubjectY = useSpring(offsetY, { stiffness: 180, damping: 24 });
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (reduceMotion || !containerRef.current) return;
+    const rect = containerRef.current.getBoundingClientRect();
+    const relX = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+    const relY = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
+
+    // Clamp liquid pull within/around the pebble perimeter so sticky bridges stretch nicely
+    const targetSvgX = 110 + relX * 500;
+    const targetSvgY = 175 + relY * 535;
+    svgX.set(targetSvgX);
+    svgY.set(targetSvgY);
+
+    offsetX.set((relX - 0.5) * 18);
+    offsetY.set((relY - 0.5) * 18);
+    if (!hovered) setHovered(true);
+  };
+
+  const handlePointerLeave = () => {
+    setHovered(false);
+    svgX.set(360);
+    svgY.set(440);
+    offsetX.set(0);
+    offsetY.set(0);
+  };
 
   return (
     <div
+      ref={containerRef}
+      onPointerMove={handlePointerMove}
+      onPointerEnter={() => !reduceMotion && setHovered(true)}
+      onPointerLeave={handlePointerLeave}
       className="group relative mx-auto aspect-[717/805] w-full max-w-[390px] select-none sm:max-w-[430px] lg:max-w-[460px] xl:max-w-[490px]"
       role="img"
       aria-label={`Portrait of ${profile.name}`}
@@ -32,7 +84,7 @@ export function AsciiPortrait({
         aria-hidden="true"
       />
 
-      {/* Layered Organic SVG Blob Shapes (Theme-Adaptive Gradient + Secondary Contour) */}
+      {/* Sticky Liquid SVG Pebble Stage */}
       <svg
         viewBox="0 0 717 805"
         className="pointer-events-none absolute inset-0 size-full overflow-visible"
@@ -58,9 +110,9 @@ export function AsciiPortrait({
             x2="85%"
             y2="92%"
           >
-            <stop offset="0%" stopColor="#ff7e54" stopOpacity="0.92" />
-            <stop offset="52%" stopColor="#c43b12" stopOpacity="0.9" />
-            <stop offset="100%" stopColor="#3c150c" stopOpacity="0.95" />
+            <stop offset="0%" stopColor="#ff7e54" stopOpacity="0.94" />
+            <stop offset="52%" stopColor="#c43b12" stopOpacity="0.92" />
+            <stop offset="100%" stopColor="#3c150c" stopOpacity="0.96" />
           </linearGradient>
 
           <linearGradient
@@ -73,9 +125,27 @@ export function AsciiPortrait({
             <stop offset="0%" stopColor="#ffe8df" />
             <stop offset="100%" stopColor="#ede4d9" />
           </linearGradient>
+
+          {/* Viscous SVG Gooey Liquid Metaball Filter */}
+          <filter
+            id="tarun-liquid-goo"
+            x="-25%"
+            y="-25%"
+            width="150%"
+            height="150%"
+          >
+            <feGaussianBlur in="SourceGraphic" stdDeviation="16" result="blur" />
+            <feColorMatrix
+              in="blur"
+              mode="matrix"
+              values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 24 -9"
+              result="goo"
+            />
+            <feComposite in="SourceGraphic" in2="goo" operator="atop" />
+          </filter>
         </defs>
 
-        {/* Secondary tilted organic pebble layer behind main blob for Dribbble-style depth */}
+        {/* Secondary tilted organic pebble contour with subtle inverse float */}
         <g
           transform="translate(-14, 10) rotate(-6 360 450)"
           className="origin-center transition-transform duration-700 ease-out group-hover:-rotate-3 group-hover:scale-[1.02]"
@@ -89,17 +159,44 @@ export function AsciiPortrait({
           />
         </g>
 
-        {/* Primary theme-matched coral-terracotta gradient pebble shape */}
-        <path
-          d={PEBBLE_PATH}
-          fill={
-            isDark
-              ? "url(#tarun-pebble-grad-dark)"
-              : "url(#tarun-pebble-grad-light)"
-          }
-          className="transition-transform duration-500 ease-out group-hover:scale-[1.015]"
-          style={{ transformOrigin: "360px 460px" }}
-        />
+        {/* Primary Gooey Liquid Pebble + Cursor-Tracking Sticky Droplets */}
+        <g filter={reduceMotion ? undefined : "url(#tarun-liquid-goo)"}>
+          <motion.g
+            style={
+              reduceMotion
+                ? undefined
+                : { x: magnetBlobX, y: magnetBlobY, transformOrigin: "360px 460px" }
+            }
+          >
+            <path
+              d={PEBBLE_PATH}
+              fill={
+                isDark
+                  ? "url(#tarun-pebble-grad-dark)"
+                  : "url(#tarun-pebble-grad-light)"
+              }
+            />
+          </motion.g>
+
+          {!reduceMotion && (
+            <>
+              <motion.circle
+                cx={trailX}
+                cy={trailY}
+                animate={{ r: hovered ? 74 : 0, opacity: hovered ? 0.95 : 0 }}
+                transition={{ duration: 0.22, ease: "easeOut" }}
+                fill={isDark ? "#d1471c" : "#ff7c4f"}
+              />
+              <motion.circle
+                cx={dropX}
+                cy={dropY}
+                animate={{ r: hovered ? 52 : 0, opacity: hovered ? 0.98 : 0 }}
+                transition={{ duration: 0.18, ease: "easeOut" }}
+                fill={isDark ? "#ff7e54" : "#ff6534"}
+              />
+            </>
+          )}
+        </g>
 
         {/* Delicate orbital ring & accent geometry */}
         <path
@@ -129,29 +226,25 @@ export function AsciiPortrait({
         />
       </svg>
 
-      {/* Monochrome Subject Cutout aligned 1:1 over the Theme-Matched Pebble Gradient */}
-      <img
+      {/* Monochrome Subject Cutout with gentle magnetic response on hover */}
+      <motion.img
         src="/avatar-pebble-subject.png"
         alt={profile.name}
+        style={
+          reduceMotion
+            ? undefined
+            : { x: magnetSubjectX, y: magnetSubjectY }
+        }
+        animate={hovered && !reduceMotion ? { scale: 1.02 } : { scale: 1 }}
+        transition={{ type: "spring", stiffness: 220, damping: 24 }}
         className={cn(
-          "relative z-10 size-full object-contain transition-transform duration-500 ease-out group-hover:scale-[1.02]",
+          "relative z-10 size-full object-contain",
           isDark
             ? "drop-shadow-[0_18px_36px_rgba(0,0,0,0.45)]"
             : "drop-shadow-[0_16px_28px_rgba(20,18,14,0.16)]",
         )}
         draggable={false}
       />
-
-      {/* Reference-inspired bottom-left index anchor */}
-      <div
-        className="pointer-events-none absolute bottom-3 left-1 z-20 sm:bottom-4 sm:left-2"
-        aria-hidden="true"
-      >
-        <span className="block font-display text-3xl font-bold leading-none tracking-[-0.04em] text-ink sm:text-4xl">
-          01
-        </span>
-        <span className="mt-1.5 block h-[3px] w-8 bg-signal" />
-      </div>
     </div>
   );
 }
