@@ -21,17 +21,28 @@ export function AsciiPortrait({
   const containerRef = React.useRef<HTMLDivElement>(null);
   const [hovered, setHovered] = React.useState(false);
 
-  // Normalized magnetic offset + SVG-space cursor coordinates for liquid stretch
+  // Backdrop sticky liquid pull (clamped near pebble contour)
   const svgX = useMotionValue(360);
   const svgY = useMotionValue(440);
+  // Direct cursor coordinates (0..717, 0..805) for liquid color-reveal puddle
+  const revealCursorX = useMotionValue(360);
+  const revealCursorY = useMotionValue(360);
   const offsetX = useMotionValue(0);
   const offsetY = useMotionValue(0);
 
-  // Viscous dual-stage springs for gooey liquid pull & surface attraction
+  // Viscous dual-stage springs for background coral pebble stretch
   const dropX = useSpring(svgX, { stiffness: 170, damping: 18, mass: 0.7 });
   const dropY = useSpring(svgY, { stiffness: 170, damping: 18, mass: 0.7 });
   const trailX = useSpring(svgX, { stiffness: 95, damping: 16, mass: 1.1 });
   const trailY = useSpring(svgY, { stiffness: 95, damping: 16, mass: 1.1 });
+
+  // Tri-stage liquid metaball trail springs for smooth color cursor reveal
+  const revealLeadX = useSpring(revealCursorX, { stiffness: 280, damping: 24, mass: 0.5 });
+  const revealLeadY = useSpring(revealCursorY, { stiffness: 280, damping: 24, mass: 0.5 });
+  const revealMidX = useSpring(revealCursorX, { stiffness: 155, damping: 20, mass: 0.85 });
+  const revealMidY = useSpring(revealCursorY, { stiffness: 155, damping: 20, mass: 0.85 });
+  const revealTailX = useSpring(revealCursorX, { stiffness: 88, damping: 18, mass: 1.25 });
+  const revealTailY = useSpring(revealCursorY, { stiffness: 88, damping: 18, mass: 1.25 });
 
   const magnetBlobX = useSpring(offsetX, { stiffness: 140, damping: 20 });
   const magnetBlobY = useSpring(offsetY, { stiffness: 140, damping: 20 });
@@ -44,11 +55,11 @@ export function AsciiPortrait({
     const relX = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
     const relY = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
 
-    // Clamp liquid pull within/around the pebble perimeter so sticky bridges stretch nicely
-    const targetSvgX = 110 + relX * 500;
-    const targetSvgY = 175 + relY * 535;
-    svgX.set(targetSvgX);
-    svgY.set(targetSvgY);
+    revealCursorX.set(relX * 717);
+    revealCursorY.set(relY * 805);
+
+    svgX.set(110 + relX * 500);
+    svgY.set(175 + relY * 535);
 
     offsetX.set((relX - 0.5) * 18);
     offsetY.set((relY - 0.5) * 18);
@@ -59,6 +70,8 @@ export function AsciiPortrait({
     setHovered(false);
     svgX.set(360);
     svgY.set(440);
+    revealCursorX.set(360);
+    revealCursorY.set(360);
     offsetX.set(0);
     offsetY.set(0);
   };
@@ -67,9 +80,17 @@ export function AsciiPortrait({
     <div
       ref={containerRef}
       onPointerMove={handlePointerMove}
-      onPointerEnter={() => !reduceMotion && setHovered(true)}
+      onPointerEnter={(e) => {
+        if (reduceMotion || !containerRef.current) return;
+        const rect = containerRef.current.getBoundingClientRect();
+        const relX = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+        const relY = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
+        revealCursorX.set(relX * 717);
+        revealCursorY.set(relY * 805);
+        setHovered(true);
+      }}
       onPointerLeave={handlePointerLeave}
-      className="group relative mx-auto aspect-[717/805] w-full max-w-[390px] select-none sm:max-w-[430px] lg:max-w-[460px] xl:max-w-[490px]"
+      className="group relative mx-auto aspect-[717/805] w-full max-w-[390px] cursor-crosshair select-none sm:max-w-[430px] lg:max-w-[460px] xl:max-w-[490px]"
       role="img"
       aria-label={`Portrait of ${profile.name}`}
     >
@@ -84,7 +105,7 @@ export function AsciiPortrait({
         aria-hidden="true"
       />
 
-      {/* Sticky Liquid SVG Pebble Stage */}
+      {/* Sticky Liquid SVG Pebble Backdrop Stage */}
       <svg
         viewBox="0 0 717 805"
         className="pointer-events-none absolute inset-0 size-full overflow-visible"
@@ -126,7 +147,7 @@ export function AsciiPortrait({
             <stop offset="100%" stopColor="#ede4d9" />
           </linearGradient>
 
-          {/* Viscous SVG Gooey Liquid Metaball Filter */}
+          {/* Viscous SVG Gooey Liquid Metaball Filter for Coral Backdrop */}
           <filter
             id="tarun-liquid-goo"
             x="-25%"
@@ -226,7 +247,7 @@ export function AsciiPortrait({
         />
       </svg>
 
-      {/* Monochrome Subject Cutout with gentle magnetic response on hover */}
+      {/* Monochrome Subject Base Layer */}
       <motion.img
         src="/avatar-pebble-subject.png"
         alt={profile.name}
@@ -245,6 +266,80 @@ export function AsciiPortrait({
         )}
         draggable={false}
       />
+
+      {/* Sticky Liquid Cursor Reveal Overlay (Gooey Metaball Pool Reveals Full-Color Portrait) */}
+      {!reduceMotion && (
+        <motion.svg
+          viewBox="0 0 717 805"
+          style={{ x: magnetSubjectX, y: magnetSubjectY }}
+          animate={{ scale: hovered ? 1.02 : 1 }}
+          transition={{ type: "spring", stiffness: 220, damping: 24 }}
+          className="pointer-events-none absolute inset-0 z-20 size-full"
+          aria-hidden="true"
+        >
+          <defs>
+            <filter
+              id="tarun-reveal-goo"
+              x="-30%"
+              y="-30%"
+              width="160%"
+              height="160%"
+            >
+              <feGaussianBlur in="SourceGraphic" stdDeviation="20" result="blur" />
+              <feColorMatrix
+                in="blur"
+                mode="matrix"
+                values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 26 -9"
+                result="goo"
+              />
+            </filter>
+
+            <mask
+              id="tarun-liquid-reveal-mask"
+              maskUnits="userSpaceOnUse"
+              x="0"
+              y="0"
+              width="717"
+              height="805"
+            >
+              <rect x="0" y="0" width="717" height="805" fill="#000000" />
+              <g filter="url(#tarun-reveal-goo)">
+                <motion.circle
+                  cx={revealTailX}
+                  cy={revealTailY}
+                  animate={{ r: hovered ? 76 : 0 }}
+                  transition={{ duration: 0.28, ease: "easeOut" }}
+                  fill="#ffffff"
+                />
+                <motion.circle
+                  cx={revealMidX}
+                  cy={revealMidY}
+                  animate={{ r: hovered ? 98 : 0 }}
+                  transition={{ duration: 0.24, ease: "easeOut" }}
+                  fill="#ffffff"
+                />
+                <motion.circle
+                  cx={revealLeadX}
+                  cy={revealLeadY}
+                  animate={{ r: hovered ? 114 : 0 }}
+                  transition={{ duration: 0.2, ease: "easeOut" }}
+                  fill="#ffffff"
+                />
+              </g>
+            </mask>
+          </defs>
+
+          <image
+            href="/avatar-pebble-color.png"
+            x="0"
+            y="0"
+            width="717"
+            height="805"
+            preserveAspectRatio="xMidYMid meet"
+            mask="url(#tarun-liquid-reveal-mask)"
+          />
+        </motion.svg>
+      )}
     </div>
   );
 }
