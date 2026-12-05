@@ -251,7 +251,7 @@ export function CommandPalette({
                   ) : (
                     groups.map(([groupName, items]) => (
                       <div key={groupName} className="mb-3 last:mb-1">
-                        <p className="px-3 py-1.5 font-mono text-[0.625rem] uppercase tracking-[0.14em] text-muted-foreground">
+                        <p className="px-3 py-1.5 font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">
                           {groupName}
                         </p>
                         <div className="space-y-0.5">
@@ -304,12 +304,12 @@ export function CommandPalette({
                                     <span className="block truncate text-sm font-medium">
                                       {item.label}
                                     </span>
-                                    <span className="block truncate font-mono text-[0.65rem] text-muted-foreground">
+                                    <span className="block truncate font-mono text-xs text-muted-foreground">
                                       {item.subtitle}
                                     </span>
                                   </span>
                                 </span>
-                                <span className="relative shrink-0 font-mono text-[0.625rem] uppercase tracking-[0.1em] text-muted-foreground">
+                                <span className="relative shrink-0 font-mono text-xs uppercase tracking-[0.1em] text-muted-foreground">
                                   Enter
                                 </span>
                               </button>
@@ -321,7 +321,7 @@ export function CommandPalette({
                   )}
                 </div>
 
-                <div className="flex items-center justify-between border-t border-line bg-paper px-4 py-2 font-mono text-[0.625rem] uppercase tracking-[0.12em] text-muted-foreground">
+                <div className="flex items-center justify-between border-t border-line bg-paper px-4 py-2 font-mono text-xs uppercase tracking-[0.12em] text-muted-foreground">
                   <span>↑↓ Navigate · Enter Select</span>
                   <span>ESC Close</span>
                 </div>

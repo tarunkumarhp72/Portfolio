@@ -1,19 +1,18 @@
 import type { ReactNode } from "react";
 
 import Heading from "@/components/landing/heading";
-import SubHeading from "@/components/landing/subheading";
+import { Reveal } from "@/components/motion/reveal";
 import { cn } from "@/lib/utils";
 
 export function Section({
   id,
-  index,
   title,
   description,
   children,
   className,
 }: {
   id: string;
-  index: string;
+  index?: string;
   title: string;
   description: string;
   children: ReactNode;
@@ -28,23 +27,18 @@ export function Section({
         className,
       )}
     >
-      <header className="grid gap-5 border-t border-line pt-6 md:grid-cols-12 md:gap-8">
-        <p className="eyebrow text-signal-deep md:col-span-2">
-          {index} / Section
-        </p>
-        <div className="md:col-span-6">
-          <Heading as="h2" variant="medium" className="text-balance">
-            <span id={`${id}-title`}>{title}</span>
-          </Heading>
-        </div>
-        <SubHeading
-          as="p"
-          variant="small"
-          className="max-w-[44ch] leading-relaxed md:col-span-4"
-        >
-          {description}
-        </SubHeading>
-      </header>
+      <Reveal>
+        <header className="grid gap-4 border-t border-line pt-8 md:grid-cols-12 md:items-end md:gap-8">
+          <div className="md:col-span-7">
+            <Heading as="h2" variant="medium" className="text-balance">
+              <span id={`${id}-title`}>{title}</span>
+            </Heading>
+          </div>
+          <p className="max-w-[48ch] text-base leading-relaxed text-ink-soft md:col-span-5">
+            {description}
+          </p>
+        </header>
+      </Reveal>
       <div className="mt-10 lg:mt-14">{children}</div>
     </section>
   );

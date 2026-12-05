@@ -36,9 +36,8 @@ const topologies: readonly TopologyPreset[] = [
   {
     id: "health-sphere",
     tabLabel: "Health-Sphere",
-    title: "Multi-tenant Healthcare API",
-    subtitle: "REST + GraphQL + WebSockets + Idempotent Stripe",
-    featuredInHero: true,
+    title: "Health-Sphere (planned design)",
+    subtitle: "In progress: only authentication is built so far",
     nodes: [
       {
         id: "client",
@@ -174,14 +173,14 @@ const topologies: readonly TopologyPreset[] = [
         y: 182,
         width: 118,
         height: 52,
-        tag: "YAML Personas",
+        tag: "YAML Prompt",
         caption:
-          "Fast inference guided by YAML-defined triage, support, or booking instructions.",
+          "Replies follow a dental receptionist prompt defined in YAML.",
       },
       {
         id: "tts",
         label: "TTS ENGINE",
-        sublabel: "Text → Speech",
+        sublabel: "Deepgram Aura-2",
         x: 274,
         y: 182,
         width: 118,
@@ -193,14 +192,14 @@ const topologies: readonly TopologyPreset[] = [
       {
         id: "hooks",
         label: "BACKEND",
-        sublabel: "FastAPI Actions",
+        sublabel: "Planned actions",
         x: 130,
         y: 292,
         width: 140,
         height: 48,
         tag: "Tool Execution",
         caption:
-          "Executes appointment bookings, order lookups, and CRM state updates mid-call.",
+          "Planned: booking and lookup actions during a call.",
       },
     ],
     paths: [
@@ -218,6 +217,7 @@ const topologies: readonly TopologyPreset[] = [
     tabLabel: "fastapi-prod",
     title: "fastapi-prod Clean Architecture",
     subtitle: "CLI Scaffolder → Route → Service → Repository → DB",
+    featuredInHero: true,
     nodes: [
       {
         id: "cli",
@@ -329,7 +329,7 @@ const topologies: readonly TopologyPreset[] = [
         y: 102,
         width: 118,
         height: 48,
-        tag: "Port 8000",
+        tag: "Port 8001",
         caption:
           "Independent authentication and user identity microservice with its own Postgres DB.",
       },
@@ -341,7 +341,7 @@ const topologies: readonly TopologyPreset[] = [
         y: 102,
         width: 118,
         height: 48,
-        tag: "Port 8001",
+        tag: "Port 8003",
         caption:
           "Handles post creation, indexing, and publishing events to the feed pipeline.",
       },
@@ -353,7 +353,7 @@ const topologies: readonly TopologyPreset[] = [
         y: 102,
         width: 118,
         height: 48,
-        tag: "Graph Edges",
+        tag: "Port 8002",
         caption:
           "Maintains follower/following relationships with isolated Alembic migrations.",
       },
@@ -365,7 +365,7 @@ const topologies: readonly TopologyPreset[] = [
         y: 198,
         width: 140,
         height: 50,
-        tag: "Port 8002",
+        tag: "Port 8004",
         caption:
           "Composes personalized timelines cached in Redis 7 for rapid feed reads.",
       },
@@ -757,7 +757,7 @@ export function SystemMap({
   initialPresetId?: string;
   lockedPresetId?: string;
 }) {
-  const effectiveDefault = lockedPresetId ?? initialPresetId ?? topologies[0].id;
+  const effectiveDefault = lockedPresetId ?? initialPresetId ?? topologies.find((t) => t.featuredInHero)!.id;
   const [presetId, setPresetId] = React.useState<string>(effectiveDefault);
   const [activeNodeId, setActiveNodeId] = React.useState<string | null>(null);
   const reduceMotion = useReducedMotion();
@@ -817,7 +817,7 @@ export function SystemMap({
                     aria-selected={selected}
                     onClick={() => handlePresetChange(item.id)}
                     className={cn(
-                      "btn-tactile relative rounded-xs px-2.5 py-1 font-mono text-[0.625rem] uppercase tracking-[0.08em]",
+                      "btn-tactile relative rounded-xs px-2.5 py-1 font-mono text-xs uppercase tracking-[0.08em]",
                       selected
                         ? "text-ink"
                         : "text-muted-foreground hover:text-ink",
@@ -847,10 +847,10 @@ export function SystemMap({
         />
 
         <div className="relative mb-2 flex items-center justify-between gap-2">
-          <span className="font-mono text-[0.65rem] uppercase tracking-[0.1em] text-ink-soft">
+          <span className="font-mono text-xs uppercase tracking-[0.1em] text-ink-soft">
             {preset.title}
           </span>
-          <span className="hidden font-mono text-[0.6rem] text-muted-foreground sm:inline">
+          <span className="hidden font-mono text-xs text-muted-foreground sm:inline">
             {preset.subtitle}
           </span>
         </div>
@@ -959,10 +959,10 @@ export function SystemMap({
         aria-live="polite"
       >
         <div className="flex items-center justify-between gap-2">
-          <p className="font-mono text-[0.65rem] uppercase tracking-[0.12em] text-signal-deep">
+          <p className="font-mono text-xs uppercase tracking-[0.12em] text-signal-deep">
             {activeNode ? `${activeNode.label} — ${activeNode.tag}` : "Inspect node"}
           </p>
-          <span className="font-mono text-[0.6rem] uppercase tracking-[0.1em] text-muted-foreground">
+          <span className="font-mono text-xs uppercase tracking-[0.1em] text-muted-foreground">
             Click / Hover
           </span>
         </div>

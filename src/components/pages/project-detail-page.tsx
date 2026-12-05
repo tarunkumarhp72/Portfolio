@@ -53,13 +53,13 @@ export function ProjectDetailPage({
         <button
           type="button"
           onClick={onBack}
-          className="btn-tactile group inline-flex min-h-10 items-center gap-2 rounded-sm border border-line bg-paper-raised px-3.5 font-mono text-[0.6875rem] uppercase tracking-[0.1em] text-ink-soft hover:border-signal hover:text-ink"
+          className="btn-tactile group inline-flex min-h-10 items-center gap-2 rounded-sm border border-line bg-paper-raised px-3.5 font-mono text-xs uppercase tracking-[0.1em] text-ink-soft hover:border-signal hover:text-ink"
         >
           <ArrowLeft className="size-3.5 transition-transform group-hover:-translate-x-0.5" />
           Back to Projects
         </button>
 
-        <div className="flex items-center gap-2 font-mono text-[0.65rem] uppercase tracking-[0.12em] text-muted-foreground">
+        <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-muted-foreground">
           <span className="text-signal-deep">{project.index}</span>
           <span>/</span>
           <span>{project.repoName}</span>
@@ -70,20 +70,20 @@ export function ProjectDetailPage({
         <div className="flex flex-wrap items-center gap-2.5">
           <Badge
             variant="outline"
-            className="inline-flex items-center gap-1.5 rounded-xs border-line bg-paper-raised px-2.5 py-0.5 font-mono text-[0.625rem] uppercase tracking-[0.1em] text-signal-deep"
+            className="inline-flex items-center gap-1.5 rounded-xs border-line bg-paper-raised px-2.5 py-0.5 font-mono text-xs uppercase tracking-[0.1em] text-signal-deep"
           >
             <Code2 className="size-3" aria-hidden="true" />
             {project.language}
           </Badge>
 
           {project.liveUrl ? (
-            <span className="inline-flex items-center gap-1.5 rounded-xs border border-line bg-paper-raised px-2.5 py-0.5 font-mono text-[0.625rem] uppercase tracking-[0.1em] text-ink">
+            <span className="inline-flex items-center gap-1.5 rounded-xs border border-line bg-paper-raised px-2.5 py-0.5 font-mono text-xs uppercase tracking-[0.1em] text-ink">
               <Globe className="size-3 text-signal-deep" aria-hidden="true" />
               {project.liveLabel ?? "Live Deployment"}
             </span>
           ) : null}
 
-          <span className="font-mono text-[0.625rem] uppercase tracking-[0.1em] text-muted-foreground">
+          <span className="font-mono text-xs uppercase tracking-[0.1em] text-muted-foreground">
             Updated {project.updatedAt}
           </span>
         </div>
@@ -211,7 +211,7 @@ export function ProjectDetailPage({
                 <Badge
                   key={tech}
                   variant="outline"
-                  className="rounded-xs border-line bg-paper px-2.5 py-1 font-mono text-[0.6875rem] uppercase tracking-[0.06em] text-ink"
+                  className="rounded-xs border-line bg-paper px-2.5 py-1 font-mono text-xs uppercase tracking-[0.06em] text-ink"
                 >
                   {tech}
                 </Badge>
@@ -241,7 +241,7 @@ export function ProjectDetailPage({
             onClick={() => onNavigateProject(prevProject.id)}
             className="btn-tactile group flex flex-col items-start rounded-md border border-line bg-paper-raised p-5 text-left hover:border-signal"
           >
-            <span className="inline-flex items-center gap-1.5 font-mono text-[0.625rem] uppercase tracking-[0.12em] text-muted-foreground">
+            <span className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.12em] text-muted-foreground">
               <ArrowLeft className="size-3 transition-transform group-hover:-translate-x-0.5" />
               Previous Project
             </span>
@@ -262,7 +262,7 @@ export function ProjectDetailPage({
             onClick={() => onNavigateProject(nextProject.id)}
             className="btn-tactile group flex flex-col items-end rounded-md border border-line bg-paper-raised p-5 text-right hover:border-signal"
           >
-            <span className="inline-flex items-center gap-1.5 font-mono text-[0.625rem] uppercase tracking-[0.12em] text-muted-foreground">
+            <span className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.12em] text-muted-foreground">
               Next Project
               <ArrowRight className="size-3 transition-transform group-hover:translate-x-0.5" />
             </span>

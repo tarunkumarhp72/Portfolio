@@ -80,13 +80,13 @@ export function ScrollIsland({
                 />
               </svg>
               <div className="flex items-baseline gap-1.5 whitespace-nowrap">
-                <span className="font-mono text-[0.65rem] tabular-nums text-signal-deep">
+                <span className="font-mono text-xs tabular-nums text-signal-deep">
                   {activeSection.index}
                 </span>
                 <span className="font-display text-xs font-medium tracking-[-0.01em] text-ink sm:text-sm">
                   {activeSection.label}
                 </span>
-                <span className="hidden font-mono text-[0.625rem] tabular-nums text-muted-foreground sm:inline">
+                <span className="hidden font-mono text-xs tabular-nums text-muted-foreground sm:inline">
                   {percent}%
                 </span>
               </div>
@@ -98,11 +98,11 @@ export function ScrollIsland({
               type="button"
               onClick={onOpenCommand}
               aria-label="Open command palette"
-              className="btn-tactile inline-flex min-h-9 items-center gap-1.5 rounded-sm px-2.5 font-mono text-[0.65rem] uppercase tracking-[0.08em] text-ink-soft hover:bg-paper-sunk hover:text-ink"
+              className="btn-tactile inline-flex min-h-9 items-center gap-1.5 rounded-sm px-2.5 font-mono text-xs uppercase tracking-[0.08em] text-ink-soft hover:bg-paper-sunk hover:text-ink"
             >
               <Command className="size-3.5 text-signal-deep" />
               <span className="hidden sm:inline">Quick Jump</span>
-              <kbd className="hidden rounded border border-line px-1 py-0.5 text-[0.6rem] text-muted-foreground md:inline">
+              <kbd className="hidden rounded border border-line px-1 py-0.5 text-xs text-muted-foreground md:inline">
                 ⌘K
               </kbd>
             </button>

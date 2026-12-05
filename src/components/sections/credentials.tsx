@@ -10,8 +10,8 @@ export function CredentialsSection() {
     <Section
       id="credentials"
       index="05"
-      title="Education & Telemetry"
-      description="Academic background in Computer Applications and verified engineering footprint across GitHub and LinkedIn."
+      title="Education"
+      description="Degrees in computer applications and computer science."
     >
       <div>
         <p className="eyebrow text-muted-foreground">Academic Record</p>
@@ -20,7 +20,7 @@ export function CredentialsSection() {
             <StaggerItem key={entry.qualification}>
               <div className="h-full rounded-md border border-line bg-paper-raised p-6 sm:p-7">
                 <div className="flex items-center justify-between gap-2">
-                  <p className="font-mono text-[0.65rem] uppercase tracking-[0.12em] text-signal-deep">
+                  <p className="font-mono text-xs uppercase tracking-[0.12em] text-signal-deep">
                     {entry.period}
                   </p>
                   <GraduationCap className="size-4 text-muted-foreground" />
@@ -28,7 +28,7 @@ export function CredentialsSection() {
                 <h3 className="mt-3 font-display text-xl leading-tight tracking-[-0.02em] text-ink">
                   {entry.qualification}
                 </h3>
-                <p className="mt-1 font-mono text-[0.6875rem] uppercase tracking-[0.08em] text-ink-soft">
+                <p className="mt-1 font-mono text-xs uppercase tracking-[0.08em] text-ink-soft">
                   {entry.field}
                 </p>
                 <p className="mt-2.5 text-sm font-medium text-ink">
@@ -46,13 +46,13 @@ export function CredentialsSection() {
       <div className="mt-12">
         <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-line pb-3">
           <p className="eyebrow text-muted-foreground">
-            Engineering Footprint
+            On GitHub
           </p>
           <a
             href={profile.githubReposUrl}
             target="_blank"
             rel="noreferrer"
-            className="group inline-flex items-center gap-1.5 font-mono text-[0.65rem] uppercase tracking-[0.12em] text-signal-deep"
+            className="group inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.12em] text-signal-deep"
           >
             <GitHubMark className="size-3.5" />
             @{profile.handle}
@@ -60,7 +60,7 @@ export function CredentialsSection() {
           </a>
         </div>
 
-        <StaggerGroup className="mt-4 grid grid-cols-1 gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+        <StaggerGroup className="mt-4 grid grid-cols-1 gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
           {githubTelemetry.map((stat) => (
             <StaggerItem key={stat.label}>
               <div className="h-full bg-paper p-5 sm:p-6">

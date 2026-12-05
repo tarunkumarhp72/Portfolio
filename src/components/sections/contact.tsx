@@ -63,9 +63,7 @@ export function ContactSection({
 
         <div className="relative">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-4">
-            <p className="eyebrow text-signal-deep">
-              06 / Contact
-            </p>
+            <p className="text-sm text-ink-soft">Contact</p>
             <p className="eyebrow text-muted-foreground">
               {profile.shortLocation} &mdash; {time} IST
             </p>
@@ -139,7 +137,7 @@ export function ContactSection({
                     className="btn-tactile inline-flex min-h-10 items-center gap-2 rounded-sm border border-line bg-paper px-4 text-xs font-medium text-ink hover:border-signal/60"
                   >
                     <FileText className="size-3.5 text-signal-deep" />
-                    View / Print Resume
+                    View resume
                   </button>
                 </div>
               </div>
@@ -151,7 +149,7 @@ export function ContactSection({
                 <p className="eyebrow text-muted-foreground">Quick Inquiry Composer</p>
 
                 <div className="mt-4">
-                  <span className="block font-mono text-[0.625rem] uppercase tracking-[0.1em] text-muted-foreground">
+                  <span className="block font-mono text-xs uppercase tracking-[0.1em] text-muted-foreground">
                     Topic
                   </span>
                   <div className="mt-2 flex flex-wrap gap-1.5">
@@ -161,7 +159,7 @@ export function ContactSection({
                         type="button"
                         onClick={() => setTopic(item)}
                         className={cn(
-                          "btn-tactile rounded-xs border px-2.5 py-1.5 font-mono text-[0.625rem] uppercase tracking-[0.06em]",
+                          "btn-tactile rounded-xs border px-2.5 py-1.5 font-mono text-xs uppercase tracking-[0.06em]",
                           topic === item
                             ? "border-signal bg-signal-wash/40 text-ink"
                             : "border-line bg-paper-raised text-muted-foreground hover:border-line-strong hover:text-ink",
@@ -176,7 +174,7 @@ export function ContactSection({
                 <div className="mt-4">
                   <label
                     htmlFor="contact-name"
-                    className="block font-mono text-[0.625rem] uppercase tracking-[0.1em] text-muted-foreground"
+                    className="block font-mono text-xs uppercase tracking-[0.1em] text-muted-foreground"
                   >
                     Your Name
                   </label>
@@ -193,7 +191,7 @@ export function ContactSection({
                 <div className="mt-4">
                   <label
                     htmlFor="contact-message"
-                    className="block font-mono text-[0.625rem] uppercase tracking-[0.1em] text-muted-foreground"
+                    className="block font-mono text-xs uppercase tracking-[0.1em] text-muted-foreground"
                   >
                     Message
                   </label>
@@ -224,7 +222,7 @@ export function ContactSection({
                       </>
                     )}
                   </button>
-                  <span className="font-mono text-[0.6rem] uppercase tracking-[0.08em] text-muted-foreground">
+                  <span className="font-mono text-xs uppercase tracking-[0.08em] text-muted-foreground">
                     {profile.email}
                   </span>
                 </div>
@@ -235,11 +233,8 @@ export function ContactSection({
       </div>
 
       <div className="flex flex-col gap-3 border-b border-line py-5 sm:flex-row sm:items-center sm:justify-between">
-        <p className="font-mono text-[0.65rem] uppercase tracking-[0.12em] text-muted-foreground">
+        <p className="font-mono text-xs uppercase tracking-[0.12em] text-muted-foreground">
           &copy; {new Date().getFullYear()} {profile.name} (@{profile.handle})
-        </p>
-        <p className="max-w-[56ch] font-mono text-[0.65rem] leading-relaxed uppercase tracking-[0.1em] text-muted-foreground">
-          {profile.sourceNote}
         </p>
       </div>
     </section>

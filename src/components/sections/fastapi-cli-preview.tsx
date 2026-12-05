@@ -68,7 +68,7 @@ export function FastApiCliPreview() {
           href="https://github.com/tarunkumarhp72/fastapi-prod"
           target="_blank"
           rel="noreferrer"
-          className="group inline-flex items-center gap-1.5 font-mono text-[0.65rem] uppercase tracking-[0.12em] text-signal-deep"
+          className="group inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.12em] text-signal-deep"
         >
           View on GitHub
           <ArrowUpRight className="size-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
@@ -80,7 +80,7 @@ export function FastApiCliPreview() {
           <p className="eyebrow text-muted-foreground">1. Configure Stack Flags</p>
 
           <div className="mt-4">
-            <span className="block font-mono text-[0.65rem] uppercase tracking-[0.1em] text-ink-soft">
+            <span className="block font-mono text-xs uppercase tracking-[0.1em] text-ink-soft">
               Database Engine
             </span>
             <LayoutGroup id="cli-db-tabs">
@@ -93,7 +93,7 @@ export function FastApiCliPreview() {
                       type="button"
                       onClick={() => setDb(option)}
                       className={cn(
-                        "btn-tactile relative min-h-9 rounded-xs font-mono text-[0.6875rem] uppercase tracking-[0.08em]",
+                        "btn-tactile relative min-h-9 rounded-xs font-mono text-xs uppercase tracking-[0.08em]",
                         active ? "text-ink" : "text-muted-foreground hover:text-ink",
                       )}
                     >
@@ -114,7 +114,7 @@ export function FastApiCliPreview() {
           </div>
 
           <div className="mt-5 space-y-2.5">
-            <span className="block font-mono text-[0.65rem] uppercase tracking-[0.1em] text-ink-soft">
+            <span className="block font-mono text-xs uppercase tracking-[0.1em] text-ink-soft">
               Optional Modules
             </span>
 
@@ -138,7 +138,7 @@ export function FastApiCliPreview() {
               >
                 <span className="text-xs font-medium">{mod.label}</span>
                 <span className="flex items-center gap-2">
-                  <code className="font-mono text-[0.65rem] text-signal-deep">
+                  <code className="font-mono text-xs text-signal-deep">
                     {mod.state ? mod.flag : `--no-${mod.id}`}
                   </code>
                   <span
@@ -154,7 +154,7 @@ export function FastApiCliPreview() {
 
           <div className="mt-5 rounded-sm border border-line bg-paper p-3">
             <div className="flex items-center justify-between gap-2">
-              <span className="font-mono text-[0.6rem] uppercase tracking-[0.12em] text-muted-foreground">
+              <span className="font-mono text-xs uppercase tracking-[0.12em] text-muted-foreground">
                 Generated CLI Command
               </span>
               <CopyButton
@@ -176,7 +176,7 @@ export function FastApiCliPreview() {
               <FolderTree className="size-3.5 text-signal-deep" />
               2. Output Clean Architecture ({treeItems.length} layers)
             </p>
-            <span className="font-mono text-[0.625rem] uppercase tracking-[0.1em] text-signal-deep">
+            <span className="font-mono text-xs uppercase tracking-[0.1em] text-signal-deep">
               Route → Service → Repo → DB
             </span>
           </div>

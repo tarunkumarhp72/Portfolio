@@ -54,7 +54,7 @@ export function WorkSection({
       id="projects"
       index="02"
       title="Selected Projects"
-      description="Click any project to open its full architecture breakdown, technical specs, and live links."
+      description="Open a project to see the problem, how it is built, and the source code."
     >
       <div className="flex flex-col justify-between gap-4 border-b border-line pb-5 sm:flex-row sm:items-center">
         <LayoutGroup id="project-category-tabs">
@@ -78,7 +78,7 @@ export function WorkSection({
                   aria-selected={selected}
                   onClick={() => setActiveCategory(cat.id)}
                   className={cn(
-                    "btn-tactile relative inline-flex min-h-10 items-center gap-2 rounded-sm border px-3.5 py-2 font-mono text-[0.6875rem] uppercase tracking-[0.08em]",
+                    "btn-tactile relative inline-flex min-h-10 items-center gap-2 rounded-sm border px-3.5 py-2 font-mono text-xs uppercase tracking-[0.08em]",
                     selected
                       ? "border-signal/60 text-ink"
                       : "border-line bg-paper text-muted-foreground hover:border-line-strong hover:text-ink",
@@ -100,7 +100,7 @@ export function WorkSection({
                     )}
                   />
                   <span className="relative z-10">{cat.label}</span>
-                  <span className="relative z-10 font-mono text-[0.6rem] tabular-nums text-signal-deep">
+                  <span className="relative z-10 font-mono text-xs tabular-nums text-signal-deep">
                     {count}
                   </span>
                 </button>
@@ -113,7 +113,7 @@ export function WorkSection({
           href={profile.githubReposUrl}
           target="_blank"
           rel="noreferrer"
-          className="btn-tactile group inline-flex items-center gap-2 rounded-sm border border-line bg-paper-raised px-3 py-1.5 font-mono text-[0.6875rem] uppercase tracking-[0.1em] text-signal-deep hover:border-signal/60"
+          className="btn-tactile group inline-flex items-center gap-2 rounded-sm border border-line bg-paper-raised px-3 py-1.5 font-mono text-xs uppercase tracking-[0.1em] text-signal-deep hover:border-signal/60"
         >
           <GitHubMark className="size-3.5" />
           All GitHub Repositories
@@ -140,42 +140,46 @@ export function WorkSection({
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-2.5">
-                      <span className="font-mono text-[0.6875rem] tabular-nums text-signal-deep">
+                      <span className="font-mono text-xs tabular-nums text-signal-deep">
                         {project.index}
                       </span>
                       <span className="h-3 w-px bg-line" aria-hidden="true" />
-                      <span className="inline-flex items-center gap-1 font-mono text-[0.65rem] uppercase tracking-[0.1em] text-muted-foreground">
+                      <span className="inline-flex items-center gap-1 font-mono text-xs uppercase tracking-[0.1em] text-muted-foreground">
                         <Code2 className="size-3 text-signal-deep" aria-hidden="true" />
                         {project.language}
                       </span>
                       {project.stars ? (
-                        <span className="inline-flex items-center gap-1 font-mono text-[0.65rem] text-ink-soft">
+                        <span className="inline-flex items-center gap-1 font-mono text-xs text-ink-soft">
                           <Star className="size-3 fill-signal text-signal" />
                           {project.stars}
                         </span>
                       ) : null}
                       {project.forks ? (
-                        <span className="inline-flex items-center gap-1 font-mono text-[0.65rem] text-ink-soft">
+                        <span className="inline-flex items-center gap-1 font-mono text-xs text-ink-soft">
                           <GitFork className="size-3 text-muted-foreground" />
                           {project.forks}
                         </span>
                       ) : null}
                     </div>
 
-                    {project.liveUrl ? (
+                    {project.status ? (
+                      <span className="rounded-xs border border-signal/50 bg-signal-wash px-2 py-0.5 text-xs font-medium text-ink">
+                        {project.status}
+                      </span>
+                    ) : project.liveUrl ? (
                       <a
                         href={project.liveUrl}
                         target="_blank"
                         rel="noreferrer"
                         onClick={(e) => e.stopPropagation()}
-                        className="btn-tactile relative z-10 inline-flex items-center gap-1.5 rounded-sm border border-line bg-paper px-2.5 py-1 font-mono text-[0.6rem] uppercase tracking-[0.1em] text-ink hover:border-signal/60"
+                        className="btn-tactile relative z-10 inline-flex items-center gap-1.5 rounded-sm border border-line bg-paper px-2.5 py-1 font-mono text-xs uppercase tracking-[0.1em] text-ink hover:border-signal/60"
                       >
                         <Globe className="size-2.5 text-signal-deep" aria-hidden="true" />
                         {project.liveLabel ?? "Live"}
                         <ExternalLink className="size-2.5" />
                       </a>
                     ) : (
-                      <span className="font-mono text-[0.625rem] uppercase tracking-[0.1em] text-muted-foreground">
+                      <span className="font-mono text-xs uppercase tracking-[0.1em] text-muted-foreground">
                         {project.updatedAt}
                       </span>
                     )}
@@ -203,7 +207,7 @@ export function WorkSection({
                       <Badge
                         key={tech}
                         variant="outline"
-                        className="rounded-xs border-line bg-paper px-2 py-0.5 font-mono text-[0.625rem] uppercase tracking-[0.06em] text-muted-foreground"
+                        className="rounded-xs border-line bg-paper px-2 py-0.5 font-mono text-xs uppercase tracking-[0.06em] text-muted-foreground"
                       >
                         {tech}
                       </Badge>
@@ -217,7 +221,7 @@ export function WorkSection({
                         e.stopPropagation();
                         onOpenProject(project.id);
                       }}
-                      className="btn-tactile inline-flex min-h-9 items-center gap-1.5 rounded-sm border border-line bg-paper px-3 font-mono text-[0.6875rem] uppercase tracking-[0.1em] text-signal-deep hover:border-signal/60 hover:text-signal"
+                      className="btn-tactile inline-flex min-h-9 items-center gap-1.5 rounded-sm border border-line bg-paper px-3 font-mono text-xs uppercase tracking-[0.1em] text-signal-deep hover:border-signal/60 hover:text-signal"
                     >
                       <span>View Project Details</span>
                       <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-1" />
@@ -228,7 +232,7 @@ export function WorkSection({
                       target="_blank"
                       rel="noreferrer"
                       onClick={(e) => e.stopPropagation()}
-                      className="btn-tactile relative z-10 inline-flex min-h-9 items-center gap-1.5 rounded-sm border border-line bg-paper px-3 font-mono text-[0.65rem] uppercase tracking-[0.1em] text-ink-soft hover:border-signal/60 hover:text-ink"
+                      className="btn-tactile relative z-10 inline-flex min-h-9 items-center gap-1.5 rounded-sm border border-line bg-paper px-3 font-mono text-xs uppercase tracking-[0.1em] text-ink-soft hover:border-signal/60 hover:text-ink"
                     >
                       <GitHubMark className="size-3.5" />
                       Source

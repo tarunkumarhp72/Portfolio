@@ -17,6 +17,7 @@ import { ExperienceSection } from "@/components/sections/experience";
 import { ProfileSection } from "@/components/sections/profile";
 import { ToolkitSection } from "@/components/sections/toolkit";
 import { WorkSection } from "@/components/sections/work";
+import { Workbench } from "@/components/sections/workbench";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { projects, sectionIds } from "@/data/profile";
 import { useActiveSection } from "@/hooks/use-active-section";
@@ -115,14 +116,10 @@ export function App() {
               />
             ) : (
               <>
-                <Hero
-                  theme={theme}
-                  onOpenCommand={() => setCommandOpen(true)}
-                  onOpenResume={() => setResumeOpen(true)}
-                  onOpenProject={openProjectPage}
-                />
-                <ProfileSection />
+                <Hero theme={theme} />
+                <ProfileSection onOpenProject={openProjectPage} />
                 <WorkSection onOpenProject={openProjectPage} />
+                <Workbench onOpenProject={openProjectPage} />
                 <ExperienceSection />
                 <ToolkitSection onSelectProject={openProjectPage} />
                 <CredentialsSection />

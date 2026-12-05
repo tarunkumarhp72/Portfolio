@@ -66,7 +66,7 @@ export function AsciiPortrait({
       onPointerMove={handlePointerMove}
       onPointerEnter={() => !reduceMotion && setHovered(true)}
       onPointerLeave={handlePointerLeave}
-      className="group relative mx-auto aspect-[717/805] w-full max-w-[390px] select-none sm:max-w-[430px] lg:max-w-[460px] xl:max-w-[490px]"
+      className="group relative mx-auto aspect-[717/805] w-full max-w-[320px] select-none sm:max-w-[430px] lg:max-w-[460px] xl:max-w-[490px]"
       role="img"
       aria-label={`Portrait of ${profile.name}`}
     >
@@ -225,7 +225,7 @@ export function AsciiPortrait({
 
       {/* Monochrome Subject Cutout with gentle magnetic response on hover */}
       <motion.img
-        src="/avatar-pebble-subject.png"
+        src="/avatar-pebble-subject.webp"
         alt={profile.name}
         style={
           reduceMotion

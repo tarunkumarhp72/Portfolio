@@ -14,7 +14,6 @@ export const profile = {
   avatarUrl: "/avatar.jpg",
   experienceYears: "2+ yrs",
   repoCount: 20,
-  linkedInFollowers: "1,024",
   headline: "Python backends, AI voice pipelines & APIs built for real scale.",
   intro:
     "Python Software Engineer at CS Soft Solutions (Mohali), architecting high-throughput FastAPI & Django backends, distributed Celery/Redis workers, Stripe payment workflows, and real-time LiveKit AI voice agents.",
@@ -39,8 +38,7 @@ export const profile = {
     "Docker",
     "TypeScript",
   ],
-  sourceNote:
-    "Grounded in Tarun Kumar's LinkedIn profile and 20 public GitHub repositories (tarunkumarhp72).",
+  resumeUrl: "/Tarun-Kumar-Resume.pdf",
 } as const;
 
 export type Role = {
@@ -133,6 +131,7 @@ export type ProjectItem = {
   repoName: string;
   category: Exclude<ProjectCategory, "all">;
   featured?: boolean;
+  status?: string;
   previewKind: ProjectPreviewKind;
   tagline: string;
   problem: string;
@@ -153,70 +152,8 @@ export type ProjectItem = {
 
 export const projects: readonly ProjectItem[] = [
   {
-    id: "health-sphere",
-    index: "01",
-    name: "Health-Sphere",
-    repoName: "health-sphere",
-    category: "backend",
-    featured: true,
-    previewKind: "api-console",
-    tagline: "Multi-tenant healthcare operations platform with REST, GraphQL & Stripe.",
-    problem:
-      "Hospital workflows span patients, doctors, labs, pharmacies, and billing — requiring strict tenant isolation, idempotent payments, and real-time queue updates.",
-    description:
-      "Production-grade Healthcare Management Platform built with FastAPI, supporting REST & GraphQL APIs, WebSocket clinical alerts, Redis Pub/Sub, chunked medical file streaming, and Stripe billing with refunds.",
-    architectureNote:
-      "Combines 8-role RBAC, refresh-rotated JWTs, idempotency keys on payment APIs, PostgreSQL query indexing, and Docker Compose orchestration.",
-    highlights: [
-      "8-tier RBAC (Super Admin, Hospital Admin, Doctor, Nurse, Receptionist, Lab Tech, Pharmacist, Patient)",
-      "Idempotent Stripe payment APIs with webhook verification and automated refund support",
-      "Real-time appointment & lab queue notifications over WebSockets + Redis Pub/Sub",
-      "Chunked medical file uploads/streaming downloads & GraphQL analytics dashboard",
-    ],
-    metrics: [
-      { label: "Auth Model", value: "8-Role RBAC + JWT" },
-      { label: "API Surface", value: "REST + GraphQL + WS" },
-      { label: "Billing", value: "Idempotent Stripe" },
-    ],
-    stack: ["FastAPI", "PostgreSQL", "GraphQL", "WebSockets", "Redis", "Stripe", "Docker"],
-    language: "Python",
-    githubUrl: "https://github.com/tarunkumarhp72/health-sphere",
-    updatedAt: "Jul 2026",
-  },
-  {
-    id: "ai-voice-agent",
-    index: "02",
-    name: "AI Voice Agent",
-    repoName: "ai-voice-agent",
-    category: "ai",
-    featured: true,
-    previewKind: "voice-pipeline",
-    tagline: "Real-time LiveKit voice calling agent executing STT → LLM → TTS.",
-    problem:
-      "Voice assistants break down when speech recognition, LLM reasoning, and audio synthesis run sequentially with high turn latency.",
-    description:
-      "Real-time conversational AI voice calling agent built on LiveKit that streams caller audio through Deepgram STT, Groq LLM reasoning, and natural TTS synthesis with YAML-configurable personas.",
-    architectureNote:
-      "Full-duplex WebRTC audio pipeline with turn detection and declarative YAML prompts for telehealth triage, customer support, and restaurant ordering.",
-    highlights: [
-      "Full-duplex real-time audio streaming inside LiveKit rooms",
-      "Low-latency Deepgram STT → Groq LLM → TTS conversational loop",
-      "YAML-driven persona prompts for telehealth, support, and booking flows",
-    ],
-    metrics: [
-      { label: "Transport", value: "LiveKit WebRTC" },
-      { label: "Pipeline", value: "Deepgram → Groq → TTS" },
-      { label: "Personas", value: "3 YAML Agent Modes" },
-    ],
-    stack: ["Python", "LiveKit", "Deepgram STT", "Groq LLM", "TTS", "YAML"],
-    language: "Python",
-    stars: 2,
-    githubUrl: "https://github.com/tarunkumarhp72/ai-voice-agent",
-    updatedAt: "Apr 2026",
-  },
-  {
     id: "fastapi-prod",
-    index: "03",
+    index: "01",
     name: "fastapi-prod",
     repoName: "fastapi-prod",
     category: "backend",
@@ -246,8 +183,39 @@ export const projects: readonly ProjectItem[] = [
     updatedAt: "Aug 2026",
   },
   {
+    id: "ai-voice-agent",
+    index: "02",
+    name: "AI Voice Agent",
+    repoName: "ai-voice-agent",
+    category: "ai",
+    featured: true,
+    previewKind: "voice-pipeline",
+    tagline: "A LiveKit voice receptionist for a dental clinic.",
+    problem:
+      "Clinic front desks lose time to repetitive calls about appointments and services.",
+    description:
+      "A real-time voice agent built on LiveKit. Deepgram transcribes the caller, a Groq-hosted LLM writes the reply, and Deepgram Aura-2 speaks it back.",
+    architectureNote:
+      "Silero voice activity detection, LiveKit turn detection, noise cancellation, and a receptionist prompt loaded from YAML.",
+    highlights: [
+      "Real-time audio conversation inside LiveKit rooms",
+      "Deepgram STT, Groq LLM and Deepgram TTS pipeline",
+      "Receptionist behaviour defined in a YAML prompt",
+    ],
+    metrics: [
+      { label: "Transport", value: "LiveKit WebRTC" },
+      { label: "Pipeline", value: "Deepgram → Groq → Deepgram" },
+      { label: "Use case", value: "Dental receptionist" },
+    ],
+    stack: ["Python", "LiveKit", "Deepgram", "Groq", "YAML"],
+    language: "Python",
+    stars: 2,
+    githubUrl: "https://github.com/tarunkumarhp72/ai-voice-agent",
+    updatedAt: "Feb 2026",
+  },
+  {
     id: "microservices-fastapi",
-    index: "04",
+    index: "03",
     name: "Social Feed Microservices",
     repoName: "microservices-fastapi",
     category: "backend",
@@ -261,7 +229,7 @@ export const projects: readonly ProjectItem[] = [
     architectureNote:
       "Database-per-service architecture using isolated PostgreSQL 15 containers, independent Alembic migration histories, and Redis 7 feed caching.",
     highlights: [
-      "API Gateway routing traffic across User (:8000), Post (:8001), Follower, and Feed (:8002)",
+      "API Gateway (:8000) routing to User (:8001), Follower (:8002), Post (:8003) and Feed (:8004)",
       "Per-service PostgreSQL databases with independent Alembic migration tracks",
       "Redis 7 feed cache + Gunicorn worker pools orchestrated via Docker Compose",
     ],
@@ -274,6 +242,36 @@ export const projects: readonly ProjectItem[] = [
     language: "Python",
     forks: 1,
     githubUrl: "https://github.com/tarunkumarhp72/microservices-fastapi",
+    updatedAt: "Jul 2026",
+  },
+  {
+    id: "health-sphere",
+    index: "04",
+    name: "Health-Sphere",
+    repoName: "health-sphere",
+    category: "backend",
+    status: "In progress",
+    previewKind: "api-console",
+    tagline: "Healthcare operations backend, in progress. Authentication is built.",
+    problem:
+      "Hospital workflows span patients, doctors, labs, pharmacies and billing, with strict access rules between them.",
+    description:
+      "A FastAPI backend that is still being developed. The repository currently contains the authentication module: registration, login, token refresh and password reset.",
+    architectureNote:
+      "Planned next: role-based access control, Stripe billing, GraphQL analytics, WebSocket notifications and Redis caching.",
+    highlights: [
+      "Built: register, login and refresh-token endpoints",
+      "Built: forgot and reset password flow",
+      "Planned: roles, billing, real-time notifications and file uploads",
+    ],
+    metrics: [
+      { label: "Status", value: "In progress" },
+      { label: "Built", value: "Authentication" },
+      { label: "Stack", value: "FastAPI + SQLAlchemy" },
+    ],
+    stack: ["FastAPI", "PostgreSQL", "SQLAlchemy", "Alembic", "JWT"],
+    language: "Python",
+    githubUrl: "https://github.com/tarunkumarhp72/health-sphere",
     updatedAt: "Jul 2026",
   },
   {
@@ -418,60 +416,53 @@ export const allRepositories: readonly RepoArchiveEntry[] = [
   { name: "liquor-store-shop", language: "TypeScript", description: "Production Next.js 16 storefront with Supabase PostgreSQL, Uber Eats links, and staff /admin portal.", url: "https://github.com/tarunkumarhp72/liquor-store-shop", liveUrl: "https://liquor-store-shop.vercel.app", updatedAt: "Nov 2026" },
   { name: "avatar", language: "TypeScript", description: "Interactive TypeScript web application deployed on Vercel.", url: "https://github.com/tarunkumarhp72/avatar", liveUrl: "https://avatar-brown-chi.vercel.app", updatedAt: "Oct 2026" },
   { name: "fastapi-prod", language: "Python", description: "Installable CLI scaffolder generating clean-architecture FastAPI services with Redis, Celery & Docker.", url: "https://github.com/tarunkumarhp72/fastapi-prod", stars: 2, updatedAt: "Aug 2026" },
-  { name: "health-sphere", language: "Python", description: "Multi-tenant Healthcare Management Platform with FastAPI, GraphQL, WebSockets, Redis & Stripe.", url: "https://github.com/tarunkumarhp72/health-sphere", updatedAt: "Jul 2026" },
+  { name: "health-sphere", language: "Python", description: "Healthcare backend in progress; authentication module built with FastAPI.", url: "https://github.com/tarunkumarhp72/health-sphere", updatedAt: "Jul 2026" },
   { name: "microservices-fastapi", language: "Python", description: "Distributed social media feed microservices with API Gateway, Postgres, Redis & Docker.", url: "https://github.com/tarunkumarhp72/microservices-fastapi", forks: 1, updatedAt: "Jul 2026" },
   { name: "TOTP-Based-2FA-Authentication-System-FastAPI", language: "Python", description: "Time-based One-Time Password (TOTP) 2FA backend service deployed live on FastAPI Cloud.", url: "https://github.com/tarunkumarhp72/TOTP-Based-2FA-Authentication-System-FastAPI", liveUrl: "https://totp-based-2fa-authentication-system-fastapi-a3c7ddc7.fastapicloud.dev/", updatedAt: "Jun 2026" },
   { name: "ai-voice-agent", language: "Python", description: "Real-time AI voice calling agent built with LiveKit, Deepgram STT, Groq LLM, and TTS.", url: "https://github.com/tarunkumarhp72/ai-voice-agent", stars: 2, updatedAt: "Apr 2026" },
   { name: "tarunkumarhp72", language: "Markdown", description: "GitHub profile README & technical stack summary.", url: "https://github.com/tarunkumarhp72/tarunkumarhp72", updatedAt: "Mar 2026" },
   { name: "messaging_app", language: "JavaScript", description: "Real-time web messaging application.", url: "https://github.com/tarunkumarhp72/messaging_app", updatedAt: "Nov 2025" },
   { name: "n8n", language: "JavaScript", description: "Workflow automation experiments and n8n integrations.", url: "https://github.com/tarunkumarhp72/n8n", updatedAt: "Oct 2025" },
+  { name: "Truck-Management", language: "Python", description: "Real-time GPS fleet tracking with JWT auth, live maps and WebSocket updates.", url: "https://github.com/tarunkumarhp72/Truck-Management", updatedAt: "Sep 2025" },
   { name: "ecommerce", language: "Python", description: "Full-stack e-commerce web app with React frontend and Django REST Framework backend.", url: "https://github.com/tarunkumarhp72/ecommerce", liveUrl: "https://ecommerce-6fhl.vercel.app", updatedAt: "Jun 2025" },
   { name: "sudoku", language: "JavaScript", description: "Interactive browser-based Sudoku puzzle game.", url: "https://github.com/tarunkumarhp72/sudoku", updatedAt: "Jun 2025" },
+  { name: "ai-chatbot", language: "Python", description: "Chatbot using the Gemini API.", url: "https://github.com/tarunkumarhp72/ai-chatbot", updatedAt: "Jun 2025" },
   { name: "movies_project", language: "Python", description: "Django Movies discovery & catalog web project.", url: "https://github.com/tarunkumarhp72/movies_project", updatedAt: "Dec 2024" },
   { name: "first_app", language: "Python", description: "Foundational Django application exploring MVC & ORM patterns.", url: "https://github.com/tarunkumarhp72/first_app", updatedAt: "Dec 2024" },
   { name: "todo_app", language: "Python", description: "Python task management application with CRUD persistence.", url: "https://github.com/tarunkumarhp72/todo_app", forks: 1, updatedAt: "Nov 2024" },
 ];
 
-export type CapabilityTile = {
-  index: string;
+export type Service = {
   title: string;
-  metric: string;
   summary: string;
-  tags: readonly string[];
+  delivers: string;
+  proofId: string;
 };
 
-export const capabilities: readonly CapabilityTile[] = [
+export const services: readonly Service[] = [
   {
-    index: "01",
-    title: "High-Throughput Python APIs",
-    metric: "FastAPI · Django DRF · Flask",
-    summary:
-      "Clean Route → Service → Repository boundaries, async SQLAlchemy 2.x, GraphQL schemas, and Alembic migrations built for multi-tenant SaaS.",
-    tags: ["REST", "GraphQL", "Pydantic", "OpenAPI"],
+    title: "APIs and backends",
+    summary: "REST APIs in FastAPI or Django, with a clean database layer and migrations.",
+    delivers: "FastAPI, Django REST Framework, PostgreSQL",
+    proofId: "fastapi-prod",
   },
   {
-    index: "02",
-    title: "Real-Time AI & Voice Systems",
-    metric: "LiveKit · Deepgram · Groq",
-    summary:
-      "Full-duplex WebRTC voice agents executing streaming STT → LLM → TTS pipelines, plus WebSocket telemetry and Gemini conversational flows.",
-    tags: ["LiveKit", "WebRTC", "WebSockets", "Gemini"],
+    title: "AI voice agents",
+    summary: "Voice assistants that listen, answer and speak in real time.",
+    delivers: "LiveKit, Deepgram, Groq",
+    proofId: "ai-voice-agent",
   },
   {
-    index: "03",
-    title: "Async Queues, Payments & Auth",
-    metric: "Celery · Redis · Stripe · 2FA",
-    summary:
-      "Idempotent Stripe payment/refund webhooks, Redis caching & Pub/Sub, Celery background workers, RBAC permissions, and TOTP 2FA.",
-    tags: ["Celery", "Redis Pub/Sub", "Stripe", "TOTP / JWT"],
+    title: "Login and security",
+    summary: "Sign-in with JWT, Google OAuth or two-factor codes.",
+    delivers: "JWT, OAuth, TOTP",
+    proofId: "totp-2fa",
   },
   {
-    index: "04",
-    title: "Full-Stack & Cloud Delivery",
-    metric: "React · Next.js · Docker",
-    summary:
-      "End-to-end delivery from PostgreSQL indexing and Gunicorn/Nginx containers to responsive TypeScript UIs deployed on Vercel and FastAPI Cloud.",
-    tags: ["TypeScript", "Next.js", "PostgreSQL", "Docker"],
+    title: "Complete web apps",
+    summary: "Frontend, backend and deployment, handed over as a working product.",
+    delivers: "React, Next.js, Supabase, Vercel",
+    proofId: "mh2-store",
   },
 ];
 
@@ -495,11 +486,11 @@ export const toolkit: readonly ToolkitGroup[] = [
     group: "Python & API Architecture",
     caption: "Service contracts, ORMs, and async boundaries.",
     items: [
-      { name: "Python 3.11+", level: "Core", note: "Async / OOP", projectIds: ["health-sphere", "fastapi-prod", "ai-voice-agent"] },
-      { name: "FastAPI", level: "Core", note: "REST / GraphQL / WS", projectIds: ["health-sphere", "fastapi-prod", "microservices-fastapi", "totp-2fa"] },
+      { name: "Python 3.11+", level: "Core", note: "Async / OOP", projectIds: ["fastapi-prod", "ai-voice-agent"] },
+      { name: "FastAPI", level: "Core", note: "REST / GraphQL / WS", projectIds: ["fastapi-prod", "microservices-fastapi", "totp-2fa"] },
       { name: "Django & DRF", level: "Core", note: "ORM / Auth" },
       { name: "Flask", level: "Production", note: "Lightweight services" },
-      { name: "SQLAlchemy & Alembic", level: "Core", note: "Async migrations", projectIds: ["health-sphere", "fastapi-prod", "microservices-fastapi", "copysync"] },
+      { name: "SQLAlchemy & Alembic", level: "Core", note: "Async migrations", projectIds: ["fastapi-prod", "microservices-fastapi", "copysync"] },
     ],
   },
   {
@@ -507,11 +498,11 @@ export const toolkit: readonly ToolkitGroup[] = [
     group: "Data, Queues & Payments",
     caption: "Consistency, caching, and background scale.",
     items: [
-      { name: "PostgreSQL & MySQL", level: "Core", note: "Indexing & schema", projectIds: ["health-sphere", "microservices-fastapi", "copysync"] },
-      { name: "Redis", level: "Core", note: "Cache & Pub/Sub", projectIds: ["health-sphere", "fastapi-prod", "microservices-fastapi"] },
+      { name: "PostgreSQL & MySQL", level: "Core", note: "Indexing & schema", projectIds: ["microservices-fastapi", "copysync"] },
+      { name: "Redis", level: "Core", note: "Cache & Pub/Sub", projectIds: ["fastapi-prod", "microservices-fastapi"] },
       { name: "Celery", level: "Core", note: "Async workers", projectIds: ["fastapi-prod"] },
-      { name: "Stripe API", level: "Production", note: "Idempotency & webhooks", projectIds: ["health-sphere"] },
-      { name: "TOTP / JWT / OAuth2", level: "Core", note: "RBAC & 2FA", projectIds: ["health-sphere", "totp-2fa", "copysync"] },
+      { name: "Stripe API", level: "Production", note: "Idempotency & webhooks" },
+      { name: "TOTP / JWT / OAuth2", level: "Core", note: "RBAC & 2FA", projectIds: ["totp-2fa", "copysync"] },
     ],
   },
   {
@@ -520,36 +511,13 @@ export const toolkit: readonly ToolkitGroup[] = [
     caption: "Real-time intelligence and shipping to prod.",
     items: [
       { name: "LiveKit & Voice AI", level: "Production", note: "STT → LLM → TTS", projectIds: ["ai-voice-agent"] },
-      { name: "WebSockets & GraphQL", level: "Core", note: "Live telemetry", projectIds: ["health-sphere"] },
+      { name: "WebSockets & GraphQL", level: "Core", note: "Live telemetry" },
       { name: "React, Next.js & TypeScript", level: "Production", note: "Product UIs", projectIds: ["cloud-notes", "copysync", "mh2-store"] },
-      { name: "Docker, Gunicorn & Nginx", level: "Core", note: "Containers & proxy", projectIds: ["health-sphere", "fastapi-prod", "microservices-fastapi"] },
+      { name: "Docker, Gunicorn & Nginx", level: "Core", note: "Containers & proxy", projectIds: ["fastapi-prod", "microservices-fastapi"] },
       { name: "AWS, Vercel & GitHub Actions", level: "Working", note: "CI/CD & Cloud", projectIds: ["cloud-notes", "copysync", "mh2-store"] },
     ],
   },
 ];
-
-export const marqueeSkills = [
-  "Python 3.13",
-  "FastAPI",
-  "Django REST Framework",
-  "Flask",
-  "PostgreSQL",
-  "Redis",
-  "Celery",
-  "SQLAlchemy 2.x",
-  "Alembic",
-  "Stripe API",
-  "LiveKit Voice AI",
-  "GraphQL",
-  "WebSockets",
-  "Docker",
-  "Gunicorn",
-  "Nginx",
-  "TypeScript",
-  "React",
-  "Next.js",
-  "Supabase",
-] as const;
 
 export type Education = {
   qualification: string;
@@ -583,30 +551,13 @@ export type StatHighlight = {
 };
 
 export const githubTelemetry: readonly StatHighlight[] = [
-  {
-    label: "Public Repositories",
-    value: "20",
-    detail: "Active Python, FastAPI, AI, and TypeScript systems on GitHub",
-  },
-  {
-    label: "Live Deployments",
-    value: "7+",
-    detail: "Production builds live across Vercel & FastAPI Cloud",
-  },
-  {
-    label: "Primary Stack",
-    value: "Python + TS",
-    detail: "FastAPI, Django DRF, PostgreSQL, Redis, Celery, React/Next.js",
-  },
-  {
-    label: "LinkedIn Network",
-    value: "1,024",
-    detail: "Followers & 500+ engineering connections",
-  },
+  { label: "Public repositories", value: "20", detail: "Python and TypeScript projects on GitHub" },
+  { label: "Live demos", value: "6", detail: "Hosted on Vercel and FastAPI Cloud" },
+  { label: "Primary stack", value: "Python", detail: "FastAPI, Django REST Framework, PostgreSQL" },
 ];
 
 export const navItems = [
-  { id: "profile", index: "01", label: "Overview" },
+  { id: "profile", index: "01", label: "Services" },
   { id: "projects", index: "02", label: "Projects" },
   { id: "experience", index: "03", label: "Experience" },
   { id: "toolkit", index: "04", label: "Stack" },

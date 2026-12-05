@@ -50,9 +50,9 @@ export function RepoArchive() {
           type="button"
           onClick={() => setExpanded((v) => !v)}
           aria-expanded={expanded}
-          className="btn-tactile inline-flex min-h-10 items-center gap-2 rounded-sm border border-line bg-paper px-3.5 font-mono text-[0.6875rem] uppercase tracking-[0.08em] text-ink hover:border-signal"
+          className="btn-tactile inline-flex min-h-10 items-center gap-2 rounded-sm border border-line bg-paper px-3.5 font-mono text-xs uppercase tracking-[0.08em] text-ink hover:border-signal"
         >
-          <span>{expanded ? "Hide All 20 Repos" : "Explore All 20 Repos"}</span>
+          <span>{expanded ? `Hide all ${allRepositories.length}` : `Show all ${allRepositories.length}`}</span>
           <ChevronDown
             className={cn(
               "size-3.5 transition-transform duration-200",
@@ -80,7 +80,7 @@ export function RepoArchive() {
                     value={query}
                     onChange={(e) => setQuery(e.target.value)}
                     placeholder="Filter repositories..."
-                    aria-label="Filter all 20 repositories"
+                    aria-label="Filter repositories"
                     className="h-9 w-full rounded-sm border border-line bg-paper pr-3 pl-8 font-mono text-xs text-ink outline-none focus:border-signal"
                   />
                 </div>
@@ -92,7 +92,7 @@ export function RepoArchive() {
                       type="button"
                       onClick={() => setLangFilter(lang)}
                       className={cn(
-                        "btn-tactile rounded-xs border px-2.5 py-1 font-mono text-[0.625rem] uppercase tracking-[0.08em]",
+                        "btn-tactile rounded-xs border px-2.5 py-1 font-mono text-xs uppercase tracking-[0.08em]",
                         langFilter === lang
                           ? "border-signal bg-signal-wash/40 text-ink"
                           : "border-line bg-paper text-muted-foreground hover:border-signal/50 hover:text-ink",
@@ -120,7 +120,7 @@ export function RepoArchive() {
                         <span>{repo.name}</span>
                         <ArrowUpRight className="size-3 opacity-60 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100" />
                       </a>
-                      <div className="mt-0.5 flex items-center gap-2 font-mono text-[0.6rem] text-muted-foreground">
+                      <div className="mt-0.5 flex items-center gap-2 font-mono text-xs text-muted-foreground">
                         <span>{repo.language}</span>
                         <span>· {repo.updatedAt}</span>
                         {repo.stars ? (
@@ -148,7 +148,7 @@ export function RepoArchive() {
                           href={repo.liveUrl}
                           target="_blank"
                           rel="noreferrer"
-                          className="btn-tactile inline-flex items-center gap-1 rounded-xs border border-line bg-paper px-2 py-1 font-mono text-[0.6rem] uppercase tracking-[0.08em] text-ink hover:border-signal/60"
+                          className="btn-tactile inline-flex items-center gap-1 rounded-xs border border-line bg-paper px-2 py-1 font-mono text-xs uppercase tracking-[0.08em] text-ink hover:border-signal/60"
                         >
                           <Globe className="size-2.5 text-signal-deep" aria-hidden="true" />
                           Live

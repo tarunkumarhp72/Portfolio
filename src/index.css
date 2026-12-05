@@ -18,7 +18,7 @@
   --line: #e5e0d8;
   --line-strong: #cfc8bc;
   --signal: #ff5a26;
-  --signal-deep: #d94111;
+  --signal-deep: #b43a0c;
   --signal-wash: #ffe8df;
   --live: #15803d;
 
@@ -36,8 +36,8 @@
   --card-foreground: var(--ink);
   --popover: var(--paper-raised);
   --popover-foreground: var(--ink);
-  --primary: var(--signal);
-  --primary-foreground: #fff9f6;
+  --primary: #c2410c;
+  --primary-foreground: #ffffff;
   --secondary: var(--paper-sunk);
   --secondary-foreground: var(--ink);
   --muted: var(--paper-sunk);
@@ -246,7 +246,7 @@
 
 @utility eyebrow {
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   font-weight: 500;
   line-height: 1.2;
   letter-spacing: 0.14em;

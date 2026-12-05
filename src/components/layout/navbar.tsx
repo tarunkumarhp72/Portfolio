@@ -54,7 +54,7 @@ export function Navbar({
             <span className="block font-display text-sm font-semibold leading-none tracking-[-0.02em] text-ink sm:text-base">
               {profile.name}
             </span>
-            <span className="mt-0.5 hidden font-mono text-[0.58rem] uppercase tracking-[0.1em] text-muted-foreground sm:block">
+            <span className="mt-0.5 hidden font-mono text-xs uppercase tracking-[0.1em] text-muted-foreground sm:block">
               Mohali, IN · {time} IST
             </span>
           </span>
@@ -62,7 +62,7 @@ export function Navbar({
 
         <LayoutGroup id="top-nav-pills">
           <nav
-            className="hidden items-center gap-0.5 lg:flex"
+            className="hidden items-center gap-0.5 xl:flex"
             aria-label="Primary Navigation"
           >
             {navItems.map((item) => {
@@ -77,7 +77,7 @@ export function Navbar({
                   }}
                   aria-current={active ? "location" : undefined}
                   className={cn(
-                    "relative rounded-md px-3 py-1.5 font-mono text-[0.6875rem] uppercase tracking-[0.08em] transition-all duration-200 hover:-translate-y-0.5",
+                    "relative rounded-md px-3 py-1.5 font-mono text-xs uppercase tracking-[0.08em] transition-all duration-200 hover:-translate-y-0.5",
                     active ? "text-ink" : "text-muted-foreground hover:text-ink",
                   )}
                 >
@@ -100,7 +100,7 @@ export function Navbar({
           <button
             type="button"
             onClick={onOpenResume}
-            className="btn-tactile hidden h-9 items-center gap-1.5 rounded-md border border-signal/30 bg-signal-wash/60 px-3 font-mono text-[0.65rem] uppercase tracking-[0.08em] text-signal-deep hover:border-signal/60 hover:bg-signal-wash sm:inline-flex"
+            className="btn-tactile hidden h-9 items-center gap-1.5 rounded-md border border-signal/30 bg-signal-wash/60 px-3 font-mono text-xs uppercase tracking-[0.08em] text-signal-deep hover:border-signal/60 hover:bg-signal-wash sm:inline-flex"
           >
             <FileText className="size-3.5 text-signal-deep" />
             Resume
@@ -110,11 +110,11 @@ export function Navbar({
             type="button"
             onClick={onOpenCommand}
             aria-label="Search commands and repositories"
-            className="btn-tactile inline-flex h-9 items-center gap-1.5 rounded-md border border-line bg-paper px-2.5 font-mono text-[0.65rem] uppercase tracking-[0.08em] text-muted-foreground hover:border-signal/50 hover:text-ink"
+            className="btn-tactile inline-flex h-9 items-center gap-1.5 rounded-md border border-line bg-paper px-2.5 font-mono text-xs uppercase tracking-[0.08em] text-muted-foreground hover:border-signal/50 hover:text-ink"
           >
             <Command className="size-3.5 text-signal-deep" />
             <span className="hidden md:inline">Search</span>
-            <kbd className="hidden rounded-xs border border-line bg-paper-raised px-1 py-0.5 text-[0.58rem] md:inline">
+            <kbd className="hidden rounded-xs border border-line bg-paper-raised px-1 py-0.5 text-xs md:inline">
               ⌘K
             </kbd>
           </button>
@@ -140,7 +140,7 @@ export function Navbar({
                 variant="outline"
                 size="icon"
                 aria-label="Open menu"
-                className="size-9 rounded-md lg:hidden"
+                className="size-10 rounded-md xl:hidden"
               >
                 <Menu className="size-4" />
               </Button>
@@ -150,7 +150,7 @@ export function Navbar({
                 <SheetTitle className="font-display text-xl tracking-[-0.02em]">
                   {profile.name}
                 </SheetTitle>
-                <SheetDescription className="font-mono text-[0.65rem] uppercase tracking-[0.12em]">
+                <SheetDescription className="font-mono text-xs uppercase tracking-[0.12em]">
                   Python Backend &amp; AI Systems
                 </SheetDescription>
               </SheetHeader>
@@ -168,7 +168,7 @@ export function Navbar({
                         }}
                         className="group flex min-h-12 items-baseline gap-4 border-b border-line py-3.5"
                       >
-                        <span className="font-mono text-[0.65rem] tabular-nums text-signal-deep">
+                        <span className="font-mono text-xs tabular-nums text-signal-deep">
                           {item.index}
                         </span>
                         <span className="font-display text-xl tracking-[-0.02em] transition-transform duration-200 group-hover:translate-x-1.5">
@@ -193,7 +193,7 @@ export function Navbar({
               </nav>
 
               <SheetFooter className="border-t border-line px-6 py-5">
-                <div className="flex items-center justify-between font-mono text-[0.65rem] uppercase tracking-[0.12em] text-muted-foreground">
+                <div className="flex items-center justify-between font-mono text-xs uppercase tracking-[0.12em] text-muted-foreground">
                   <span>{profile.shortLocation}</span>
                   <span className="tabular-nums text-ink">{time} IST</span>
                 </div>

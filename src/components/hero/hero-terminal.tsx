@@ -24,7 +24,7 @@ const QUICK_COMMANDS = [
   "whoami",
   "ls projects",
   "cd ai-voice-agent",
-  "curl /health-sphere",
+  "curl /fastapi-prod",
   "cat stack.json",
   "contact",
 ] as const;
@@ -367,18 +367,18 @@ function evaluateCommand(
 
   if (lower.startsWith("curl")) {
     const target = trimmed.slice(4).trim();
-    const project = target ? findProject(target) : (cwdProject ?? findProject("health-sphere"));
-    if (project && project.id !== "health-sphere") {
+    const project = target ? findProject(target) : (cwdProject ?? findProject("fastapi-prod"));
+    if (project) {
       return {
         lines: [
-          `HTTP/1.1 200 OK · GET /projects/${project.id}`,
+          "Example response (simulated)",
           JSON.stringify(
             {
               service: project.id,
               name: project.name,
               language: project.language,
               stack: project.stack.slice(0, 5),
-              status: project.liveUrl ? "live" : "repository",
+              status: project.status ?? (project.liveUrl ? "live" : "repository"),
             },
             null,
             2,
@@ -387,15 +387,7 @@ function evaluateCommand(
         matchedProject: project,
       };
     }
-    const hs = findProject("health-sphere");
-    return {
-      lines: [
-        "HTTP/1.1 200 OK · Content-Type: application/json",
-        '{ "service": "health-sphere", "rbac_roles": 8, "apis": ["REST", "GraphQL", "WS"],',
-        '  "payments": "stripe_idempotent", "cache": "redis_pubsub", "status": "healthy" }',
-      ],
-      matchedProject: hs,
-    };
+    return { lines: [`curl: project not found: ${target}`] };
   }
 
   if (lower === "experience") {
@@ -439,7 +431,7 @@ function evaluateCommand(
 
   return {
     lines: [
-      `shadow0007@:~$ command not found: ${raw}`,
+      `command not found: ${raw}`,
       'Type "help", use Tab autocomplete, or click one of the quick commands below.',
     ],
   };
@@ -651,7 +643,7 @@ export function HeroTerminal({
       className="flex h-full flex-col justify-between rounded-md border border-[#222229] bg-[#050506] text-zinc-100 shadow-sm"
     >
       {/* Terminal window header */}
-      <div className="flex items-center justify-between border-b border-[#1d1d24] bg-[#0b0b0e] px-3.5 py-2 font-mono text-[0.65rem] text-zinc-400">
+      <div className="flex items-center justify-between border-b border-[#1d1d24] bg-[#0b0b0e] px-3.5 py-2 font-mono text-xs text-zinc-400">
         <div className="flex min-w-0 items-center gap-1.5">
           <Terminal className="size-3.5 shrink-0 text-[#ff6b3d]" />
           <span className="truncate">
@@ -663,7 +655,7 @@ export function HeroTerminal({
         </div>
 
         <div className="flex shrink-0 items-center gap-2">
-          <span className="hidden text-[0.6rem] uppercase tracking-[0.08em] text-zinc-500 sm:inline">
+          <span className="hidden text-xs uppercase tracking-[0.08em] text-zinc-500 sm:inline">
             zsh
           </span>
           <button
@@ -673,7 +665,7 @@ export function HeroTerminal({
               runCommand("clear");
               inputRef.current?.focus();
             }}
-            className="btn-tactile rounded-xs border border-[#24242d] bg-[#050506] px-2 py-0.5 text-[0.6rem] uppercase tracking-[0.06em] text-zinc-400 hover:border-[#ff6b3d]/60 hover:text-zinc-100"
+            className="btn-tactile rounded-xs border border-[#24242d] bg-[#050506] px-2 py-0.5 text-xs uppercase tracking-[0.06em] text-zinc-400 hover:border-[#ff6b3d]/60 hover:text-zinc-100"
           >
             Clear
           </button>
@@ -683,7 +675,7 @@ export function HeroTerminal({
       {/* Scrollback viewport */}
       <div
         ref={scrollRef}
-        className="min-h-[320px] grow basis-auto space-y-2.5 overflow-y-auto bg-[#050506] p-4 font-mono text-[0.65rem] leading-snug sm:min-h-[340px] xl:max-h-[430px]"
+        className="min-h-[320px] grow basis-auto space-y-2.5 overflow-y-auto bg-[#050506] p-4 font-mono text-xs leading-snug sm:min-h-[340px] xl:max-h-[430px]"
       >
         <AnimatePresence initial={false}>
           {history.length === 0 ? (
@@ -725,7 +717,7 @@ export function HeroTerminal({
                         e.stopPropagation();
                         onOpenProject(entry.project!.id);
                       }}
-                      className="btn-tactile inline-flex items-center gap-1 rounded-xs border border-[#2a2a35] bg-[#0e0e13] px-2 py-0.5 font-mono text-[0.58rem] text-[#ff8b66] hover:border-[#ff6b3d] hover:text-white"
+                      className="btn-tactile inline-flex items-center gap-1 rounded-xs border border-[#2a2a35] bg-[#0e0e13] px-2 py-0.5 font-mono text-xs text-[#ff8b66] hover:border-[#ff6b3d] hover:text-white"
                     >
                       Open {entry.project.name} Diagram
                       <ArrowUpRight className="size-2.5" />
@@ -749,7 +741,7 @@ export function HeroTerminal({
                 e.stopPropagation();
                 runCommand(cmd);
               }}
-              className="btn-tactile rounded-xs border border-[#24242d] bg-[#050506] px-1.5 py-0.5 font-mono text-[0.58rem] text-zinc-400 hover:border-[#ff6b3d] hover:text-white"
+              className="btn-tactile rounded-xs border border-[#24242d] bg-[#050506] px-1.5 py-0.5 font-mono text-xs text-zinc-400 hover:border-[#ff6b3d] hover:text-white"
             >
               {cmd}
             </button>
@@ -768,7 +760,7 @@ export function HeroTerminal({
                 aria-label="Command suggestions"
                 className="absolute inset-x-0 bottom-full z-30 mb-1.5 max-h-[210px] overflow-y-auto rounded-sm border border-[#272732] bg-[#09090c] shadow-2xl"
               >
-                <div className="flex items-center justify-between border-b border-[#1d1d24] bg-[#0f0f14] px-2.5 py-1 font-mono text-[0.6rem] uppercase tracking-[0.08em] text-zinc-400">
+                <div className="flex items-center justify-between border-b border-[#1d1d24] bg-[#0f0f14] px-2.5 py-1 font-mono text-xs uppercase tracking-[0.08em] text-zinc-400">
                   <span className="inline-flex items-center gap-1.5">
                     <Sparkles className="size-2.5 text-[#ff6b3d]" />
                     Suggestions
@@ -814,12 +806,12 @@ export function HeroTerminal({
                         </div>
 
                         <div className="flex min-w-0 items-center gap-2">
-                          <span className="hidden truncate text-[0.65rem] text-zinc-400 sm:inline">
+                          <span className="hidden truncate text-xs text-zinc-400 sm:inline">
                             {item.description}
                           </span>
                           <span
                             className={cn(
-                              "shrink-0 rounded-xs border px-1.5 py-0.5 text-[0.55rem] uppercase tracking-[0.08em]",
+                              "shrink-0 rounded-xs border px-1.5 py-0.5 text-xs uppercase tracking-[0.08em]",
                               item.badge === "PROJECT"
                                 ? "border-[#ff6b3d]/40 bg-[#ff6b3d]/15 text-[#ff9b7a]"
                                 : "border-[#272732] bg-[#111116] text-zinc-400",
@@ -887,7 +879,7 @@ export function HeroTerminal({
                 onMouseDown={(e) => e.preventDefault()}
                 onClick={() => acceptSuggestion(activeSuggestion.cmd)}
                 title="Accept suggestion (Tab)"
-                className="btn-tactile shrink-0 rounded-xs border border-[#2a2a35] bg-[#111116] px-1.5 py-0.5 font-mono text-[0.58rem] uppercase tracking-[0.06em] text-zinc-300 hover:border-[#ff6b3d] hover:text-white"
+                className="btn-tactile shrink-0 rounded-xs border border-[#2a2a35] bg-[#111116] px-1.5 py-0.5 font-mono text-xs uppercase tracking-[0.06em] text-zinc-300 hover:border-[#ff6b3d] hover:text-white"
               >
                 Tab
               </button>

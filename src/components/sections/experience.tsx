@@ -51,10 +51,10 @@ export function ExperienceSection() {
             <div key={company.name} className="space-y-10">
               <div className="relative grid gap-4 pl-7 md:grid-cols-[9.5rem_1fr] md:gap-10 md:pl-0">
                 <div className="md:pr-6 md:text-right">
-                  <p className="font-mono text-[0.6875rem] uppercase tracking-[0.12em] text-signal-deep">
+                  <p className="font-mono text-xs uppercase tracking-[0.12em] text-signal-deep">
                     {company.period}
                   </p>
-                  <p className="mt-1 font-mono text-[0.625rem] uppercase tracking-[0.1em] text-muted-foreground">
+                  <p className="mt-1 font-mono text-xs uppercase tracking-[0.1em] text-muted-foreground">
                     {company.totalDuration}
                   </p>
                 </div>
@@ -70,7 +70,7 @@ export function ExperienceSection() {
                       <Building2 className="size-5 shrink-0 text-signal-deep" aria-hidden="true" />
                       <span>{company.name}</span>
                     </h3>
-                    <span className="inline-flex items-center gap-1.5 font-mono text-[0.65rem] uppercase tracking-[0.1em] text-muted-foreground">
+                    <span className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.1em] text-muted-foreground">
                       <MapPin className="size-3 shrink-0 text-signal-deep" aria-hidden="true" />
                       {company.mode} · {company.location}
                     </span>
@@ -87,10 +87,10 @@ export function ExperienceSection() {
                   <StaggerItem key={`${company.name}-${role.title}`}>
                     <div className="relative grid gap-3 pl-7 md:grid-cols-[9.5rem_1fr] md:gap-10 md:pl-0">
                       <div className="md:pr-6 md:text-right">
-                        <p className="font-mono text-[0.65rem] tabular-nums uppercase tracking-[0.1em] text-ink-soft">
+                        <p className="font-mono text-xs tabular-nums uppercase tracking-[0.1em] text-ink-soft">
                           {role.period}
                         </p>
-                        <p className="mt-0.5 font-mono text-[0.6rem] uppercase tracking-[0.1em] text-muted-foreground">
+                        <p className="mt-0.5 font-mono text-xs uppercase tracking-[0.1em] text-muted-foreground">
                           {role.duration}
                         </p>
                       </div>
@@ -108,7 +108,7 @@ export function ExperienceSection() {
                               <span>{role.title}</span>
                             </h4>
                             {role.duration === "Current" && (
-                              <span className="rounded-xs border border-live/40 bg-paper px-2 py-0.5 font-mono text-[0.6rem] uppercase tracking-[0.1em] text-live">
+                              <span className="rounded-xs border border-live/40 bg-paper px-2 py-0.5 font-mono text-xs uppercase tracking-[0.1em] text-live">
                                 Active Role
                               </span>
                             )}
@@ -141,7 +141,7 @@ export function ExperienceSection() {
                                 <Badge
                                   key={tag}
                                   variant="outline"
-                                  className="rounded-xs border-line bg-paper px-2 py-0.5 font-mono text-[0.625rem] uppercase tracking-[0.08em] text-muted-foreground"
+                                  className="rounded-xs border-line bg-paper px-2 py-0.5 font-mono text-xs uppercase tracking-[0.08em] text-muted-foreground"
                                 >
                                   {tag}
                                 </Badge>
@@ -161,13 +161,13 @@ export function ExperienceSection() {
 
       <div className="mt-12 flex flex-col gap-3 border-t border-line pt-5 sm:flex-row sm:items-center sm:justify-between">
         <p className="max-w-[56ch] text-xs leading-relaxed text-muted-foreground">
-          Full timeline, recommendations, and endorsements are verified on LinkedIn.
+          See the full timeline on LinkedIn.
         </p>
         <a
           href={profile.linkedIn}
           target="_blank"
           rel="noreferrer"
-          className="btn-tactile group inline-flex items-center gap-2 rounded-sm border border-line bg-paper-raised px-3.5 py-2 font-mono text-[0.6875rem] uppercase tracking-[0.12em] text-signal-deep hover:border-signal/60"
+          className="btn-tactile group inline-flex items-center gap-2 rounded-sm border border-line bg-paper-raised px-3.5 py-2 font-mono text-xs uppercase tracking-[0.12em] text-signal-deep hover:border-signal/60"
         >
           <LinkedInMark className="size-3.5 text-[#0A66C2]" />
           View LinkedIn Profile

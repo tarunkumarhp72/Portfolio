@@ -9,7 +9,7 @@ import {
   GraduationCap,
   Layers,
   MapPin,
-  Printer,
+  Download,
   X,
 } from "lucide-react";
 
@@ -72,14 +72,14 @@ export function ResumeModal({
                     <p className="eyebrow text-signal-deep">Curriculum Vitae</p>
 
                     <div className="flex shrink-0 items-center gap-2 print:hidden">
-                      <button
-                        type="button"
-                        onClick={() => window.print()}
-                        className="btn-tactile inline-flex min-h-9 items-center gap-1.5 rounded-sm bg-primary px-3 py-1.5 font-mono text-[0.65rem] uppercase tracking-[0.08em] text-primary-foreground hover:bg-signal-deep"
+                      <a
+                        href={profile.resumeUrl}
+                        download
+                        className="btn-tactile inline-flex min-h-10 items-center gap-1.5 rounded-sm bg-primary px-3 text-sm font-medium text-primary-foreground"
                       >
-                        <Printer className="size-3.5" />
-                        Print / Save PDF
-                      </button>
+                        <Download className="size-4" />
+                        Download PDF
+                      </a>
                       <DialogPrimitive.Close
                         aria-label="Close resume modal"
                         className="btn-tactile inline-flex size-9 items-center justify-center rounded-sm border border-line bg-paper text-muted-foreground hover:border-line-strong hover:text-ink"
@@ -95,7 +95,7 @@ export function ResumeModal({
                   <DialogPrimitive.Description className="mt-1 text-xs text-ink-soft sm:text-sm">
                     {profile.linkedInTagline}
                   </DialogPrimitive.Description>
-                  <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-[0.68rem] text-muted-foreground">
+                  <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-xs text-muted-foreground">
                     <span className="inline-flex items-center gap-1.5">
                       <MapPin className="size-3.5 shrink-0 text-signal-deep" />
                       <span>{profile.location}</span>
@@ -150,7 +150,7 @@ export function ResumeModal({
                           <span className="font-display text-lg text-ink">
                             {comp.name}
                           </span>
-                          <span className="font-mono text-[0.65rem] text-muted-foreground">
+                          <span className="font-mono text-xs text-muted-foreground">
                             {comp.period} ({comp.totalDuration}) · {comp.location}
                           </span>
                         </div>
@@ -163,7 +163,7 @@ export function ResumeModal({
                               <span className="font-medium text-ink">
                                 {role.title}
                               </span>
-                              <span className="font-mono text-[0.65rem] text-signal-deep">
+                              <span className="font-mono text-xs text-signal-deep">
                                 {role.period}
                               </span>
                             </div>
@@ -205,7 +205,7 @@ export function ResumeModal({
                               href={proj.githubUrl}
                               target="_blank"
                               rel="noreferrer"
-                              className="inline-flex shrink-0 items-center gap-1 font-mono text-[0.6rem] text-signal-deep hover:underline"
+                              className="inline-flex shrink-0 items-center gap-1 font-mono text-xs text-signal-deep hover:underline"
                             >
                               <GitHubMark className="size-3" />
                               Repo <ArrowUpRight className="size-3" />
@@ -234,7 +234,7 @@ export function ResumeModal({
                             <p className="text-xs text-ink-soft">
                               {edu.institution}
                             </p>
-                            <p className="font-mono text-[0.625rem] text-muted-foreground">
+                            <p className="font-mono text-xs text-muted-foreground">
                               {edu.period}
                             </p>
                           </div>

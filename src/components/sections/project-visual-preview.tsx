@@ -16,7 +16,7 @@ export function ProjectVisualPreview({ project }: { project: ProjectItem }) {
 
     return (
       <div className="border-b border-line bg-paper p-4">
-        <div className="flex items-center justify-between gap-2 font-mono text-[0.6rem] uppercase tracking-[0.1em] text-muted-foreground">
+        <div className="flex items-center justify-between gap-2 font-mono text-xs uppercase tracking-[0.1em] text-muted-foreground">
           <span>Real-Time Signal Pipeline</span>
           <span className="flex items-center gap-1.5 text-signal-deep">
             <Radio className="size-3" aria-hidden="true" />
@@ -51,11 +51,11 @@ export function ProjectVisualPreview({ project }: { project: ProjectItem }) {
         <div className="mt-3 flex flex-wrap items-center gap-1.5">
           {stages.map((stage, idx) => (
             <span key={stage} className="flex items-center gap-1.5">
-              <span className="rounded-xs border border-line bg-paper-raised px-2 py-0.5 font-mono text-[0.6rem] text-ink-soft">
+              <span className="rounded-xs border border-line bg-paper-raised px-2 py-0.5 font-mono text-xs text-ink-soft">
                 {stage}
               </span>
               {idx < stages.length - 1 && (
-                <span className="font-mono text-[0.6rem] text-signal-deep">→</span>
+                <span className="font-mono text-xs text-signal-deep">→</span>
               )}
             </span>
           ))}
@@ -66,8 +66,8 @@ export function ProjectVisualPreview({ project }: { project: ProjectItem }) {
 
   if (project.previewKind === "cli-scaffolder") {
     return (
-      <div className="border-b border-line bg-paper p-4 font-mono text-[0.68rem]">
-        <div className="flex items-center justify-between border-b border-line pb-2 text-[0.6rem] uppercase tracking-[0.1em] text-muted-foreground">
+      <div className="border-b border-line bg-paper p-4 font-mono text-xs">
+        <div className="flex items-center justify-between border-b border-line pb-2 text-xs uppercase tracking-[0.1em] text-muted-foreground">
           <span>CLI Scaffolder</span>
           <span className="text-signal-deep">PyPI / uvx</span>
         </div>
@@ -88,14 +88,14 @@ export function ProjectVisualPreview({ project }: { project: ProjectItem }) {
 
   if (project.previewKind === "service-mesh") {
     const services = [
-      { name: "Gateway", port: ":80" },
-      { name: "Users", port: ":8000" },
-      { name: "Posts", port: ":8001" },
-      { name: "Feed + Redis", port: ":8002" },
+      { name: "Gateway", port: ":8000" },
+      { name: "Users", port: ":8001" },
+      { name: "Posts", port: ":8003" },
+      { name: "Feed + Redis", port: ":8004" },
     ];
     return (
       <div className="border-b border-line bg-paper p-4">
-        <div className="flex items-center justify-between font-mono text-[0.6rem] uppercase tracking-[0.1em] text-muted-foreground">
+        <div className="flex items-center justify-between font-mono text-xs uppercase tracking-[0.1em] text-muted-foreground">
           <span>Service Mesh Topology</span>
           <span className="text-signal-deep">Isolated DBs</span>
         </div>
@@ -105,10 +105,10 @@ export function ProjectVisualPreview({ project }: { project: ProjectItem }) {
               key={svc.name}
               className="rounded-xs border border-line bg-paper-raised px-2.5 py-2 text-center"
             >
-              <span className="block font-mono text-[0.65rem] font-medium text-ink">
+              <span className="block font-mono text-xs font-medium text-ink">
                 {svc.name}
               </span>
-              <span className="block font-mono text-[0.58rem] text-signal-deep">
+              <span className="block font-mono text-xs text-signal-deep">
                 {svc.port}
               </span>
             </div>
@@ -121,17 +121,17 @@ export function ProjectVisualPreview({ project }: { project: ProjectItem }) {
   if (project.previewKind === "api-console") {
     const isTotp = project.id === "totp-2fa";
     return (
-      <div className="border-b border-line bg-paper p-4 font-mono text-[0.66rem]">
-        <div className="flex items-center justify-between border-b border-line pb-2 text-[0.6rem] uppercase tracking-[0.1em]">
+      <div className="border-b border-line bg-paper p-4 font-mono text-xs">
+        <div className="flex items-center justify-between border-b border-line pb-2 text-xs uppercase tracking-[0.1em]">
           <span className="text-ink-soft">
-            {isTotp ? "POST /auth/verify-totp" : "POST /api/v1/payments/stripe"}
+            {isTotp ? "POST /auth/verify-totp" : "POST /api/v1/auth/login"}
           </span>
-          <span className="text-live">200 OK</span>
+          <span className="text-muted-foreground">Example</span>
         </div>
         <pre className="mt-2.5 whitespace-pre-wrap break-words leading-relaxed text-ink-soft">
           {isTotp
             ? `{ "2fa_verified": true, "totp_window": "30s", "jwt_issued": true }`
-            : `{ "tenant": "hospital_01", "rbac": "DOCTOR", "idempotent": true, "ws_event": "queued" }`}
+            : `{ "access_token": "…", "refresh_token": "…", "token_type": "bearer" }`}
         </pre>
       </div>
     );
@@ -150,10 +150,10 @@ export function ProjectVisualPreview({ project }: { project: ProjectItem }) {
           <span className="size-2 rounded-xs bg-line-strong" />
           <span className="size-2 rounded-xs bg-signal" />
         </div>
-        <span className="truncate font-mono text-[0.625rem] text-muted-foreground">
+        <span className="truncate font-mono text-xs text-muted-foreground">
           {displayUrl}
         </span>
-        <span className="font-mono text-[0.58rem] uppercase text-live">
+        <span className="font-mono text-xs uppercase text-live">
           {project.liveUrl ? "HTTPS" : "REPO"}
         </span>
       </div>
@@ -163,10 +163,10 @@ export function ProjectVisualPreview({ project }: { project: ProjectItem }) {
             key={m.label}
             className="rounded-xs border border-line bg-paper-raised px-2 py-1.5"
           >
-            <span className="block font-mono text-[0.55rem] uppercase tracking-[0.08em] text-muted-foreground">
+            <span className="block font-mono text-xs uppercase tracking-[0.08em] text-muted-foreground">
               {m.label}
             </span>
-            <span className="mt-0.5 block truncate font-mono text-[0.65rem] font-medium text-ink">
+            <span className="mt-0.5 block truncate font-mono text-xs font-medium text-ink">
               {m.value}
             </span>
           </div>
