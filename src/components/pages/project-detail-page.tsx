@@ -145,9 +145,12 @@ export function ProjectDetailPage({
         <ProjectVisualPreview project={project} />
       </div>
 
-      <div className="mt-8">
-        <ProjectGalleryCarousel project={project} />
-      </div>
+      {/* Shown only once a project has real screenshots in project.gallery */}
+      {project.gallery?.length ? (
+        <div className="mt-8">
+          <ProjectGalleryCarousel project={project} />
+        </div>
+      ) : null}
 
       <div className="mt-10 grid gap-8 lg:grid-cols-12">
         <div className="space-y-8 lg:col-span-7">
@@ -186,7 +189,7 @@ export function ProjectDetailPage({
           <section className="rounded-md border border-line bg-paper-raised p-6">
             <h2 className="eyebrow inline-flex items-center gap-1.5 text-muted-foreground">
               <CheckCircle2 className="size-3.5 text-signal-deep" aria-hidden="true" />
-              Key Capabilities Delivered
+              {project.status ? "Built and planned" : "Key Capabilities Delivered"}
             </h2>
             <ul className="mt-4 space-y-3">
               {project.highlights.map((bullet) => (

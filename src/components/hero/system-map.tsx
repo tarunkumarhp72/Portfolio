@@ -49,7 +49,7 @@ const topologies: readonly TopologyPreset[] = [
         height: 44,
         tag: "JWT + 8-Role RBAC",
         caption:
-          "Doctors, labs, pharmacies, and patients authenticated via refresh-rotated JWTs.",
+          "Planned design: Doctors, labs, pharmacies, and patients authenticated via refresh-rotated JWTs.",
       },
       {
         id: "api",
@@ -61,7 +61,7 @@ const topologies: readonly TopologyPreset[] = [
         height: 48,
         tag: "Async Gateway",
         caption:
-          "Unified FastAPI boundary handling validation, chunked file streams, and GraphQL analytics.",
+          "Planned design: Unified FastAPI boundary handling validation, chunked file streams, and GraphQL analytics.",
       },
       {
         id: "stripe",
@@ -73,7 +73,7 @@ const topologies: readonly TopologyPreset[] = [
         height: 52,
         tag: "Webhooks + Refunds",
         caption:
-          "Idempotency keys prevent duplicate charges across retries, refunds, and webhook replays.",
+          "Planned design: Idempotency keys prevent duplicate charges across retries, refunds, and webhook replays.",
       },
       {
         id: "redis",
@@ -85,7 +85,7 @@ const topologies: readonly TopologyPreset[] = [
         height: 52,
         tag: "Sub-ms State",
         caption:
-          "Drives live appointment queues and instant WebSocket clinical notifications.",
+          "Planned design: Drives live appointment queues and instant WebSocket clinical notifications.",
       },
       {
         id: "workers",
@@ -97,7 +97,7 @@ const topologies: readonly TopologyPreset[] = [
         height: 52,
         tag: "Background Jobs",
         caption:
-          "Offloads lab PDF generation, audit logs, and scheduled notification pipelines.",
+          "Planned design: Offloads lab PDF generation, audit logs, and scheduled notification pipelines.",
       },
       {
         id: "pg",
@@ -109,7 +109,7 @@ const topologies: readonly TopologyPreset[] = [
         height: 48,
         tag: "Indexed Multi-Tenant",
         caption:
-          "Strict schema constraints, tuned indexes, and async Alembic migrations per release.",
+          "Planned design: Strict schema constraints, tuned indexes, and async Alembic migrations per release.",
       },
     ],
     paths: [
